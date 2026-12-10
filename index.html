@@ -89,6 +89,12 @@ a{color:inherit}
 .grid li span{color:var(--dim)}
 .about{max-width:620px}
 .about p{font-size:16px;color:#cfcbc2}
+.cv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:28px 40px;margin:30px 0}
+.cv h3{margin:0 0 8px;padding-bottom:6px;border-bottom:1px solid var(--line);font:500 13px/1.3 "IBM Plex Mono",monospace;color:var(--dim)}
+.cv ul{list-style:none;margin:0;padding:0}
+.cv li{color:#cfcbc2;padding:3px 0;font-size:14.5px}
+.cv li span{color:var(--dim);font:12px "IBM Plex Mono",monospace;margin-left:6px}
+.about{max-width:880px}
 </style>
 <div class="ov" id="ovIndex" role="dialog" aria-label="Index">
   <button class="close mono" data-close>[ × ]</button>
@@ -97,8 +103,32 @@ a{color:inherit}
 <div class="ov" id="ovAbout" role="dialog" aria-label="About">
   <button class="close mono" data-close>[ × ]</button>
   <div class="about">
-    <p>Sebastián Linck is a creative director and visual artist from Argentina. He has led campaigns and brands at network agencies and at his own studio, Los Bravos, and directs product and brand work in technology.</p>
-    <p>His personal practice moves between painting, drawing, photography and code. He holds a degree in Advertising and an MBA from IAE Business School, and completed the Creative Director Program at Miami Ad School.</p>
+    <p>Sebastián Linck is an Argentine creative director and visual artist. Over twenty years he has built and led brands and campaigns at network agencies, at his own studios and in technology companies, between Buenos Aires and Miami.</p>
+    <p>His personal practice moves between painting, drawing, photography and code: a long study of form, and a growing interest in the everyday rituals of small Argentine towns.</p>
+    <div class="cv">
+      <section><h3>Now</h3><ul>
+        <li>Founder · Los Bravos <span>2026 –</span></li>
+        <li>Brand Director · CRAFT Miami</li>
+        <li>Marketing &amp; Brand Director · Adviters</li>
+      </ul></section>
+      <section><h3>Before</h3><ul>
+        <li>Creative Director · SherpAD, AI shopping assistant</li>
+        <li>Managing Director · IDNTITY, opened the Miami office</li>
+        <li>Co-founder &amp; Managing Director · Viernes</li>
+        <li>Account Director · Ogilvy Argentina</li>
+        <li>Network agencies · McCann, Dentsu, Y&amp;R</li>
+        <li>Brand Manager · Linck and Linck SA</li>
+      </ul></section>
+      <section><h3>Education</h3><ul>
+        <li>Creative Director Program · Miami Ad School <span>2025</span></li>
+        <li>MBA · IAE Business School</li>
+        <li>Degree in Advertising · Universidad de Palermo</li>
+      </ul></section>
+      <section><h3>Teaching &amp; juries</h3><ul>
+        <li>Lecturer, Advertising Campaigns II · Universidad de Palermo <span>2025</span></li>
+        <li>Juror · Effie Awards Latin America</li>
+      </ul></section>
+    </div>
     <p class="mono" style="color:var(--dim)">Contact — salejandrolinck@gmail.com</p>
   </div>
 </div>
