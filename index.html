@@ -179,6 +179,7 @@ a{color:inherit}
 <script>
 {
 const P=[
+ {id:'home',t:'SELECTED WORK',m:'Painting · Photography · Direction',d:'Use the arrows or the Index to explore the work.',hue:[233,229,221]},
  {id:'formas',t:'FORMAS',m:'Ongoing · Painting, drawing, collage',d:'A long study of form, and of no-form, and of colour: canvases, markers on paper and sketchbooks. Here, one of the paintings rebuilt as light.',hue:[233,229,221],img:'formas/formas-02.jpg',series:'formas'},
  {id:'vereda',t:'VEREDA',m:'2026 – 2027 · Photography, short film, sound',d:'At dusk in Concepción del Uruguay, neighbours carry their chairs to the sidewalk. A portrait of a ritual that is disappearing.',hue:[255,170,140]},
  {id:'motion',t:'MOTION CLINIC',m:'2025 · Campaign',d:'Campaign for a physiotherapy and movement clinic.',hue:[200,220,235]},
@@ -190,8 +191,8 @@ const SERIES={formas:{t:'FORMAS',d:'A study of form, and of no-form, and of colo
  ['formas-07','Markers on paper'],['formas-08','Markers in sketchbook']]}};
 const IMG={};P.forEach(p=>{if(p.img){const im=new Image();im.onload=()=>{IMG[p.id]=im;if(P[cur].id===p.id)setTargets()};im.src=p.img}});
 const IDX=[
- {h:'Personal work',items:[['Formas',0],['Formas — series',-1],['Vereda',1]]},
- {h:'Direction',items:[['Motion Clinic',2],['Semana del Descanso',3]]},
+ {h:'Personal work',items:[['Formas',1],['Formas — series',-1],['Vereda',2]]},
+ {h:'Direction',items:[['Motion Clinic',3],['Semana del Descanso',4]]},
  {h:'Digital product',items:[['SherpAD — AI shopping assistant',null]]},
  {h:'Training',items:[['Creative Director Program, Miami Ad School',null],['MBA, IAE Business School',null]]}
 ];
@@ -203,7 +204,7 @@ const N=innerWidth<700?2200:4200;
 function draw(id,c,w,h){
   const s=Math.min(w,h),ox=w*(innerWidth<700?.5:.56),oy=h*(innerWidth<700?.42:.47);
   c.strokeStyle='#fff';c.fillStyle='#fff';c.lineCap='round';c.lineJoin='round';
-  if(id==='formas'){
+  if(id==='home'||id==='formas'){
     c.lineWidth=s*.011;
     const sf=(m,n1,n2,n3,r,rot)=>{c.beginPath();for(let i=0;i<=360;i++){const a=i/360*Math.PI*2,
       t=Math.pow(Math.abs(Math.cos(m*a/4)),n2)+Math.pow(Math.abs(Math.sin(m*a/4)),n3),
@@ -318,7 +319,7 @@ const $=id=>document.getElementById(id);
 function show(i){
   cur=(i+P.length)%P.length;const p=P[cur];
   $('cTitle').textContent=p.t;$('cMeta').textContent=p.m;$('cDesc').textContent=p.d;
-  $('bSeries').hidden=!p.series;$('count').textContent=`[ ${String(cur+1).padStart(2,'0')} / ${String(P.length).padStart(2,'0')} ]`;
+  $('bSeries').hidden=!p.series;$('count').textContent=cur?`[ ${String(cur).padStart(2,'0')} / ${String(P.length-1).padStart(2,'0')} ]`:`[ ${String(P.length-1).padStart(2,'0')} works ]`;
   fresh=true;setTargets();if(reduce){cx.fillStyle='#0b0c0e';cx.fillRect(0,0,W,H);frame()}
 }
 $('prev').onclick=()=>show(cur-1);$('next').onclick=()=>show(cur+1);
