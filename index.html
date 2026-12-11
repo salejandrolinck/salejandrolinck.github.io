@@ -40,7 +40,7 @@ a{color:inherit}
 <canvas id="stage" aria-label="Generative form for the current project"></canvas>
 <header class="top mono">
   <span class="name"></span>
-  <nav><button id="bSound" aria-pressed="true" aria-label="Sound">Sound on</button><button id="bWork" aria-pressed="true">Work</button><button id="bIndex">Index</button><button id="bAbout">About</button></nav>
+  <nav><button id="bSound" aria-pressed="true" aria-label="Sound">Sound on</button><button id="bWork" aria-pressed="true">Work</button><button id="bCamp">Campaigns</button><button id="bIndex">Index</button><button id="bAbout">About</button></nav>
 </header>
 
 <style>
@@ -113,6 +113,24 @@ a{color:inherit}
 .cv li a{color:#cfcbc2;text-decoration:underline;text-decoration-color:#55534e;text-underline-offset:3px}.cv li a:hover{color:var(--acc)}
 .cv li span{color:var(--dim);font:12px "Martian Mono",monospace;margin-left:6px}
 .about{max-width:880px}
+.chead{max-width:1240px;margin-bottom:22px}.chead h2{margin:0;font:400 clamp(44px,7vw,96px)/.85 "VT323",monospace;text-transform:uppercase}.chead p{margin:6px 0 0;color:var(--dim)}
+.ctab{max-width:1240px;border-top:1px solid var(--line)}
+.crow{display:grid;grid-template-columns:64px 2.2fr 1.3fr 1.6fr 1.3fr 60px;gap:14px;align-items:baseline;width:100%;text-align:left;padding:12px 0;border-bottom:1px solid var(--line);color:#cfcbc2;font-size:12.5px;min-height:44px}
+.crow.h{color:var(--dim);font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+button.crow:hover,.citem.open>button.crow{color:var(--acc)}
+.crow b{font:400 24px/1 "VT323",monospace;text-transform:uppercase;font-weight:400}
+.cbody{display:none;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;padding:20px 0 34px;border-bottom:1px solid var(--line)}
+.citem.open .cbody{display:grid}
+.vid{position:relative;aspect-ratio:16/9;background:#16171a;overflow:hidden}
+.vid button{position:absolute;inset:0;width:100%;height:100%;display:grid;place-items:center;color:var(--ink)}
+.vid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.8}
+.vid .play{position:relative;font:400 28px/1 "VT323",monospace;background:rgba(11,12,14,.75);padding:10px 16px}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid .soon{position:absolute;inset:0;display:grid;place-items:center;color:var(--dim);font:400 24px/1 "VT323",monospace;text-transform:uppercase}
+.cinfo h4{margin:0 0 6px;font:400 20px/1 "VT323",monospace;text-transform:uppercase;color:var(--dim)}
+.cinfo p{margin:0 0 18px;color:#cfcbc2;font-size:13px}
+.cinfo .role{color:var(--ink);font-size:14px}
+@media(max-width:760px){.crow{grid-template-columns:44px 1fr 56px}.crow>:nth-child(3),.crow>:nth-child(4),.crow>:nth-child(5){display:none}.cbody{grid-template-columns:1fr}}
 </style>
 <div class="ov" id="ovIndex" role="dialog" aria-label="Index">
   <button class="close mono" data-close>[ × ]</button>
@@ -127,6 +145,11 @@ a{color:inherit}
   <button class="close mono" id="lbX">[ × ]</button>
   <img id="lbImg" alt="">
   <div class="lbbar mono"><button id="lbP" aria-label="Previous">←</button><span id="lbCap"></span><button id="lbN" aria-label="Next">→</button></div>
+</div>
+<div class="ov" id="ovCamp" role="dialog" aria-label="Campaigns">
+  <button class="close mono" data-close>[ × ]</button>
+  <div class="chead"><h2 id="cTitle2" class="px">Campaigns</h2><p>Advertising work, 2007 – today. What I did on each one.</p></div>
+  <div class="ctab" id="ctab"></div>
 </div>
 <div class="ov" id="ovAbout" role="dialog" aria-label="About">
   <button class="close mono" data-close>[ × ]</button>
@@ -393,9 +416,9 @@ addEventListener('pointerleave',()=>{mouse.x=mouse.y=-9999});
 cv.addEventListener('click',()=>{if(cur)show(cur+1)});
 
 $('grid').innerHTML=IDX.map(g=>`<div><h3>${g.h}</h3><ul>${g.items.map(([n,i])=>i===null?`<li><span>${n}</span></li>`:`<li><button data-go="${i}">${n}</button></li>`).join('')}</ul></div>`).join('');
-const navs=['bWork','bIndex','bAbout'];
+const navs=['bWork','bCamp','bIndex','bAbout'];
 function press(id){navs.forEach(n=>$(n).setAttribute('aria-pressed',n===id))}
-function closeAll(){['ovIndex','ovAbout','ovSeries','lb'].forEach(i=>$(i).classList.remove('on'));press('bWork')}
+function closeAll(){document.querySelectorAll('#ctab .vid').forEach(v=>{if(v._h){v.innerHTML=v._h;v._h=null}});['ovIndex','ovCamp','ovAbout','ovSeries','lb'].forEach(i=>$(i).classList.remove('on'));press('bWork')}
 let SER=null,li=0;
 function openSeries(key){SER=SERIES[key];closeAll();scramble($('sTitle'),SER.t,800);$('sDesc').textContent=SER.d;
   $('masonry').innerHTML=SER.items.map(([f,m],i)=>`<figure data-i="${i}"><img loading="lazy" src="formas/thumbs/${f}.jpg" alt="${SER.t} ${String(i+1).padStart(2,'0')}, ${m}"><figcaption><span>${String(i+1).padStart(2,'0')}</span><span>${m}</span></figcaption></figure>`).join('');
@@ -410,6 +433,18 @@ $('bWork').onclick=closeAll;
 $('bSound').onclick=e=>{e.stopPropagation();SOUND=!SOUND;USERMUTED=!SOUND;if(SOUND){if(!audioOn())SOUND=false}else audioOff();$('bSound').textContent=SOUND?'Sound on':'Sound off';$('bSound').setAttribute('aria-pressed',SOUND)};
 $('bIndex').onclick=()=>{closeAll();$('ovIndex').classList.add('on');press('bIndex');document.querySelectorAll('#grid h3').forEach((h,i)=>{h._t=h._t||h.textContent;setTimeout(()=>scramble(h,h._t,500),i*90)})};
 $('bAbout').onclick=()=>{closeAll();$('ovAbout').classList.add('on');press('bAbout');document.querySelectorAll('.cv h3').forEach((h,i)=>{h._t=h._t||h.textContent;setTimeout(()=>scramble(h,h._t,450),i*70)})};
+const CAMP=[
+ {ref:'C.01',t:'Levité',client:'Levité',agency:'Young & Rubicam',role:'Brand Manager',cat:'TV · Film',year:'2010',yt:'',
+  what:'Managed the brand and the account with the client, and followed the creative process and production through to air.',credits:'Agency / Young & Rubicam Argentina',awards:''}
+];
+function ytId(u){const m=(u||'').match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/);return m?m[1]:(u&&u.length===11?u:'')}
+$('ctab').innerHTML='<div class="crow h"><span>Ref</span><span>Campaign</span><span>Client</span><span>Role</span><span>Agency</span><span>Year</span></div>'+CAMP.map((c,i)=>{const id=ytId(c.yt);
+ return `<div class="citem"><button class="crow" data-c="${i}" aria-expanded="false"><span>${c.ref}</span><b>${c.t}</b><span>${c.client}</span><span>${c.role}</span><span>${c.agency}</span><span>${c.year}</span></button>
+ <div class="cbody"><div class="vid">${id?`<button data-yt="${id}" aria-label="Play ${c.t}"><img loading="lazy" src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt=""><span class="play">[ ▶ PLAY ]</span></button>`:'<span class="soon">Video coming soon</span>'}</div>
+ <div class="cinfo"><h4>My role</h4><p class="role">${c.role}</p><h4>What I did</h4><p>${c.what}</p>${c.cat?`<h4>Category</h4><p>${c.cat}</p>`:''}${c.credits?`<h4>Credits</h4><p>${c.credits}</p>`:''}${c.awards?`<h4>Awards</h4><p>${c.awards}</p>`:''}</div></div></div>`}).join('');
+$('ctab').addEventListener('click',e=>{const y=e.target.closest('[data-yt]');if(y){if(SOUND)$('bSound').click();y.parentNode._h=y.parentNode.innerHTML;y.parentNode.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${y.dataset.yt}?autoplay=1&rel=0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen title="Video"></iframe>`;return}
+ const b=e.target.closest('[data-c]');if(!b)return;const it=b.parentNode,o=!it.classList.contains('open');it.classList.toggle('open',o);b.setAttribute('aria-expanded',o);if(o){const h=b.querySelector('b');h._t=h._t||h.textContent;scramble(h,h._t,500)}});
+$('bCamp').onclick=()=>{closeAll();$('ovCamp').classList.add('on');press('bCamp');scramble($('cTitle2'),'Campaigns',700);document.querySelectorAll('#ctab .crow b').forEach((h,i)=>{h._t=h._t||h.textContent;setTimeout(()=>scramble(h,h._t,450),i*80)})};
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=closeAll);
 $('grid').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){if(+b.dataset.go<0){openSeries('formas')}else{closeAll();show(+b.dataset.go)}}});
 
