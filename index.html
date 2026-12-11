@@ -37,7 +37,7 @@ a{color:inherit}
 <canvas id="stage" aria-label="Generative form for the current project"></canvas>
 <header class="top mono">
   <span class="name">[ Sebastián Linck ]</span>
-  <nav><button id="bSound" aria-pressed="false" aria-label="Sound">Sound off</button><button id="bWork" aria-pressed="true">Work</button><button id="bIndex">Index</button><button id="bAbout">About</button></nav>
+  <nav><button id="bSound" aria-pressed="true" aria-label="Sound">Sound on</button><button id="bWork" aria-pressed="true">Work</button><button id="bIndex">Index</button><button id="bAbout">About</button></nav>
 </header>
 
 <style>
@@ -305,12 +305,12 @@ function noteOf(im){try{const c=document.createElement('canvas');c.width=c.heigh
   for(let i=0;i<d.length;i+=4)if(d[i+3]>128){r+=d[i];gg+=d[i+1];b+=d[i+2];n++}if(!n)return 3;r/=n;gg/=n;b/=n;
   const mx=Math.max(r,gg,b),mn=Math.min(r,gg,b);if(mx-mn<25)return mx<90?0:5;let h=mx===r?(gg-b)/(mx-mn):mx===gg?2+(b-r)/(mx-mn):4+(r-gg)/(mx-mn);h=(h*60+360)%360;
   return Math.min(SCALE.length-1,Math.floor(h/360*SCALE.length))}catch(e){return 3}}
-let AC=null,MASTER=null,SOUND=false;
+let AC=null,MASTER=null,SOUND=true,USERMUTED=false;
 function audioOn(){if(!AC){const A=window.AudioContext||window.webkitAudioContext;if(!A)return false;AC=new A();
   const comp=AC.createDynamicsCompressor();MASTER=AC.createGain();MASTER.gain.value=0;MASTER.connect(comp);comp.connect(AC.destination);
   const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1400;const pad=AC.createGain();pad.gain.value=.06;lp.connect(pad);pad.connect(MASTER);
   [196,293.66,392.4].forEach((f,i)=>{const o=AC.createOscillator();o.type=i?'sine':'triangle';o.frequency.value=f;const lfo=AC.createOscillator(),lg=AC.createGain();lfo.frequency.value=.05+i*.03;lg.gain.value=1.5;lfo.connect(lg);lg.connect(o.detune);o.connect(lp);o.start();lfo.start()})}
-  AC.resume().then(()=>{chime()});MASTER.gain.cancelScheduledValues(AC.currentTime);MASTER.gain.setTargetAtTime(1,AC.currentTime,.15);return true}
+  AC.resume().catch(()=>{});MASTER.gain.cancelScheduledValues(AC.currentTime);MASTER.gain.setTargetAtTime(1,AC.currentTime,.15);return true}
 function chime(){[523.25,659.25,783.99].forEach((f,i)=>setTimeout(()=>pluck(f,W/2,.9,true),i*110))}
 function audioOff(){if(AC){MASTER.gain.setTargetAtTime(0,AC.currentTime,.2)}}
 function pluck(f,x,v,force){if((!SOUND&&!force)||!AC)return;const t0=AC.currentTime,g=AC.createGain(),o=AC.createOscillator(),o2=AC.createOscillator(),g2=AC.createGain();
@@ -383,12 +383,15 @@ $('lbP').onclick=()=>lbShow(li-1);$('lbN').onclick=()=>lbShow(li+1);$('lbX').onc
 function setFx(m){MODE=m;fresh=true;CELLS=null;clearAll();document.querySelectorAll('[data-fx]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.fx===m));try{localStorage.setItem('fx',m)}catch(e){}if(reduce)frame()}
 $('bSeries').onclick=()=>openSeries(P[cur].series);
 $('bWork').onclick=closeAll;
-$('bSound').onclick=()=>{SOUND=!SOUND;if(SOUND){if(!audioOn())SOUND=false}else audioOff();$('bSound').textContent=SOUND?'Sound on':'Sound off';$('bSound').setAttribute('aria-pressed',SOUND)};
+$('bSound').onclick=e=>{e.stopPropagation();SOUND=!SOUND;USERMUTED=!SOUND;if(SOUND){if(!audioOn())SOUND=false}else audioOff();$('bSound').textContent=SOUND?'Sound on':'Sound off';$('bSound').setAttribute('aria-pressed',SOUND)};
 $('bIndex').onclick=()=>{closeAll();$('ovIndex').classList.add('on');press('bIndex')};
 $('bAbout').onclick=()=>{closeAll();$('ovAbout').classList.add('on');press('bAbout')};
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=closeAll);
 $('grid').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){if(+b.dataset.go<0){openSeries('formas')}else{closeAll();show(+b.dataset.go)}}});
 
+const wake=()=>{if(SOUND&&!USERMUTED)audioOn();if(AC&&AC.state==='running')['pointerdown','keydown','touchstart'].forEach(ev=>removeEventListener(ev,wake,true))};
+['pointerdown','keydown','touchstart'].forEach(ev=>addEventListener(ev,wake,true));
+try{audioOn()}catch(e){}
 resize();show(0);if(!reduce)requestAnimationFrame(frame);
 }
 </script>
