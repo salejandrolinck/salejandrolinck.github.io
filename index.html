@@ -366,7 +366,7 @@ $('prev').onclick=()=>show(cur-1);$('next').onclick=()=>show(cur+1);
 addEventListener('keydown',e=>{const lb=$('lb').classList.contains('on');if(e.key==='ArrowRight')lb?lbShow(li+1):show(cur+1);if(e.key==='ArrowLeft')lb?lbShow(li-1):show(cur-1);if(e.key==='Escape'){if(lb)$('lb').classList.remove('on');else closeAll()}});
 addEventListener('pointermove',e=>{mouse.x=e.clientX;mouse.y=e.clientY});
 addEventListener('pointerleave',()=>{mouse.x=mouse.y=-9999});
-cv.addEventListener('click',()=>show(cur+1));
+cv.addEventListener('click',()=>{if(cur)show(cur+1)});
 
 $('grid').innerHTML=IDX.map(g=>`<div><h3>${g.h}</h3><ul>${g.items.map(([n,i])=>i===null?`<li><span>${n}</span></li>`:`<li><button data-go="${i}">${n}</button></li>`).join('')}</ul></div>`).join('');
 const navs=['bWork','bIndex','bAbout'];
