@@ -39,7 +39,7 @@ a{color:inherit}
 </style>
 <canvas id="stage" aria-label="Generative form for the current project"></canvas>
 <header class="top mono">
-  <span class="name disp" id="topName" style="font-size:26px;color:var(--ink)">Sebastián Linck</span>
+  <span class="name"></span>
   <nav><button id="bSound" aria-pressed="true" aria-label="Sound">Sound on</button><button id="bWork" aria-pressed="true">Work</button><button id="bIndex">Index</button><button id="bAbout">About</button></nav>
 </header>
 
@@ -416,7 +416,7 @@ $('grid').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(
 const wake=()=>{if(SOUND&&!USERMUTED)audioOn();if(AC&&AC.state==='running')['pointerdown','keydown','touchstart'].forEach(ev=>removeEventListener(ev,wake,true))};
 ['pointerdown','keydown','touchstart'].forEach(ev=>addEventListener(ev,wake,true));
 try{audioOn()}catch(e){}
-resize();show(0);scramble($('bioName'),'Sebastián Linck',1100);scramble($('topName'),'Sebastián Linck',900);if(!reduce)requestAnimationFrame(frame);
+resize();show(0);scramble($('bioName'),'Sebastián Linck',1100);if(!reduce)requestAnimationFrame(frame);
 }
 </script>
 </body>
