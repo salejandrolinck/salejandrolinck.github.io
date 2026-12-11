@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sebastián Linck – portfolio prototype</title>
+<title>Sebastián Linck</title>
 <meta name="claude:search" content="Artist portfolio website built with creative code. A dark screen where thousands of light particles assemble into a different generative form for each project and scatter away from the cursor. A short bio, project captions with previous and next arrows, and a full index of works by discipline. Similar to a Cargo-style multimedia artist site.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
@@ -233,12 +233,12 @@ function draw(id,c,w,h){
 }
 function targets(id){
   const o=document.createElement('canvas');o.width=W;o.height=H;const c=o.getContext('2d'),im=IMG[id];
-  if(im){const s=Math.min(W*(innerWidth<700?.92:.5),H*.74)/Math.max(im.width,im.height),w=im.width*s,h=im.height*s,
-    ox=W*(innerWidth<700?.5:.56)-w/2,oy=H*(innerWidth<700?.42:.47)-h/2;c.drawImage(im,ox,oy,w,h)}
+  if(im){const s=Math.min(W*(innerWidth<700?.92:.42),H*.72)/Math.max(im.width,im.height),w=im.width*s,h=im.height*s,
+    ox=W*(innerWidth<700?.5:.54)-w/2,oy=H*(innerWidth<700?.42:.47)-h/2;c.drawImage(im,ox,oy,w,h)}
   else draw(id,c,W,H);
   const d=c.getImageData(0,0,W,H).data,pts=[],step=Math.max(2,Math.round(Math.min(W,H)/(im?300:260)));
   for(let y=0;y<H;y+=step)for(let x=0;x<W;x+=step){const k=(y*W+x)*4;if(d[k+3]<120)continue;
-    if(im){const r=d[k],g=d[k+1],b=d[k+2];if(r>200&&g>200&&b>200&&Math.max(r,g,b)-Math.min(r,g,b)<40)continue;pts.push([x,y,`rgb(${r},${g},${b})`])}
+    if(im){const r=d[k],g=d[k+1],b=d[k+2];if(Math.min(r,g,b)>140&&Math.max(r,g,b)-Math.min(r,g,b)<50)continue;pts.push([x,y,`rgb(${r},${g},${b})`])}
     else pts.push([x,y])}
   for(let i=pts.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[pts[i],pts[j]]=[pts[j],pts[i]]}
   return pts;
