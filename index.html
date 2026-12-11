@@ -71,7 +71,6 @@ a{color:inherit}
   <h2 id="cTitle"></h2>
   <p class="meta mono" id="cMeta"></p>
   <p class="desc" id="cDesc"></p>
-  <div class="fx mono" id="fx" role="group" aria-label="Effect"><span>effect</span><button data-fx="dust">dust</button><button data-fx="flow">flow</button><button data-fx="strokes">strokes</button><button data-fx="mosaic">mosaic</button></div>
   <button class="series mono" id="bSeries" hidden>View series →</button>
   <div class="ctrl mono">
     <button id="prev" aria-label="Previous project">←</button>
@@ -263,7 +262,7 @@ function resize(){
 const ro=new ResizeObserver(()=>resize());ro.observe(document.body);
 
 let t=0,col=P[0].hue.slice(),SRC=null,CELLS=null,AG=[],MODE='dust',fresh=true;
-try{MODE=localStorage.getItem('fx')||'dust'}catch(e){}
+
 const nz=(x,y)=>Math.sin(x*.0075+t*.35)+Math.sin(y*.0105-t*.25)+Math.sin((x+y)*.0045+t*.12)+Math.sin((x-y)*.006-t*.18);
 function colAt(x,y,base){if(!SRC||!SRC.im)return base;x|=0;y|=0;if(x<0||y<0||x>=W||y>=H)return null;const k=(y*W+x)*4,d=SRC.d;
   if(d[k+3]<120)return null;const r=d[k],g=d[k+1],b=d[k+2];if(Math.min(r,g,b)>140&&Math.max(r,g,b)-Math.min(r,g,b)<50)return null;return `rgb(${r},${g},${b})`}
@@ -341,7 +340,6 @@ function lbShow(i){li=(i+SER.items.length)%SER.items.length;const [f,m]=SER.item
 $('masonry').addEventListener('click',e=>{const f=e.target.closest('figure');if(f)lbShow(+f.dataset.i)});
 $('lbP').onclick=()=>lbShow(li-1);$('lbN').onclick=()=>lbShow(li+1);$('lbX').onclick=()=>$('lb').classList.remove('on');
 function setFx(m){MODE=m;fresh=true;CELLS=null;clearAll();document.querySelectorAll('[data-fx]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.fx===m));try{localStorage.setItem('fx',m)}catch(e){}if(reduce)frame()}
-$('fx').addEventListener('click',e=>{const b=e.target.closest('[data-fx]');if(b)setFx(b.dataset.fx)});
 $('bSeries').onclick=()=>openSeries(P[cur].series);
 $('bWork').onclick=closeAll;
 $('bIndex').onclick=()=>{closeAll();$('ovIndex').classList.add('on');press('bIndex')};
@@ -349,7 +347,7 @@ $('bAbout').onclick=()=>{closeAll();$('ovAbout').classList.add('on');press('bAbo
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=closeAll);
 $('grid').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){if(+b.dataset.go<0){openSeries('formas')}else{closeAll();show(+b.dataset.go)}}});
 
-resize();show(0);setFx(MODE);if(!reduce)requestAnimationFrame(frame);
+resize();show(0);if(!reduce)requestAnimationFrame(frame);
 }
 </script>
 </body>
