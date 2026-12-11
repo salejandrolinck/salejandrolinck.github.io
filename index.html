@@ -6,7 +6,7 @@
 <title>Sebastián Linck</title>
 <meta name="claude:search" content="Artist portfolio website built with creative code. A dark screen where thousands of light particles assemble into a different generative form for each project and scatter away from the cursor. A short bio, project captions with previous and next arrows, and a full index of works by discipline. Similar to a Cargo-style multimedia artist site.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Martian+Mono:wdth,wght@75..112.5,400..800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Martian+Mono:wdth,wght@75..112.5,300..800&family=VT323&display=swap" rel="stylesheet">
 <style>
 /* VOICE: quiet, nocturnal, an artist's instrument panel.
    IDEA: a dusk sky where light dust gathers into each work's form.
@@ -16,9 +16,11 @@
 :root{color-scheme:dark;--bg:#0b0c0e;--ink:#e9e5dd;--dim:#8a877f;--line:#2a2b2e;--acc:#ff8a6b}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 "Space Mono",ui-monospace,monospace;overflow:hidden}
-.mono{font-family:"Space Mono",ui-monospace,monospace;font-size:12.5px;letter-spacing:.01em}
-.disp{font-family:"Martian Mono",ui-monospace,monospace;font-stretch:75%;font-weight:700;text-transform:uppercase;letter-spacing:.02em}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 "Martian Mono",ui-monospace,monospace;overflow:hidden}
+.mono{font-family:"Martian Mono",ui-monospace,monospace;font-size:12.5px;letter-spacing:.01em}
+.disp{font-family:"VT323",ui-monospace,monospace;font-weight:400;text-transform:uppercase;letter-spacing:.01em;line-height:.9}
+.px{font-family:"VT323",ui-monospace,monospace!important;font-weight:400!important;font-stretch:100%!important;text-transform:uppercase;text-shadow:2px 2px 0 rgba(255,138,107,.55),4px 4px 0 rgba(11,12,14,.9)}
+body{font-stretch:87.5%;font-weight:350}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
 a{color:inherit}
 :focus-visible{outline:1px solid var(--acc);outline-offset:4px}
@@ -37,7 +39,7 @@ a{color:inherit}
 </style>
 <canvas id="stage" aria-label="Generative form for the current project"></canvas>
 <header class="top mono">
-  <span class="name disp" style="font-size:15px;color:var(--ink)">Sebastián Linck</span>
+  <span class="name disp" id="topName" style="font-size:26px;color:var(--ink)">Sebastián Linck</span>
   <nav><button id="bSound" aria-pressed="true" aria-label="Sound">Sound on</button><button id="bWork" aria-pressed="true">Work</button><button id="bIndex">Index</button><button id="bAbout">About</button></nav>
 </header>
 
@@ -50,14 +52,14 @@ a{color:inherit}
 .bio{transition:opacity .5s}
 </style>
 <aside class="bio" id="bio">
-  <div class="tag mono"><span class="disp" style="font-size:20px;color:var(--ink)">Sebastián Linck</span><span>[ 001 ]</span></div>
+  <div class="tag mono"><span class="disp px" id="bioName" style="font-size:44px;color:var(--ink)">Sebastián Linck</span><span>[ 001 ]</span></div>
   <p>I’m an Argentine creative director and visual artist. For twenty years I’ve directed campaigns and brands; in parallel I paint, draw and photograph.</p>
   <p>My personal work looks at form and at everyday rituals: the shapes I’ve sketched for years, and the neighbours who still take their chairs out to the sidewalk at dusk.</p>
 </aside>
 
 <style>
 .cap{position:fixed;right:22px;bottom:22px;z-index:2;text-align:right;max-width:min(420px,60vw)}
-.cap h2{margin:0;font:700 22px/1.1 "Martian Mono",monospace;font-stretch:75%;text-transform:uppercase;letter-spacing:.02em}
+.cap h2{margin:0;font:400 clamp(40px,5.5vw,72px)/.85 "VT323",monospace;text-transform:uppercase}
 .cap .meta{color:var(--dim);margin:4px 0 0}
 .cap .desc{color:#cfcbc2;font-size:12.5px;margin:10px 0 0}
 .cap{text-shadow:0 0 10px #0b0c0e,0 0 3px #0b0c0e}
@@ -70,7 +72,7 @@ a{color:inherit}
 .series{margin-top:10px;min-height:44px;color:var(--acc)}.series:hover{text-decoration:underline}
 </style>
 <section class="cap" id="cap" aria-live="polite">
-  <h2 id="cTitle"></h2>
+  <h2 id="cTitle" class="px"></h2>
   <p class="meta mono" id="cMeta"></p>
   <p class="desc" id="cDesc"></p>
   <button class="series mono" id="bSeries" hidden>View series →</button>
@@ -86,18 +88,18 @@ a{color:inherit}
 .ov.on{display:block}
 .ov .close{position:fixed;top:14px;right:22px;min-height:44px;color:var(--dim)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:36px 40px;max-width:1240px}
-.grid h3{margin:0 0 10px;padding-bottom:8px;border-bottom:1px solid var(--line);font:700 17px/1.2 "Martian Mono",monospace;font-stretch:75%;text-transform:uppercase}
+.grid h3{margin:0 0 10px;padding-bottom:8px;border-bottom:1px solid var(--line);font:400 28px/1 "VT323",monospace;text-transform:uppercase}
 .grid ul{list-style:none;margin:0;padding:0}
 .grid li{color:var(--dim);padding:3px 0}
 .grid li button{color:#cfcbc2;text-align:left;min-height:28px}
 .grid li button:hover{color:var(--acc)}
 .grid li span{color:var(--dim)}
 .about{max-width:620px}
-.shead{max-width:1240px;margin-bottom:26px}.shead h2{margin:0;font:700 28px/1.1 "Martian Mono",monospace;font-stretch:75%;text-transform:uppercase;letter-spacing:.02em}.shead p{margin:6px 0 0;color:var(--dim)}
+.shead{max-width:1240px;margin-bottom:26px}.shead h2{margin:0;font:400 clamp(44px,7vw,96px)/.85 "VT323",monospace;text-transform:uppercase}.shead p{margin:6px 0 0;color:var(--dim)}
 .masonry{columns:3 280px;column-gap:18px;max-width:1240px}
 .masonry figure{margin:0 0 18px;break-inside:avoid;cursor:zoom-in}
 .masonry img{width:100%;display:block;background:#16171a}
-.masonry figcaption{display:flex;justify-content:space-between;color:var(--dim);font:12px "Space Mono",monospace;padding-top:6px}
+.masonry figcaption{display:flex;justify-content:space-between;color:var(--dim);font:12px "Martian Mono",monospace;padding-top:6px}
 .lb{position:fixed;inset:0;z-index:6;background:rgba(8,9,10,.97);display:none;place-items:center;padding:60px 16px 70px}
 .lb.on{display:grid}.lb img{max-width:100%;max-height:calc(100vh - 140px);object-fit:contain}
 .lb .close{position:fixed;top:14px;right:22px;min-height:44px;color:var(--dim)}
@@ -105,11 +107,11 @@ a{color:inherit}
 .lbbar button{width:44px;height:44px;color:var(--dim);font-size:18px}.lbbar button:hover{color:var(--acc)}
 .about p{font-size:13.5px;color:#cfcbc2}
 .cv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:28px 40px;margin:30px 0}
-.cv h3{margin:0 0 8px;padding-bottom:6px;border-bottom:1px solid var(--line);font:700 15px/1.2 "Martian Mono",monospace;font-stretch:75%;text-transform:uppercase;color:var(--ink)}
+.cv h3{margin:0 0 8px;padding-bottom:6px;border-bottom:1px solid var(--line);font:400 26px/1 "VT323",monospace;text-transform:uppercase;color:var(--ink)}
 .cv ul{list-style:none;margin:0;padding:0}
 .cv li{color:#cfcbc2;padding:3px 0;font-size:12.5px}
 .cv li a{color:#cfcbc2;text-decoration:underline;text-decoration-color:#55534e;text-underline-offset:3px}.cv li a:hover{color:var(--acc)}
-.cv li span{color:var(--dim);font:12px "Space Mono",monospace;margin-left:6px}
+.cv li span{color:var(--dim);font:12px "Martian Mono",monospace;margin-left:6px}
 .about{max-width:880px}
 </style>
 <div class="ov" id="ovIndex" role="dialog" aria-label="Index">
@@ -118,7 +120,7 @@ a{color:inherit}
 </div>
 <div class="ov" id="ovSeries" role="dialog" aria-label="Series">
   <button class="close mono" data-close>[ × ]</button>
-  <div class="shead"><h2 id="sTitle"></h2><p id="sDesc"></p></div>
+  <div class="shead"><h2 id="sTitle" class="px"></h2><p id="sDesc"></p></div>
   <div class="masonry" id="masonry"></div>
 </div>
 <div class="lb" id="lb" role="dialog" aria-label="Artwork">
@@ -372,9 +374,15 @@ function frame(){
 }
 
 const $=id=>document.getElementById(id);
+const GL='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&$!?/<>*+=';
+function scramble(el,text,dur){if(!el)return;dur=dur||650;text=String(text);if(reduce){el.textContent=text;return}
+  const t0=performance.now(),n=text.length;el._sc=(el._sc||0)+1;const id=el._sc;
+  (function step(now){if(el._sc!==id)return;const p=Math.min(1,(now-t0)/dur),k=Math.floor(p*n);let o='';
+    for(let i=0;i<n;i++){const ch=text[i];o+=i<k||ch===' '||ch==='/'||ch==='·'?ch:GL[Math.random()*GL.length|0]}
+    el.textContent=o;if(p<1)requestAnimationFrame(step)})(t0)}
 function show(i){
   cur=(i+P.length)%P.length;const p=P[cur];
-  $('cTitle').textContent=p.t;$('cMeta').textContent=p.m;$('cDesc').textContent=p.d;
+  scramble($('cTitle'),p.t,700);$('cMeta').textContent=p.m;$('cDesc').textContent=p.d;
   $('bSeries').hidden=!p.series;$('count').textContent=cur?`[ ${String(cur).padStart(2,'0')} / ${String(P.length-1).padStart(2,'0')} ]`:`[ ${String(P.length-1).padStart(2,'0')} works ]`;
   fresh=true;setTargets();if(reduce){cx.fillStyle='#0b0c0e';cx.fillRect(0,0,W,H);frame()}
 }
@@ -389,7 +397,7 @@ const navs=['bWork','bIndex','bAbout'];
 function press(id){navs.forEach(n=>$(n).setAttribute('aria-pressed',n===id))}
 function closeAll(){['ovIndex','ovAbout','ovSeries','lb'].forEach(i=>$(i).classList.remove('on'));press('bWork')}
 let SER=null,li=0;
-function openSeries(key){SER=SERIES[key];closeAll();$('sTitle').textContent=SER.t;$('sDesc').textContent=SER.d;
+function openSeries(key){SER=SERIES[key];closeAll();scramble($('sTitle'),SER.t,800);$('sDesc').textContent=SER.d;
   $('masonry').innerHTML=SER.items.map(([f,m],i)=>`<figure data-i="${i}"><img loading="lazy" src="formas/thumbs/${f}.jpg" alt="${SER.t} ${String(i+1).padStart(2,'0')}, ${m}"><figcaption><span>${String(i+1).padStart(2,'0')}</span><span>${m}</span></figcaption></figure>`).join('');
   $('ovSeries').classList.add('on')}
 function lbShow(i){li=(i+SER.items.length)%SER.items.length;const [f,m]=SER.items[li];$('lbImg').src=`formas/${f}.jpg`;$('lbImg').alt=`${SER.t} ${li+1}, ${m}`;
@@ -400,15 +408,15 @@ function setFx(m){MODE=m;fresh=true;CELLS=null;clearAll();document.querySelector
 $('bSeries').onclick=()=>openSeries(P[cur].series);
 $('bWork').onclick=closeAll;
 $('bSound').onclick=e=>{e.stopPropagation();SOUND=!SOUND;USERMUTED=!SOUND;if(SOUND){if(!audioOn())SOUND=false}else audioOff();$('bSound').textContent=SOUND?'Sound on':'Sound off';$('bSound').setAttribute('aria-pressed',SOUND)};
-$('bIndex').onclick=()=>{closeAll();$('ovIndex').classList.add('on');press('bIndex')};
-$('bAbout').onclick=()=>{closeAll();$('ovAbout').classList.add('on');press('bAbout')};
+$('bIndex').onclick=()=>{closeAll();$('ovIndex').classList.add('on');press('bIndex');document.querySelectorAll('#grid h3').forEach((h,i)=>{h._t=h._t||h.textContent;setTimeout(()=>scramble(h,h._t,500),i*90)})};
+$('bAbout').onclick=()=>{closeAll();$('ovAbout').classList.add('on');press('bAbout');document.querySelectorAll('.cv h3').forEach((h,i)=>{h._t=h._t||h.textContent;setTimeout(()=>scramble(h,h._t,450),i*70)})};
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=closeAll);
 $('grid').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){if(+b.dataset.go<0){openSeries('formas')}else{closeAll();show(+b.dataset.go)}}});
 
 const wake=()=>{if(SOUND&&!USERMUTED)audioOn();if(AC&&AC.state==='running')['pointerdown','keydown','touchstart'].forEach(ev=>removeEventListener(ev,wake,true))};
 ['pointerdown','keydown','touchstart'].forEach(ev=>addEventListener(ev,wake,true));
 try{audioOn()}catch(e){}
-resize();show(0);if(!reduce)requestAnimationFrame(frame);
+resize();show(0);scramble($('bioName'),'Sebastián Linck',1100);scramble($('topName'),'Sebastián Linck',900);if(!reduce)requestAnimationFrame(frame);
 }
 </script>
 </body>
