@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sebastián Linck – portfolio prototype</title>
-<meta name="claude:search" content="Prototype home page for an artist portfolio website built with creative code. A dark screen where thousands of light particles assemble into a different generative form for each project and scatter away from the cursor. A short bio, project captions with previous and next arrows, and a full index of works by discipline. Similar to a Cargo-style multimedia artist site.">
+<meta name="claude:search" content="Artist portfolio website built with creative code. A dark screen where thousands of light particles assemble into a different generative form for each project and scatter away from the cursor. A short bio, project captions with previous and next arrows, and a full index of works by discipline. Similar to a Cargo-style multimedia artist site.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -52,7 +52,6 @@ a{color:inherit}
   <div class="tag mono"><span>Sebastián Linck</span><span>[ 001 ]</span></div>
   <p>I’m an Argentine creative director and visual artist. For twenty years I’ve directed campaigns and brands; in parallel I paint, draw and photograph.</p>
   <p>My personal work looks at form and at everyday rituals: the shapes I’ve sketched for years, and the neighbours who still take their chairs out to the sidewalk at dusk.</p>
-  <p class="note mono">Prototype · forms are placeholders until the real sketches are loaded</p>
 </aside>
 
 <style>
@@ -64,11 +63,13 @@ a{color:inherit}
 .ctrl button{width:44px;height:44px;color:var(--dim);font-size:18px}
 .ctrl button:hover{color:var(--acc)}
 .ctrl .count{color:var(--dim);margin:0 4px}
+.series{margin-top:10px;min-height:44px;color:var(--acc)}.series:hover{text-decoration:underline}
 </style>
 <section class="cap" id="cap" aria-live="polite">
   <h2 id="cTitle"></h2>
   <p class="meta mono" id="cMeta"></p>
   <p class="desc" id="cDesc"></p>
+  <button class="series mono" id="bSeries" hidden>View series →</button>
   <div class="ctrl mono">
     <button id="prev" aria-label="Previous project">←</button>
     <span class="count" id="count"></span>
@@ -88,6 +89,16 @@ a{color:inherit}
 .grid li button:hover{color:var(--acc)}
 .grid li span{color:var(--dim)}
 .about{max-width:620px}
+.shead{max-width:1240px;margin-bottom:26px}.shead h2{margin:0;font:500 15px/1.3 "IBM Plex Mono",monospace;letter-spacing:.02em}.shead p{margin:6px 0 0;color:var(--dim)}
+.masonry{columns:3 280px;column-gap:18px;max-width:1240px}
+.masonry figure{margin:0 0 18px;break-inside:avoid;cursor:zoom-in}
+.masonry img{width:100%;display:block;background:#16171a}
+.masonry figcaption{display:flex;justify-content:space-between;color:var(--dim);font:12px "IBM Plex Mono",monospace;padding-top:6px}
+.lb{position:fixed;inset:0;z-index:6;background:rgba(8,9,10,.97);display:none;place-items:center;padding:60px 16px 70px}
+.lb.on{display:grid}.lb img{max-width:100%;max-height:calc(100vh - 140px);object-fit:contain}
+.lb .close{position:fixed;top:14px;right:22px;min-height:44px;color:var(--dim)}
+.lbbar{position:fixed;bottom:12px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:14px;color:var(--dim)}
+.lbbar button{width:44px;height:44px;color:var(--dim);font-size:18px}.lbbar button:hover{color:var(--acc)}
 .about p{font-size:16px;color:#cfcbc2}
 .cv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:28px 40px;margin:30px 0}
 .cv h3{margin:0 0 8px;padding-bottom:6px;border-bottom:1px solid var(--line);font:500 13px/1.3 "IBM Plex Mono",monospace;color:var(--dim)}
@@ -99,6 +110,16 @@ a{color:inherit}
 <div class="ov" id="ovIndex" role="dialog" aria-label="Index">
   <button class="close mono" data-close>[ × ]</button>
   <div class="grid" id="grid"></div>
+</div>
+<div class="ov" id="ovSeries" role="dialog" aria-label="Series">
+  <button class="close mono" data-close>[ × ]</button>
+  <div class="shead"><h2 id="sTitle"></h2><p id="sDesc"></p></div>
+  <div class="masonry" id="masonry"></div>
+</div>
+<div class="lb" id="lb" role="dialog" aria-label="Artwork">
+  <button class="close mono" id="lbX">[ × ]</button>
+  <img id="lbImg" alt="">
+  <div class="lbbar mono"><button id="lbP" aria-label="Previous">←</button><span id="lbCap"></span><button id="lbN" aria-label="Next">→</button></div>
 </div>
 <div class="ov" id="ovAbout" role="dialog" aria-label="About">
   <button class="close mono" data-close>[ × ]</button>
@@ -156,13 +177,18 @@ a{color:inherit}
 <script>
 {
 const P=[
- {id:'formas',t:'FORMAS',m:'2022 – ongoing · Painting, drawing, generative',d:'Years of studying form on paper, translated into code: the same curves, now made of light.',hue:[233,229,221]},
+ {id:'formas',t:'FORMAS',m:'Ongoing · Painting, drawing, collage',d:'A long study of form, and of no-form, and of colour: canvases, markers on paper and sketchbooks. Here, one of the paintings rebuilt as light.',hue:[233,229,221],img:'formas/formas-02.jpg',series:'formas'},
  {id:'vereda',t:'VEREDA',m:'2026 – 2027 · Photography, short film, sound',d:'At dusk in Concepción del Uruguay, neighbours carry their chairs to the sidewalk. A portrait of a ritual that is disappearing.',hue:[255,170,140]},
  {id:'motion',t:'MOTION CLINIC',m:'2025 · Campaign',d:'Campaign for a physiotherapy and movement clinic.',hue:[200,220,235]},
  {id:'descanso',t:'SEMANA DEL DESCANSO',m:'2026 · General direction with Gabriel Linck',d:'A national week dedicated to rest.',hue:[190,195,255]}
 ];
+const SERIES={formas:{t:'FORMAS',d:'A study of form, and of no-form, and of colour.',items:[
+ ['formas-01','Acrylic on canvas'],['formas-02','Acrylic on canvas'],['formas-03','Acrylic and collage on canvas'],
+ ['formas-04','Acrylic on canvas'],['formas-05','Acrylic on paper'],['formas-06','Markers on paper'],
+ ['formas-07','Markers on paper'],['formas-08','Markers in sketchbook']]}};
+const IMG={};P.forEach(p=>{if(p.img){const im=new Image();im.onload=()=>{IMG[p.id]=im;if(P[cur].id===p.id)setTargets()};im.src=p.img}});
 const IDX=[
- {h:'Personal work',items:[['Formas',0],['Vereda',1]]},
+ {h:'Personal work',items:[['Formas',0],['Formas — series',-1],['Vereda',1]]},
  {h:'Direction',items:[['Motion Clinic',2],['Semana del Descanso',3]]},
  {h:'Digital product',items:[['SherpAD — AI shopping assistant',null]]},
  {h:'Training',items:[['Creative Director Program, Miami Ad School',null],['MBA, IAE Business School',null]]}
@@ -170,7 +196,7 @@ const IDX=[
 const cv=document.getElementById('stage'),cx=cv.getContext('2d');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let W=0,H=0,DPR=1,cur=0,parts=[],mouse={x:-9999,y:-9999};
-const N=innerWidth<700?1400:2600;
+const N=innerWidth<700?2200:4200;
 
 function draw(id,c,w,h){
   const s=Math.min(w,h),ox=w*(innerWidth<700?.5:.56),oy=h*(innerWidth<700?.42:.47);
@@ -206,15 +232,20 @@ function draw(id,c,w,h){
   }
 }
 function targets(id){
-  const o=document.createElement('canvas');o.width=W;o.height=H;const c=o.getContext('2d');draw(id,c,W,H);
-  const d=c.getImageData(0,0,W,H).data,pts=[],step=Math.max(2,Math.round(Math.min(W,H)/260));
-  for(let y=0;y<H;y+=step)for(let x=0;x<W;x+=step)if(d[(y*W+x)*4+3]>120)pts.push([x,y]);
+  const o=document.createElement('canvas');o.width=W;o.height=H;const c=o.getContext('2d'),im=IMG[id];
+  if(im){const s=Math.min(W*(innerWidth<700?.92:.5),H*.74)/Math.max(im.width,im.height),w=im.width*s,h=im.height*s,
+    ox=W*(innerWidth<700?.5:.56)-w/2,oy=H*(innerWidth<700?.42:.47)-h/2;c.drawImage(im,ox,oy,w,h)}
+  else draw(id,c,W,H);
+  const d=c.getImageData(0,0,W,H).data,pts=[],step=Math.max(2,Math.round(Math.min(W,H)/(im?300:260)));
+  for(let y=0;y<H;y+=step)for(let x=0;x<W;x+=step){const k=(y*W+x)*4;if(d[k+3]<120)continue;
+    if(im){const r=d[k],g=d[k+1],b=d[k+2];if(r>200&&g>200&&b>200&&Math.max(r,g,b)-Math.min(r,g,b)<40)continue;pts.push([x,y,`rgb(${r},${g},${b})`])}
+    else pts.push([x,y])}
   for(let i=pts.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[pts[i],pts[j]]=[pts[j],pts[i]]}
   return pts;
 }
 function setTargets(){
   const pts=targets(P[cur].id);if(!pts.length)return;
-  parts.forEach((p,i)=>{const q=pts[i%pts.length];p.tx=q[0]+(Math.random()-.5)*1.5;p.ty=q[1]+(Math.random()-.5)*1.5;
+  parts.forEach((p,i)=>{const q=pts[i%pts.length];p.tx=q[0]+(Math.random()-.5)*1.5;p.ty=q[1]+(Math.random()-.5)*1.5;p.c=q[2]||null;
     if(reduce){p.x=p.tx;p.y=p.ty}});
 }
 function resize(){
@@ -229,14 +260,14 @@ let t=0,col=P[0].hue.slice();
 function frame(){
   t+=.016;const h=P[cur].hue;for(let k=0;k<3;k++)col[k]+=(h[k]-col[k])*.04;
   cx.fillStyle='rgba(11,12,14,.32)';cx.fillRect(0,0,W,H);
-  cx.fillStyle=`rgb(${col[0]|0},${col[1]|0},${col[2]|0})`;
+  const base=`rgb(${col[0]|0},${col[1]|0},${col[2]|0})`;
   for(const p of parts){
     let ax=(p.tx-p.x)*.012,ay=(p.ty-p.y)*.012;
     const dx=p.x-mouse.x,dy=p.y-mouse.y,d2=dx*dx+dy*dy;
     if(d2<14000){const f=(14000-d2)/14000*1.6/Math.sqrt(d2+1);ax+=dx*f;ay+=dy*f}
     ax+=Math.cos(t*1.3+p.ph)*.05;ay+=Math.sin(t*1.1+p.ph)*.05;
     p.vx=(p.vx+ax)*.88;p.vy=(p.vy+ay)*.88;p.x+=p.vx;p.y+=p.vy;
-    cx.globalAlpha=.55+.45*Math.sin(t*2+p.ph)**2;cx.fillRect(p.x,p.y,p.s,p.s);
+    cx.fillStyle=p.c||base;cx.globalAlpha=(p.c?.8:.55)+(p.c?.2:.45)*Math.sin(t*2+p.ph)**2;cx.fillRect(p.x,p.y,p.c?p.s+.8:p.s,p.c?p.s+.8:p.s);
   }
   cx.globalAlpha=1;
   if(!reduce)requestAnimationFrame(frame);
@@ -246,11 +277,11 @@ const $=id=>document.getElementById(id);
 function show(i){
   cur=(i+P.length)%P.length;const p=P[cur];
   $('cTitle').textContent=p.t;$('cMeta').textContent=p.m;$('cDesc').textContent=p.d;
-  $('count').textContent=`[ ${String(cur+1).padStart(2,'0')} / ${String(P.length).padStart(2,'0')} ]`;
+  $('bSeries').hidden=!p.series;$('count').textContent=`[ ${String(cur+1).padStart(2,'0')} / ${String(P.length).padStart(2,'0')} ]`;
   setTargets();if(reduce){cx.fillStyle='#0b0c0e';cx.fillRect(0,0,W,H);frame()}
 }
 $('prev').onclick=()=>show(cur-1);$('next').onclick=()=>show(cur+1);
-addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1);if(e.key==='Escape')closeAll()});
+addEventListener('keydown',e=>{const lb=$('lb').classList.contains('on');if(e.key==='ArrowRight')lb?lbShow(li+1):show(cur+1);if(e.key==='ArrowLeft')lb?lbShow(li-1):show(cur-1);if(e.key==='Escape'){if(lb)$('lb').classList.remove('on');else closeAll()}});
 addEventListener('pointermove',e=>{mouse.x=e.clientX;mouse.y=e.clientY});
 addEventListener('pointerleave',()=>{mouse.x=mouse.y=-9999});
 cv.addEventListener('click',()=>show(cur+1));
@@ -258,12 +289,21 @@ cv.addEventListener('click',()=>show(cur+1));
 $('grid').innerHTML=IDX.map(g=>`<div><h3>${g.h}</h3><ul>${g.items.map(([n,i])=>i===null?`<li><span>${n}</span></li>`:`<li><button data-go="${i}">${n}</button></li>`).join('')}</ul></div>`).join('');
 const navs=['bWork','bIndex','bAbout'];
 function press(id){navs.forEach(n=>$(n).setAttribute('aria-pressed',n===id))}
-function closeAll(){$('ovIndex').classList.remove('on');$('ovAbout').classList.remove('on');press('bWork')}
+function closeAll(){['ovIndex','ovAbout','ovSeries','lb'].forEach(i=>$(i).classList.remove('on'));press('bWork')}
+let SER=null,li=0;
+function openSeries(key){SER=SERIES[key];closeAll();$('sTitle').textContent=SER.t;$('sDesc').textContent=SER.d;
+  $('masonry').innerHTML=SER.items.map(([f,m],i)=>`<figure data-i="${i}"><img loading="lazy" src="formas/thumbs/${f}.jpg" alt="${SER.t} ${String(i+1).padStart(2,'0')}, ${m}"><figcaption><span>${String(i+1).padStart(2,'0')}</span><span>${m}</span></figcaption></figure>`).join('');
+  $('ovSeries').classList.add('on')}
+function lbShow(i){li=(i+SER.items.length)%SER.items.length;const [f,m]=SER.items[li];$('lbImg').src=`formas/${f}.jpg`;$('lbImg').alt=`${SER.t} ${li+1}, ${m}`;
+  $('lbCap').textContent=`[ ${String(li+1).padStart(2,'0')} / ${String(SER.items.length).padStart(2,'0')} ]  ${m}`;$('lb').classList.add('on')}
+$('masonry').addEventListener('click',e=>{const f=e.target.closest('figure');if(f)lbShow(+f.dataset.i)});
+$('lbP').onclick=()=>lbShow(li-1);$('lbN').onclick=()=>lbShow(li+1);$('lbX').onclick=()=>$('lb').classList.remove('on');
+$('bSeries').onclick=()=>openSeries(P[cur].series);
 $('bWork').onclick=closeAll;
 $('bIndex').onclick=()=>{closeAll();$('ovIndex').classList.add('on');press('bIndex')};
 $('bAbout').onclick=()=>{closeAll();$('ovAbout').classList.add('on');press('bAbout')};
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=closeAll);
-$('grid').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){closeAll();show(+b.dataset.go)}});
+$('grid').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){if(+b.dataset.go<0){openSeries('formas')}else{closeAll();show(+b.dataset.go)}}});
 
 resize();show(0);if(!reduce)requestAnimationFrame(frame);
 }
