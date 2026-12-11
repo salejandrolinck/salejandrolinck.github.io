@@ -129,6 +129,7 @@ button.crow:hover,.citem.open>button.crow{color:var(--acc)}
 .vid .soon{position:absolute;inset:0;display:grid;place-items:center;color:var(--dim);font:400 24px/1 "VT323",monospace;text-transform:uppercase}
 .cinfo h4{margin:0 0 6px;font:400 20px/1 "VT323",monospace;text-transform:uppercase;color:var(--dim)}
 .cinfo p{margin:0 0 18px;color:#cfcbc2;font-size:13px}
+.vlist{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px}.vlist button{color:var(--dim);font-size:12px;min-height:32px}.vlist button[aria-pressed="true"],.vlist button:hover{color:var(--acc)}
 .cinfo .role{color:var(--ink);font-size:14px}
 @media(max-width:760px){.crow{grid-template-columns:44px 1fr 56px}.crow>:nth-child(3),.crow>:nth-child(4),.crow>:nth-child(5){display:none}.cbody{grid-template-columns:1fr}}
 </style>
@@ -434,15 +435,26 @@ $('bSound').onclick=e=>{e.stopPropagation();SOUND=!SOUND;USERMUTED=!SOUND;if(SOU
 $('bIndex').onclick=()=>{closeAll();$('ovIndex').classList.add('on');press('bIndex');document.querySelectorAll('#grid h3').forEach((h,i)=>{h._t=h._t||h.textContent;setTimeout(()=>scramble(h,h._t,500),i*90)})};
 $('bAbout').onclick=()=>{closeAll();$('ovAbout').classList.add('on');press('bAbout');document.querySelectorAll('.cv h3').forEach((h,i)=>{h._t=h._t||h.textContent;setTimeout(()=>scramble(h,h._t,450),i*70)})};
 const CAMP=[
- {ref:'C.01',t:'Levité',client:'Levité',agency:'Young & Rubicam',role:'Brand Manager',cat:'TV · Film',year:'2010',yt:'',
-  what:'Managed the brand and the account with the client, and followed the creative process and production through to air.',credits:'Agency / Young & Rubicam Argentina',awards:''}
+ {t:'Mister Trapo',sub:'#PasoAPaso',client:'Mister Trapo',agency:'Los Bravos',role:'',year:'',yt:[['_P2Fwu38dRQ','Film']]},
+ {t:'edding',sub:'La línea que más importa',client:'edding',agency:'',role:'',year:'',yt:[['7UbKw0i4GgA','Film']]},
+ {t:'Motion Clinic',sub:'',client:'Motion Clinic',agency:'Los Bravos',role:'',year:'2025',yt:[['Wtz3CphmNMg','Film 01'],['KgQPEBeSAog','Film 02']]},
+ {t:'Lo natural es para todos',sub:'',client:'Sierra de los Padres',agency:'',role:'',year:'',yt:[['Ki7QtY_SVU4','Film']]},
+ {t:'One of a Kind',sub:'',client:'Husqvarna',agency:'',role:'',year:'',yt:[['A8XINZxKXf0','Trailer'],['Kc68o9xXfmw','Máximo Cavazzani'],['-I6GP7ic_OY','Charly Karamanian'],['ZxOJA2T-TJg','Alejandra Hartman']]},
+ {t:'La casa de los artistas',sub:'',client:'',agency:'',role:'',year:'',yt:[['a5SAUxwsrzA','Film']]},
+ {t:'Cate-Ring',sub:'',client:'Moto Guzzi',agency:'',role:'',year:'',yt:[['e8Omx8X6ZzM','Film']]},
+ {t:'Feel the wind',sub:'',client:'Harley-Davidson',agency:'',role:'',year:'',yt:[['hom-Cwp_eG4','Film']]},
+ {t:'Levité',sub:'',client:'Levité',agency:'Young & Rubicam',role:'Brand Manager',year:'2010',cat:'TV · Film',yt:[],
+  what:'Managed the brand and the account with the client, and followed the creative process and production through to air.'}
 ];
-function ytId(u){const m=(u||'').match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/);return m?m[1]:(u&&u.length===11?u:'')}
-$('ctab').innerHTML='<div class="crow h"><span>Ref</span><span>Campaign</span><span>Client</span><span>Role</span><span>Agency</span><span>Year</span></div>'+CAMP.map((c,i)=>{const id=ytId(c.yt);
- return `<div class="citem"><button class="crow" data-c="${i}" aria-expanded="false"><span>${c.ref}</span><b>${c.t}</b><span>${c.client}</span><span>${c.role}</span><span>${c.agency}</span><span>${c.year}</span></button>
- <div class="cbody"><div class="vid">${id?`<button data-yt="${id}" aria-label="Play ${c.t}"><img loading="lazy" src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt=""><span class="play">[ ▶ PLAY ]</span></button>`:'<span class="soon">Video coming soon</span>'}</div>
- <div class="cinfo"><h4>My role</h4><p class="role">${c.role}</p><h4>What I did</h4><p>${c.what}</p>${c.cat?`<h4>Category</h4><p>${c.cat}</p>`:''}${c.credits?`<h4>Credits</h4><p>${c.credits}</p>`:''}${c.awards?`<h4>Awards</h4><p>${c.awards}</p>`:''}</div></div></div>`}).join('');
-$('ctab').addEventListener('click',e=>{const y=e.target.closest('[data-yt]');if(y){if(SOUND)$('bSound').click();y.parentNode._h=y.parentNode.innerHTML;y.parentNode.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${y.dataset.yt}?autoplay=1&rel=0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen title="Video"></iframe>`;return}
+CAMP.forEach((c,i)=>c.ref='C.'+String(i+1).padStart(2,'0'));
+const D=v=>v||'—';
+function player(id,t){return `<button data-yt="${id}" aria-label="Play ${t}"><img loading="lazy" src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt=""><span class="play">[ ▶ PLAY ]</span></button>`}
+$('ctab').innerHTML='<div class="crow h"><span>Ref</span><span>Campaign</span><span>Client</span><span>Role</span><span>Agency</span><span>Year</span></div>'+CAMP.map((c,i)=>{const v=c.yt[0];
+ return `<div class="citem"><button class="crow" data-c="${i}" aria-expanded="false"><span>${c.ref}</span><b>${c.t}</b><span>${D(c.client)}</span><span>${D(c.role)}</span><span>${D(c.agency)}</span><span>${D(c.year)}</span></button>
+ <div class="cbody"><div><div class="vid">${v?player(v[0],c.t):'<span class="soon">Video coming soon</span>'}</div>${c.yt.length>1?`<div class="vlist">${c.yt.map(([id,n],k)=>`<button data-sw="${id}" aria-pressed="${k===0}">${String(k+1).padStart(2,'0')} · ${n}</button>`).join('')}</div>`:''}</div>
+ <div class="cinfo">${c.sub?`<h4>Title</h4><p>${c.sub}</p>`:''}<h4>My role</h4><p class="role">${D(c.role)}</p>${c.what?`<h4>What I did</h4><p>${c.what}</p>`:''}${c.cat?`<h4>Category</h4><p>${c.cat}</p>`:''}${c.credits?`<h4>Credits</h4><p>${c.credits}</p>`:''}${c.awards?`<h4>Awards</h4><p>${c.awards}</p>`:''}</div></div></div>`}).join('');
+$('ctab').addEventListener('click',e=>{const sw=e.target.closest('[data-sw]');if(sw){const it=sw.closest('.citem'),vd=it.querySelector('.vid'),c=CAMP[+it.querySelector('[data-c]').dataset.c];vd._h=null;vd.innerHTML=player(sw.dataset.sw,c.t);it.querySelectorAll('[data-sw]').forEach(x=>x.setAttribute('aria-pressed',x===sw));vd.querySelector('[data-yt]').click();return}
+ const y=e.target.closest('[data-yt]');if(y){if(SOUND)$('bSound').click();const vd=y.parentNode;vd._h=vd._h||vd.innerHTML;vd.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${y.dataset.yt}?autoplay=1&rel=0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen title="Video"></iframe>`;return}
  const b=e.target.closest('[data-c]');if(!b)return;const it=b.parentNode,o=!it.classList.contains('open');it.classList.toggle('open',o);b.setAttribute('aria-expanded',o);if(o){const h=b.querySelector('b');h._t=h._t||h.textContent;scramble(h,h._t,500)}});
 $('bCamp').onclick=()=>{closeAll();$('ovCamp').classList.add('on');press('bCamp');scramble($('cTitle2'),'Campaigns',700);document.querySelectorAll('#ctab .crow b').forEach((h,i)=>{h._t=h._t||h.textContent;setTimeout(()=>scramble(h,h._t,450),i*80)})};
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=closeAll);
