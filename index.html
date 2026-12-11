@@ -63,12 +63,15 @@ a{color:inherit}
 .ctrl button{width:44px;height:44px;color:var(--dim);font-size:18px}
 .ctrl button:hover{color:var(--acc)}
 .ctrl .count{color:var(--dim);margin:0 4px}
+.fx{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:2px 12px;margin-top:14px;color:var(--dim)}
+.fx button{min-height:32px;color:var(--dim)}.fx button[aria-pressed=true]{color:var(--ink);text-decoration:underline;text-underline-offset:4px}.fx button:hover{color:var(--acc)}
 .series{margin-top:10px;min-height:44px;color:var(--acc)}.series:hover{text-decoration:underline}
 </style>
 <section class="cap" id="cap" aria-live="polite">
   <h2 id="cTitle"></h2>
   <p class="meta mono" id="cMeta"></p>
   <p class="desc" id="cDesc"></p>
+  <div class="fx mono" id="fx" role="group" aria-label="Effect"><span>effect</span><button data-fx="dust">dust</button><button data-fx="flow">flow</button><button data-fx="strokes">strokes</button><button data-fx="mosaic">mosaic</button></div>
   <button class="series mono" id="bSeries" hidden>View series →</button>
   <div class="ctrl mono">
     <button id="prev" aria-label="Previous project">←</button>
@@ -241,9 +244,12 @@ function targets(id){
     if(im){const r=d[k],g=d[k+1],b=d[k+2];if(Math.min(r,g,b)>140&&Math.max(r,g,b)-Math.min(r,g,b)<50)continue;pts.push([x,y,`rgb(${r},${g},${b})`])}
     else pts.push([x,y])}
   for(let i=pts.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[pts[i],pts[j]]=[pts[j],pts[i]]}
+  SRC={d,im:!!im,pts};
+  CELLS=null;
   return pts;
 }
 function setTargets(){
+  fresh=true;
   const pts=targets(P[cur].id);if(!pts.length)return;
   parts.forEach((p,i)=>{const q=pts[i%pts.length];p.tx=q[0]+(Math.random()-.5)*1.5;p.ty=q[1]+(Math.random()-.5)*1.5;p.c=q[2]||null;
     if(reduce){p.x=p.tx;p.y=p.ty}});
@@ -252,13 +258,49 @@ function resize(){
   DPR=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;
   cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0);
   if(!parts.length)for(let i=0;i<N;i++)parts.push({x:Math.random()*W,y:Math.random()*H,vx:0,vy:0,tx:0,ty:0,s:Math.random()*1.1+.5,ph:Math.random()*6.28});
-  setTargets();
+  CELLS=null;setTargets();
 }
 const ro=new ResizeObserver(()=>resize());ro.observe(document.body);
 
-let t=0,col=P[0].hue.slice();
+let t=0,col=P[0].hue.slice(),SRC=null,CELLS=null,AG=[],MODE='dust',fresh=true;
+try{MODE=localStorage.getItem('fx')||'dust'}catch(e){}
+const nz=(x,y)=>Math.sin(x*.0075+t*.35)+Math.sin(y*.0105-t*.25)+Math.sin((x+y)*.0045+t*.12)+Math.sin((x-y)*.006-t*.18);
+function colAt(x,y,base){if(!SRC||!SRC.im)return base;x|=0;y|=0;if(x<0||y<0||x>=W||y>=H)return null;const k=(y*W+x)*4,d=SRC.d;
+  if(d[k+3]<120)return null;const r=d[k],g=d[k+1],b=d[k+2];if(Math.min(r,g,b)>140&&Math.max(r,g,b)-Math.min(r,g,b)<50)return null;return `rgb(${r},${g},${b})`}
+function pick(){const q=SRC.pts[Math.random()*SRC.pts.length|0];return q}
+function spawn(a){let q=pick();if(mouse.x>0&&Math.random()<.35){const x=mouse.x+(Math.random()-.5)*160,y=mouse.y+(Math.random()-.5)*160;if(colAt(x,y,'x'))q=[x,y]}
+  a.x=q[0];a.y=q[1];a.age=0;a.life=60+Math.random()*140}
+function clearAll(){cx.globalAlpha=1;cx.fillStyle='#0b0c0e';cx.fillRect(0,0,W,H)}
+function fxFlow(base){
+  if(fresh){clearAll();AG=[];for(let i=0;i<(innerWidth<700?900:1800);i++){const a={};spawn(a);a.age=Math.random()*a.life;AG.push(a)}fresh=false}
+  cx.globalAlpha=1;cx.fillStyle='rgba(11,12,14,.035)';cx.fillRect(0,0,W,H);cx.lineWidth=1.3;cx.lineCap='round';
+  for(const a of AG){const ang=nz(a.x,a.y)*1.7;let nx=a.x+Math.cos(ang)*1.6,ny=a.y+Math.sin(ang)*1.6;
+    const dx=nx-mouse.x,dy=ny-mouse.y,d2=dx*dx+dy*dy;if(d2<9000){nx+=dx/Math.sqrt(d2+1)*2.2;ny+=dy/Math.sqrt(d2+1)*2.2}
+    const c=colAt(nx,ny,base);if(!c||++a.age>a.life){spawn(a);continue}
+    cx.strokeStyle=c;cx.globalAlpha=.55;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(nx,ny);cx.stroke();a.x=nx;a.y=ny}
+  cx.globalAlpha=1}
+function fxStrokes(base){
+  if(fresh){clearAll();fresh=false}
+  cx.lineCap='round';
+  for(let i=0;i<70;i++){let x,y;if(mouse.x>0&&Math.random()<.5){x=mouse.x+(Math.random()-.5)*220;y=mouse.y+(Math.random()-.5)*220}else{const q=pick();x=q[0];y=q[1]}
+    const c=colAt(x,y,base);if(!c)continue;const ang=nz(x,y)*1.3,L=6+Math.random()*20;
+    cx.strokeStyle=c;cx.globalAlpha=.75;cx.lineWidth=1.5+Math.random()*4;cx.beginPath();
+    cx.moveTo(x-Math.cos(ang)*L/2,y-Math.sin(ang)*L/2);cx.quadraticCurveTo(x+Math.sin(ang)*3,y-Math.cos(ang)*3,x+Math.cos(ang)*L/2,y+Math.sin(ang)*L/2);cx.stroke()}
+  cx.globalAlpha=1}
+function fxMosaic(base){
+  const g=innerWidth<700?11:14;
+  if(!CELLS){CELLS=[];for(let y=g/2;y<H;y+=g)for(let x=g/2;x<W;x+=g){const c=SRC&&SRC.im?colAt(x,y,base):null;
+    if(SRC&&SRC.im){if(c)CELLS.push([x,y,c])}else{const k=((y|0)*W+(x|0))*4;if(SRC&&SRC.d[k+3]>120)CELLS.push([x,y,null])}}}
+  clearAll();
+  for(const [x,y,c] of CELLS){const dx=x-mouse.x,dy=y-mouse.y,d=Math.sqrt(dx*dx+dy*dy);
+    const w=Math.sin(t*2.2-d*.035)*.5+.5,pull=d<180?(1-d/180):0,z=g*(.35+.55*w+.5*pull);
+    const ox=pull?dx/d*pull*-14:0,oy=pull?dy/d*pull*-14:0;
+    cx.fillStyle=c||base;cx.globalAlpha=.9;cx.fillRect(x-z/2+ox,y-z/2+oy,z,z)}
+  cx.globalAlpha=1}
 function frame(){
   t+=.016;const h=P[cur].hue;for(let k=0;k<3;k++)col[k]+=(h[k]-col[k])*.04;
+  if(MODE!=='dust'&&SRC&&SRC.pts.length){const base=`rgb(${col[0]|0},${col[1]|0},${col[2]|0})`;
+    (MODE==='flow'?fxFlow:MODE==='strokes'?fxStrokes:fxMosaic)(base);if(!reduce)requestAnimationFrame(frame);return}
   cx.fillStyle='rgba(11,12,14,.32)';cx.fillRect(0,0,W,H);
   const base=`rgb(${col[0]|0},${col[1]|0},${col[2]|0})`;
   for(const p of parts){
@@ -278,7 +320,7 @@ function show(i){
   cur=(i+P.length)%P.length;const p=P[cur];
   $('cTitle').textContent=p.t;$('cMeta').textContent=p.m;$('cDesc').textContent=p.d;
   $('bSeries').hidden=!p.series;$('count').textContent=`[ ${String(cur+1).padStart(2,'0')} / ${String(P.length).padStart(2,'0')} ]`;
-  setTargets();if(reduce){cx.fillStyle='#0b0c0e';cx.fillRect(0,0,W,H);frame()}
+  fresh=true;setTargets();if(reduce){cx.fillStyle='#0b0c0e';cx.fillRect(0,0,W,H);frame()}
 }
 $('prev').onclick=()=>show(cur-1);$('next').onclick=()=>show(cur+1);
 addEventListener('keydown',e=>{const lb=$('lb').classList.contains('on');if(e.key==='ArrowRight')lb?lbShow(li+1):show(cur+1);if(e.key==='ArrowLeft')lb?lbShow(li-1):show(cur-1);if(e.key==='Escape'){if(lb)$('lb').classList.remove('on');else closeAll()}});
@@ -298,6 +340,8 @@ function lbShow(i){li=(i+SER.items.length)%SER.items.length;const [f,m]=SER.item
   $('lbCap').textContent=`[ ${String(li+1).padStart(2,'0')} / ${String(SER.items.length).padStart(2,'0')} ]  ${m}`;$('lb').classList.add('on')}
 $('masonry').addEventListener('click',e=>{const f=e.target.closest('figure');if(f)lbShow(+f.dataset.i)});
 $('lbP').onclick=()=>lbShow(li-1);$('lbN').onclick=()=>lbShow(li+1);$('lbX').onclick=()=>$('lb').classList.remove('on');
+function setFx(m){MODE=m;fresh=true;CELLS=null;clearAll();document.querySelectorAll('[data-fx]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.fx===m));try{localStorage.setItem('fx',m)}catch(e){}if(reduce)frame()}
+$('fx').addEventListener('click',e=>{const b=e.target.closest('[data-fx]');if(b)setFx(b.dataset.fx)});
 $('bSeries').onclick=()=>openSeries(P[cur].series);
 $('bWork').onclick=closeAll;
 $('bIndex').onclick=()=>{closeAll();$('ovIndex').classList.add('on');press('bIndex')};
@@ -305,7 +349,7 @@ $('bAbout').onclick=()=>{closeAll();$('ovAbout').classList.add('on');press('bAbo
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=closeAll);
 $('grid').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){if(+b.dataset.go<0){openSeries('formas')}else{closeAll();show(+b.dataset.go)}}});
 
-resize();show(0);if(!reduce)requestAnimationFrame(frame);
+resize();show(0);setFx(MODE);if(!reduce)requestAnimationFrame(frame);
 }
 </script>
 </body>
