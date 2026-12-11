@@ -181,18 +181,19 @@ a{color:inherit}
 {
 const P=[
  {id:'home',t:'SELECTED WORK',m:'Painting · Photography · Direction',d:'Shapes cut out of my drawings. Move through them, or use the arrows and the Index to explore the work.',hue:[233,229,221]},
- {id:'formas',t:'FORMAS',m:'Ongoing · Painting, drawing, collage',d:'A long study of form, and of no-form, and of colour: canvases, markers on paper and sketchbooks. Here, one of the paintings rebuilt as light.',hue:[233,229,221],img:'formas/formas-02.jpg',series:'formas'},
+ {id:'formas',t:'FORMA / NO FORMA',m:'Ongoing · Painting, drawing, collage',d:'A long study of form, and of no-form, and of colour: canvases, markers on paper and sketchbooks. Here, one of the paintings rebuilt as light.',hue:[233,229,221],img:'formas/formas-02.jpg',series:'formas'},
  {id:'vereda',t:'VEREDA',m:'2026 – 2027 · Photography, short film, sound',d:'At dusk in Concepción del Uruguay, neighbours carry their chairs to the sidewalk. A portrait of a ritual that is disappearing.',hue:[255,170,140]},
  {id:'motion',t:'MOTION CLINIC',m:'2025 · Campaign',d:'Campaign for a physiotherapy and movement clinic.',hue:[200,220,235]},
  {id:'descanso',t:'SEMANA DEL DESCANSO',m:'2026 · General direction with Gabriel Linck',d:'A national week dedicated to rest.',hue:[190,195,255]}
 ];
-const SERIES={formas:{t:'FORMAS',d:'A study of form, and of no-form, and of colour.',items:[
+const SERIES={formas:{t:'FORMA / NO FORMA',d:'A study of form, and of no-form, and of colour: canvases, paper and sketchbooks.',items:[
  ['formas-01','Acrylic on canvas'],['formas-02','Acrylic on canvas'],['formas-03','Acrylic and collage on canvas'],
  ['formas-04','Acrylic on canvas'],['formas-05','Acrylic on paper'],['formas-06','Markers on paper'],
- ['formas-07','Markers on paper'],['formas-08','Markers in sketchbook']]}};
+ ['formas-07','Markers on paper'],['formas-08','Markers in sketchbook'],
+ ['formas-09','Markers in sketchbook'],['formas-10','Markers in sketchbook'],['formas-11','Markers in sketchbook'],['formas-12','Markers and pencil in sketchbook'],['formas-13','Markers in sketchbook'],['formas-14','Markers in sketchbook']]}};
 const IMG={};P.forEach(p=>{if(p.img){const im=new Image();im.onload=()=>{IMG[p.id]=im;if(P[cur].id===p.id)setTargets()};im.src=p.img}});
 const IDX=[
- {h:'Personal work',items:[['Formas',1],['Formas — series',-1],['Vereda',2]]},
+ {h:'Personal work',items:[['Forma / No forma',1],['Forma / No forma — series',-1],['Vereda',2]]},
  {h:'Direction',items:[['Motion Clinic',3],['Semana del Descanso',4]]},
  {h:'Digital product',items:[['SherpAD — AI shopping assistant',null]]},
  {h:'Training',items:[['Creative Director Program, Miami Ad School',null],['MBA, IAE Business School',null]]}
@@ -298,7 +299,7 @@ function fxMosaic(base){
     const ox=pull?dx/d*pull*-14:0,oy=pull?dy/d*pull*-14:0;
     cx.fillStyle=c||base;cx.globalAlpha=.9;cx.fillRect(x-z/2+ox,y-z/2+oy,z,z)}
   cx.globalAlpha=1}
-const SH=[["s01.webp",94,200],["s02.webp",51,61],["s03.webp",105,200],["s04.webp",171,157],["s05.webp",163,200],["s06.webp",90,200],["s07.webp",77,200],["s08.webp",123,200],["s09.webp",200,157],["s10.webp",73,64],["s11.webp",200,126],["s12.webp",200,90],["s13.webp",200,110],["s14.webp",99,200],["s15.webp",117,134],["s16.webp",116,150],["s17.webp",194,188],["s18.webp",72,178],["s19.webp",96,200],["s20.webp",116,112],["s21.webp",200,145],["s22.webp",87,200],["s23.webp",200,130],["s24.webp",98,200],["s25.webp",144,200],["s26.webp",178,200],["s27.webp",113,200],["s28.webp",100,200],["s29.webp",150,200],["s30.webp",200,179],["s31.webp",200,151],["s32.webp",124,200],["s33.webp",200,104],["s34.webp",200,83],["s35.webp",133,200],["s36.webp",200,193],["s37.webp",133,74],["s38.webp",78,200],["s39.webp",62,40],["s40.webp",53,81],["s41.webp",160,167],["s42.webp",151,136]];
+const SH=[["s01.webp",94,200],["s02.webp",51,61],["s03.webp",105,200],["s04.webp",171,157],["s05.webp",163,200],["s06.webp",90,200],["s07.webp",77,200],["s08.webp",123,200],["s09.webp",200,157],["s10.webp",73,64],["s11.webp",200,126],["s12.webp",200,90],["s13.webp",200,110],["s14.webp",99,200],["s15.webp",117,134],["s16.webp",116,150],["s17.webp",194,188],["s18.webp",72,178],["s19.webp",96,200],["s20.webp",116,112],["s21.webp",200,145],["s22.webp",87,200],["s23.webp",200,130],["s24.webp",98,200],["s25.webp",144,200],["s26.webp",178,200],["s27.webp",113,200],["s28.webp",100,200],["s29.webp",150,200],["s30.webp",200,179],["s31.webp",200,151],["s32.webp",124,200],["s33.webp",200,104],["s34.webp",200,83],["s35.webp",133,200],["s36.webp",200,193],["s37.webp",133,74],["s38.webp",78,200],["s39.webp",62,40],["s40.webp",53,81],["s41.webp",160,167],["s42.webp",151,136],["s43.webp",135,145],["s44.webp",134,200],["s45.webp",113,200],["s46.webp",197,200],["s47.webp",112,200],["s48.webp",169,200],["s49.webp",199,152],["s50.webp",130,200],["s51.webp",200,160],["s53.webp",43,64],["s54.webp",126,59],["s55.webp",85,72],["s56.webp",200,75],["s57.webp",200,126],["s58.webp",89,91],["s59.webp",188,200],["s61.webp",200,175],["s62.webp",200,145],["s63.webp",56,49],["s64.webp",71,47],["s65.webp",62,44],["s66.webp",59,53],["s68.webp",200,103],["s73.webp",200,122],["s74.webp",200,171],["s75.webp",200,98],["s78.webp",200,79],["s79.webp",200,155],["s80.webp",197,196],["s81.webp",199,107]];
 let FL=[],flReady=false,flFresh=true;
 const SCALE=[196,220,261.63,293.66,329.63,392,440,523.25,587.33,659.25];
 function noteOf(im){try{const c=document.createElement('canvas');c.width=c.height=16;const g=c.getContext('2d');g.drawImage(im,0,0,16,16);const d=g.getImageData(0,0,16,16).data;let r=0,gg=0,b=0,n=0;
