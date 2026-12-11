@@ -308,13 +308,14 @@ function noteOf(im){try{const c=document.createElement('canvas');c.width=c.heigh
 let AC=null,MASTER=null,SOUND=false;
 function audioOn(){if(!AC){const A=window.AudioContext||window.webkitAudioContext;if(!A)return false;AC=new A();
   const comp=AC.createDynamicsCompressor();MASTER=AC.createGain();MASTER.gain.value=0;MASTER.connect(comp);comp.connect(AC.destination);
-  const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=520;const pad=AC.createGain();pad.gain.value=.035;lp.connect(pad);pad.connect(MASTER);
-  [98,146.83,196.5].forEach((f,i)=>{const o=AC.createOscillator();o.type=i?'sine':'triangle';o.frequency.value=f;const lfo=AC.createOscillator(),lg=AC.createGain();lfo.frequency.value=.05+i*.03;lg.gain.value=1.5;lfo.connect(lg);lg.connect(o.detune);o.connect(lp);o.start();lfo.start()})}
-  AC.resume();MASTER.gain.cancelScheduledValues(AC.currentTime);MASTER.gain.setTargetAtTime(.8,AC.currentTime,.4);return true}
+  const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1400;const pad=AC.createGain();pad.gain.value=.06;lp.connect(pad);pad.connect(MASTER);
+  [196,293.66,392.4].forEach((f,i)=>{const o=AC.createOscillator();o.type=i?'sine':'triangle';o.frequency.value=f;const lfo=AC.createOscillator(),lg=AC.createGain();lfo.frequency.value=.05+i*.03;lg.gain.value=1.5;lfo.connect(lg);lg.connect(o.detune);o.connect(lp);o.start();lfo.start()})}
+  AC.resume().then(()=>{chime()});MASTER.gain.cancelScheduledValues(AC.currentTime);MASTER.gain.setTargetAtTime(1,AC.currentTime,.15);return true}
+function chime(){[523.25,659.25,783.99].forEach((f,i)=>setTimeout(()=>pluck(f,W/2,.9,true),i*110))}
 function audioOff(){if(AC){MASTER.gain.setTargetAtTime(0,AC.currentTime,.2)}}
-function pluck(f,x,v){if(!SOUND||!AC)return;const t0=AC.currentTime,g=AC.createGain(),o=AC.createOscillator(),o2=AC.createOscillator(),g2=AC.createGain();
+function pluck(f,x,v,force){if((!SOUND&&!force)||!AC)return;const t0=AC.currentTime,g=AC.createGain(),o=AC.createOscillator(),o2=AC.createOscillator(),g2=AC.createGain();
   const pn=AC.createStereoPanner?AC.createStereoPanner():null;o.type='triangle';o.frequency.value=f;o2.type='sine';o2.frequency.value=f*2.003;g2.gain.value=.25;
-  const a=Math.min(.22,.06+v*.14);g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(a,t0+.008);g.gain.exponentialRampToValueAtTime(.0008,t0+1.6);
+  const a=Math.min(.45,.18+v*.3);g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(a,t0+.008);g.gain.exponentialRampToValueAtTime(.0008,t0+1.6);
   o.connect(g);o2.connect(g2);g2.connect(g);if(pn){pn.pan.value=Math.max(-1,Math.min(1,x/W*2-1));g.connect(pn);pn.connect(MASTER)}else g.connect(MASTER);
   o.start(t0);o2.start(t0);o.stop(t0+1.7);o2.stop(t0+1.7)}
 (function(){let n=0;SH.forEach(([f,w,h])=>{const im=new Image();im.onload=()=>{FL.push({im,w,h,note:noteOf(im),cool:0});if(++n===SH.length){flReady=true;flFresh=true}};im.onerror=()=>{if(++n===SH.length){flReady=FL.length>0}};im.src='formas/shapes/'+f})})();
@@ -326,7 +327,7 @@ function fxFloat(){
   if(flFresh){flInit();zones()}clearAll();
   for(const o of FL){
     const dx=o.x-mouse.x,dy=o.y-mouse.y,d=Math.sqrt(dx*dx+dy*dy)+.01,R=Math.max(o.dw,o.dh)*.6+120;
-    if(d<R){const f=(1-d/R)*1.1;if(SOUND&&f>.3&&t>o.cool){o.cool=t+.7;pluck(SCALE[o.note]*(Math.max(o.dw,o.dh)>Math.min(W,H)*.13?.5:1),o.x,f)}o.vx+=dx/d*f;o.vy+=dy/d*f;o.vr+=(dx*o.vy-dy*o.vx>0?1:-1)*f*.002}
+    if(d<R){const f=(1-d/R)*1.1;if(SOUND&&f>.12&&t>o.cool){o.cool=t+.5;pluck(SCALE[o.note]*(Math.max(o.dw,o.dh)>Math.min(W,H)*.13?.5:1),o.x,f)}o.vx+=dx/d*f;o.vy+=dy/d*f;o.vr+=(dx*o.vy-dy*o.vx>0?1:-1)*f*.002}
     for(const [l,tp,rr,b] of ZONES){const hw=o.dw*.35,hh=o.dh*.35;if(o.x+hw>l&&o.x-hw<rr&&o.y+hh>tp&&o.y-hh<b){const cxz=(l+rr)/2,cyz=(tp+b)/2,ex=o.x-cxz,ey=o.y-cyz,el=Math.hypot(ex,ey)+.01;o.vx+=ex/el*.09;o.vy+=ey/el*.09}}
     o.vx+=Math.cos(t*.4+o.ph)*.006;o.vy+=Math.sin(t*.33+o.ph)*.006;
     o.vx*=.965;o.vy*=.965;o.vr*=.985;const sp=Math.hypot(o.vx,o.vy);if(sp>9){o.vx*=9/sp;o.vy*=9/sp}
