@@ -37,7 +37,7 @@ a{color:inherit}
 <canvas id="stage" aria-label="Generative form for the current project"></canvas>
 <header class="top mono">
   <span class="name">[ Sebastián Linck ]</span>
-  <nav><button id="bWork" aria-pressed="true">Work</button><button id="bIndex">Index</button><button id="bAbout">About</button></nav>
+  <nav><button id="bSound" aria-pressed="false" aria-label="Sound">Sound off</button><button id="bWork" aria-pressed="true">Work</button><button id="bIndex">Index</button><button id="bAbout">About</button></nav>
 </header>
 
 <style>
@@ -300,7 +300,24 @@ function fxMosaic(base){
   cx.globalAlpha=1}
 const SH=[["s01.webp",94,200],["s02.webp",51,61],["s03.webp",105,200],["s04.webp",171,157],["s05.webp",163,200],["s06.webp",90,200],["s07.webp",77,200],["s08.webp",123,200],["s09.webp",200,157],["s10.webp",73,64],["s11.webp",200,126],["s12.webp",200,90],["s13.webp",200,110],["s14.webp",99,200],["s15.webp",117,134],["s16.webp",116,150],["s17.webp",194,188],["s18.webp",72,178],["s19.webp",96,200],["s20.webp",116,112],["s21.webp",200,145],["s22.webp",87,200],["s23.webp",200,130],["s24.webp",98,200],["s25.webp",144,200],["s26.webp",178,200],["s27.webp",113,200],["s28.webp",100,200],["s29.webp",150,200],["s30.webp",200,179],["s31.webp",200,151],["s32.webp",124,200],["s33.webp",200,104],["s34.webp",200,83],["s35.webp",133,200],["s36.webp",200,193],["s37.webp",133,74],["s38.webp",78,200],["s39.webp",62,40],["s40.webp",53,81],["s41.webp",160,167],["s42.webp",151,136]];
 let FL=[],flReady=false,flFresh=true;
-(function(){let n=0;SH.forEach(([f,w,h])=>{const im=new Image();im.onload=()=>{FL.push({im,w,h});if(++n===SH.length){flReady=true;flFresh=true}};im.onerror=()=>{if(++n===SH.length){flReady=FL.length>0}};im.src='formas/shapes/'+f})})();
+const SCALE=[196,220,261.63,293.66,329.63,392,440,523.25,587.33,659.25];
+function noteOf(im){try{const c=document.createElement('canvas');c.width=c.height=16;const g=c.getContext('2d');g.drawImage(im,0,0,16,16);const d=g.getImageData(0,0,16,16).data;let r=0,gg=0,b=0,n=0;
+  for(let i=0;i<d.length;i+=4)if(d[i+3]>128){r+=d[i];gg+=d[i+1];b+=d[i+2];n++}if(!n)return 3;r/=n;gg/=n;b/=n;
+  const mx=Math.max(r,gg,b),mn=Math.min(r,gg,b);if(mx-mn<25)return mx<90?0:5;let h=mx===r?(gg-b)/(mx-mn):mx===gg?2+(b-r)/(mx-mn):4+(r-gg)/(mx-mn);h=(h*60+360)%360;
+  return Math.min(SCALE.length-1,Math.floor(h/360*SCALE.length))}catch(e){return 3}}
+let AC=null,MASTER=null,SOUND=false;
+function audioOn(){if(!AC){const A=window.AudioContext||window.webkitAudioContext;if(!A)return false;AC=new A();
+  const comp=AC.createDynamicsCompressor();MASTER=AC.createGain();MASTER.gain.value=0;MASTER.connect(comp);comp.connect(AC.destination);
+  const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=520;const pad=AC.createGain();pad.gain.value=.035;lp.connect(pad);pad.connect(MASTER);
+  [98,146.83,196.5].forEach((f,i)=>{const o=AC.createOscillator();o.type=i?'sine':'triangle';o.frequency.value=f;const lfo=AC.createOscillator(),lg=AC.createGain();lfo.frequency.value=.05+i*.03;lg.gain.value=1.5;lfo.connect(lg);lg.connect(o.detune);o.connect(lp);o.start();lfo.start()})}
+  AC.resume();MASTER.gain.cancelScheduledValues(AC.currentTime);MASTER.gain.setTargetAtTime(.8,AC.currentTime,.4);return true}
+function audioOff(){if(AC){MASTER.gain.setTargetAtTime(0,AC.currentTime,.2)}}
+function pluck(f,x,v){if(!SOUND||!AC)return;const t0=AC.currentTime,g=AC.createGain(),o=AC.createOscillator(),o2=AC.createOscillator(),g2=AC.createGain();
+  const pn=AC.createStereoPanner?AC.createStereoPanner():null;o.type='triangle';o.frequency.value=f;o2.type='sine';o2.frequency.value=f*2.003;g2.gain.value=.25;
+  const a=Math.min(.22,.06+v*.14);g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(a,t0+.008);g.gain.exponentialRampToValueAtTime(.0008,t0+1.6);
+  o.connect(g);o2.connect(g2);g2.connect(g);if(pn){pn.pan.value=Math.max(-1,Math.min(1,x/W*2-1));g.connect(pn);pn.connect(MASTER)}else g.connect(MASTER);
+  o.start(t0);o2.start(t0);o.stop(t0+1.7);o2.stop(t0+1.7)}
+(function(){let n=0;SH.forEach(([f,w,h])=>{const im=new Image();im.onload=()=>{FL.push({im,w,h,note:noteOf(im),cool:0});if(++n===SH.length){flReady=true;flFresh=true}};im.onerror=()=>{if(++n===SH.length){flReady=FL.length>0}};im.src='formas/shapes/'+f})})();
 function flInit(){const k=Math.min(W,H)*(innerWidth<700?.17:.12);
   FL.forEach(o=>{const sc=k*(.65+Math.random()*.6)/Math.max(o.w,o.h);o.dw=o.w*sc;o.dh=o.h*sc;
     o.x=W*(innerWidth<700?.05:.3)+Math.random()*W*(innerWidth<700?.9:.55);o.y=Math.random()*H*.8+H*.1;o.vx=(Math.random()-.5)*.4;o.vy=(Math.random()-.5)*.4;o.r=(Math.random()-.5)*1.2;o.vr=(Math.random()-.5)*.004;o.ph=Math.random()*6.28});flFresh=false}
@@ -309,7 +326,7 @@ function fxFloat(){
   if(flFresh){flInit();zones()}clearAll();
   for(const o of FL){
     const dx=o.x-mouse.x,dy=o.y-mouse.y,d=Math.sqrt(dx*dx+dy*dy)+.01,R=Math.max(o.dw,o.dh)*.6+120;
-    if(d<R){const f=(1-d/R)*1.1;o.vx+=dx/d*f;o.vy+=dy/d*f;o.vr+=(dx*o.vy-dy*o.vx>0?1:-1)*f*.002}
+    if(d<R){const f=(1-d/R)*1.1;if(SOUND&&f>.3&&t>o.cool){o.cool=t+.7;pluck(SCALE[o.note]*(Math.max(o.dw,o.dh)>Math.min(W,H)*.13?.5:1),o.x,f)}o.vx+=dx/d*f;o.vy+=dy/d*f;o.vr+=(dx*o.vy-dy*o.vx>0?1:-1)*f*.002}
     for(const [l,tp,rr,b] of ZONES){const hw=o.dw*.35,hh=o.dh*.35;if(o.x+hw>l&&o.x-hw<rr&&o.y+hh>tp&&o.y-hh<b){const cxz=(l+rr)/2,cyz=(tp+b)/2,ex=o.x-cxz,ey=o.y-cyz,el=Math.hypot(ex,ey)+.01;o.vx+=ex/el*.09;o.vy+=ey/el*.09}}
     o.vx+=Math.cos(t*.4+o.ph)*.006;o.vy+=Math.sin(t*.33+o.ph)*.006;
     o.vx*=.965;o.vy*=.965;o.vr*=.985;const sp=Math.hypot(o.vx,o.vy);if(sp>9){o.vx*=9/sp;o.vy*=9/sp}
@@ -365,6 +382,7 @@ $('lbP').onclick=()=>lbShow(li-1);$('lbN').onclick=()=>lbShow(li+1);$('lbX').onc
 function setFx(m){MODE=m;fresh=true;CELLS=null;clearAll();document.querySelectorAll('[data-fx]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.fx===m));try{localStorage.setItem('fx',m)}catch(e){}if(reduce)frame()}
 $('bSeries').onclick=()=>openSeries(P[cur].series);
 $('bWork').onclick=closeAll;
+$('bSound').onclick=()=>{SOUND=!SOUND;if(SOUND){if(!audioOn())SOUND=false}else audioOff();$('bSound').textContent=SOUND?'Sound on':'Sound off';$('bSound').setAttribute('aria-pressed',SOUND)};
 $('bIndex').onclick=()=>{closeAll();$('ovIndex').classList.add('on');press('bIndex')};
 $('bAbout').onclick=()=>{closeAll();$('ovAbout').classList.add('on');press('bAbout')};
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=closeAll);
