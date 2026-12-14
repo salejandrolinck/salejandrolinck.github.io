@@ -369,18 +369,18 @@ function pluck(f,x,v,force){if((!SOUND&&!force)||!AC)return;const t0=AC.currentT
 function flInit(){const k=Math.min(W,H)*(innerWidth<700?.13:.088);
   FL.forEach(o=>{const sc=k*(.65+Math.random()*.6)/Math.max(o.w,o.h);o.dw=o.w*sc;o.dh=o.h*sc;
     o.x=W*(innerWidth<700?.05:.27)+Math.random()*W*(innerWidth<700?.9:.7);o.y=Math.random()*H*.9+H*.05;o.vx=(Math.random()-.5)*.4;o.vy=(Math.random()-.5)*.4;o.r=(Math.random()-.5)*1.2;o.vr=(Math.random()-.5)*.004;o.ph=Math.random()*6.28});flFresh=false}
-let SV=0,SKL=1,lastSY=scrollY;
-addEventListener('scroll',()=>{const y=scrollY;SV=Math.max(-40,Math.min(40,SV+(y-lastSY)*.4));lastSY=y},{passive:true});
-addEventListener('wheel',e=>{SV=Math.max(-40,Math.min(40,SV+Math.max(-60,Math.min(60,e.deltaY))*.15))},{passive:true});
+let SV=0,SKL=1,Q=0,Qs=0,lastSY=scrollY;const qAdd=d=>{Q=Math.max(0,Math.min(1,Q+d/(innerHeight*.9)))};
+addEventListener('scroll',()=>{const y=scrollY;qAdd(y-lastSY);lastSY=y},{passive:true});
+addEventListener('wheel',e=>{qAdd(Math.max(-80,Math.min(80,e.deltaY)))},{passive:true});
 let tY=null;addEventListener('touchstart',e=>{const q=e.touches[0];tY=q.clientY;mouse.x=q.clientX;mouse.y=q.clientY},{passive:true});
-addEventListener('touchmove',e=>{const q=e.touches[0];if(tY!=null)SV=Math.max(-40,Math.min(40,SV+(tY-q.clientY)*.3));tY=q.clientY;mouse.x=q.clientX;mouse.y=q.clientY},{passive:true});
+addEventListener('touchmove',e=>{const q=e.touches[0];if(tY!=null)qAdd((tY-q.clientY)*1.2);tY=q.clientY;mouse.x=q.clientX;mouse.y=q.clientY},{passive:true});
 addEventListener('touchend',()=>{tY=null;setTimeout(()=>{mouse.x=mouse.y=-9999},400)},{passive:true});
 let ZONES=[];function zones(){ZONES=['bio','cap','top'].map(id=>{const e=id==='top'?document.querySelector('.top'):$(id);if(!e||innerWidth<700&&id==='bio')return null;const r=e.getBoundingClientRect();return [r.left-20,r.top-20,r.right+20,r.bottom+20]}).filter(Boolean)}
 function fxFloat(){
   if(flFresh){flInit();zones()}clearAll();
-  SV*=.9;const aSV=Math.abs(SV);SKL+=((1+Math.min(.45,aSV*.014))-SKL)*.12;const MX=Math.max(...FL.map(o=>Math.max(o.dw,o.dh)));
+  Qs+=(Q-Qs)*.12;const Dg=Math.hypot(W,H)*.75;const MX=Math.max(...FL.map(o=>Math.max(o.dw,o.dh)));
   for(const o of FL){
-    const dp=.35+.65*Math.max(o.dw,o.dh)/MX;if(aSV>.05){o.vy-=SV*.018*dp;o.vx+=(o.x-W/2)/W*aSV*.015*dp;o.vr+=SV*.00035*dp*(o.ph>3.14?1:-1)}
+    const dp=.35+.65*Math.max(o.dw,o.dh)/MX;const ux=o.x-W/2,uy=o.y-H/2,ul=Math.hypot(ux,uy)+1,off=Qs*Qs*Dg*(.55+.45*dp),ox=ux/ul*off,oy=uy/ul*off;
     const dx=o.x-mouse.x,dy=o.y-mouse.y,d=Math.sqrt(dx*dx+dy*dy)+.01,R=Math.max(o.dw,o.dh)*.6+120;
     if(d<R){const f=(1-d/R)*1.1;if(SOUND&&f>.12&&t>o.cool){o.cool=t+.5;pluck(SCALE[o.note]*(Math.max(o.dw,o.dh)>Math.min(W,H)*.13?.5:1),o.x,f)}o.vx+=dx/d*f;o.vy+=dy/d*f;o.vr+=(dx*o.vy-dy*o.vx>0?1:-1)*f*.002}
     for(const [l,tp,rr,b] of ZONES){const hw=o.dw*.35,hh=o.dh*.35;if(o.x+hw>l&&o.x-hw<rr&&o.y+hh>tp&&o.y-hh<b){const cxz=(l+rr)/2,cyz=(tp+b)/2,ex=o.x-cxz,ey=o.y-cyz,el=Math.hypot(ex,ey)+.01;o.vx+=ex/el*.09;o.vy+=ey/el*.09}}
@@ -389,7 +389,7 @@ function fxFloat(){
     if(sp<.15){o.vx+=Math.cos(o.ph)*.01;o.vy+=Math.sin(o.ph)*.01}
     o.x+=o.vx;o.y+=o.vy;o.r+=o.vr+Math.sin(t*.5+o.ph)*.0008;
     const m=Math.max(o.dw,o.dh);if(o.x<-m)o.x=W+m;if(o.x>W+m)o.x=-m;if(o.y<-m)o.y=H+m;if(o.y>H+m)o.y=-m;
-    cx.save();cx.translate(o.x,o.y);cx.rotate(o.r);const zk=Math.pow(SKL,dp);cx.scale(zk,zk);cx.globalAlpha=.95;cx.drawImage(o.im,-o.dw/2,-o.dh/2,o.dw,o.dh);cx.restore()}
+    cx.save();cx.translate(o.x+ox,o.y+oy);cx.rotate(o.r+Qs*(o.ph-3.14)*.8);const zk=1+Qs*.5*dp;cx.scale(zk,zk);cx.globalAlpha=.95;cx.drawImage(o.im,-o.dw/2,-o.dh/2,o.dw,o.dh);cx.restore()}
   cx.globalAlpha=1}
 function frame(){
   t+=.016;const h=P[cur].hue;for(let k=0;k<3;k++)col[k]+=(h[k]-col[k])*.04;
