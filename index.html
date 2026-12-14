@@ -134,36 +134,6 @@ button.crow:hover,.citem.open>button.crow{color:var(--acc)}
 .cinfo .role{color:var(--ink);font-size:14px}
 @media(max-width:760px){.crow{grid-template-columns:44px 1fr 56px}.crow>:nth-child(3),.crow>:nth-child(4),.crow>:nth-child(5){display:none}.cbody{grid-template-columns:1fr}}
 </style>
-
-<style>
-#sky{display:none;position:fixed;inset:0;z-index:2;--sk:#4a2c2a}
-#skyc{position:absolute;inset:0;width:100%;height:100%;display:block}
-#sky .frame{position:absolute;inset:9px;border:3px double var(--sk);opacity:.45;pointer-events:none;z-index:1}
-#skyScroll{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scroll-snap-type:y proximity}
-.sc{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:96px 34px 70px;scroll-snap-align:center;color:var(--sk)}
-.sc>*{opacity:0;transform:translateY(18px);transition:opacity .9s,transform .9s}
-.sc.in>*{opacity:1;transform:none}
-.sc.in>*:nth-child(2){transition-delay:.12s}.sc.in>*:nth-child(3){transition-delay:.24s}.sc.in>*:nth-child(4){transition-delay:.36s}.sc.in>*:nth-child(5){transition-delay:.48s}
-.sc .lab{font:12px "Martian Mono",monospace;letter-spacing:.22em;text-transform:uppercase;opacity:.85}
-.sc h2{margin:10px 0 6px;font:400 clamp(52px,15vw,80px)/.82 "VT323",monospace;text-transform:uppercase}
-.sc .meta{font-size:11.5px;letter-spacing:.06em;opacity:.8;margin:4px 0}
-.sc p{font-size:13px;line-height:1.65;max-width:32ch;margin:10px auto 0}
-.sc .row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:20px}
-.sc button{min-height:44px;border:1px solid currentColor;padding:0 18px;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:inherit}
-.sc .hint{margin-top:34px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;opacity:.7;animation:bob 2.4s ease-in-out infinite}
-@keyframes bob{50%{transform:translateY(6px)}}
-@media (max-width:700px){
-  body.skymode{overflow:hidden}
-  body.skymode #sky{display:block}
-  body.skymode .bio,body.skymode .cap{display:none}
-  body.skymode .top{color:var(--sk)}
-  body.skymode .top nav button{color:var(--sk);opacity:.7}
-  body.skymode .top nav button[aria-pressed=true]{opacity:1}
-  .top nav{gap:14px}
-  .top{padding:14px 18px}
-}
-</style>
-<div id="sky"><canvas id="skyc" aria-hidden="true"></canvas><div class="frame"></div><div id="skyScroll"><div id="skyIn"></div></div></div>
 <div class="ov" id="ovIndex" role="dialog" aria-label="Index">
   <button class="close mono" data-close>[ × ]</button>
   <div class="grid" id="grid"></div>
@@ -410,7 +380,7 @@ function fxFloat(){
     cx.save();cx.translate(o.x,o.y);cx.rotate(o.r);cx.globalAlpha=.95;cx.drawImage(o.im,-o.dw/2,-o.dh/2,o.dw,o.dh);cx.restore()}
   cx.globalAlpha=1}
 function frame(){
-  t+=.016;if(document.body.classList.contains('skymode')){if(!reduce)requestAnimationFrame(frame);return}const h=P[cur].hue;for(let k=0;k<3;k++)col[k]+=(h[k]-col[k])*.04;
+  t+=.016;const h=P[cur].hue;for(let k=0;k<3;k++)col[k]+=(h[k]-col[k])*.04;
   if(P[cur].id==='home'&&flReady){fxFloat();if(!reduce)requestAnimationFrame(frame);return}
   if(MODE!=='dust'&&SRC&&SRC.pts.length){const base=`rgb(${col[0]|0},${col[1]|0},${col[2]|0})`;
     (MODE==='flow'?fxFlow:MODE==='strokes'?fxStrokes:fxMosaic)(base);if(!reduce)requestAnimationFrame(frame);return}
@@ -440,7 +410,6 @@ function show(i){
   scramble($('cTitle'),p.t,700);$('cMeta').textContent=p.m;$('cDesc').textContent=p.d;
   $('bSeries').hidden=!p.series;$('count').textContent=cur?`[ ${String(cur).padStart(2,'0')} / ${String(P.length-1).padStart(2,'0')} ]`:`[ ${String(P.length-1).padStart(2,'0')} works ]`;
   fresh=true;setTargets();if(reduce){cx.fillStyle='#0b0c0e';cx.fillRect(0,0,W,H);frame()}
-  if(typeof skyCheck==='function')skyCheck();
 }
 $('prev').onclick=()=>show(cur-1);$('next').onclick=()=>show(cur+1);
 addEventListener('keydown',e=>{const lb=$('lb').classList.contains('on');if(e.key==='ArrowRight')lb?lbShow(li+1):show(cur+1);if(e.key==='ArrowLeft')lb?lbShow(li-1):show(cur-1);if(e.key==='Escape'){if(lb)$('lb').classList.remove('on');else closeAll()}});
@@ -461,58 +430,8 @@ function lbShow(i){li=(i+SER.items.length)%SER.items.length;const [f,m]=SER.item
 $('masonry').addEventListener('click',e=>{const f=e.target.closest('figure');if(f)lbShow(+f.dataset.i)});
 $('lbP').onclick=()=>lbShow(li-1);$('lbN').onclick=()=>lbShow(li+1);$('lbX').onclick=()=>$('lb').classList.remove('on');
 function setFx(m){MODE=m;fresh=true;CELLS=null;clearAll();document.querySelectorAll('[data-fx]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.fx===m));try{localStorage.setItem('fx',m)}catch(e){}if(reduce)frame()}
-
-/* ---------- mobile: western dusk scroll ---------- */
-const SKY=$('sky'),SC=$('skyScroll'),sk=$('skyc'),sx=sk.getContext('2d');let KW=0,KH=0,sp=0,spT=0,skyRun=false;
-const ROMAN=['I','II','III','IV','V','VI'];
-$('skyIn').innerHTML=`<section class="sc in"><span class="lab">A portfolio in five chapters</span><h2>Sebastián Linck</h2><span class="meta">Creative director · Visual artist</span><span class="hint">Scroll ↓</span></section>
-<section class="sc"><span class="lab">Prologue</span><p>${document.querySelectorAll('#bio p')[0].textContent}</p><p>${document.querySelectorAll('#bio p')[1].textContent}</p></section>`+
-P.slice(1).map((p,i)=>`<section class="sc"><span class="lab">Chapter ${ROMAN[i]}</span><h2>${p.t}</h2><span class="meta">${p.m}</span><p>${p.d}</p><div class="row"><button data-sky="${i+1}">Enter →</button>${p.series?`<button data-skyser="${p.series}">View series</button>`:''}</div></section>`).join('')+
-`<section class="sc"><span class="lab">Chapter ${ROMAN[P.length-1]}</span><h2>Campaigns</h2><span class="meta">Advertising · 2007 – today</span><p>Films and campaigns for brands, and what I did on each one.</p><div class="row"><button data-skyov="bCamp">Watch →</button></div></section>
-<section class="sc"><span class="lab">Fin</span><h2>The end</h2><p>Thanks for scrolling this far.</p><div class="row"><button data-skyov="bAbout">About</button><button data-skyov="bIndex">Index</button></div></section>`;
-SC.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.sky)show(+b.dataset.sky);else if(b.dataset.skyser)openSeries(b.dataset.skyser);else if(b.dataset.skyov)$(b.dataset.skyov).click()});
-const secs=[...SC.querySelectorAll('.sc')];
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!e.target.classList.contains('in')){e.target.classList.add('in');const k=secs.indexOf(e.target);if(SOUND&&AC)pluck(SCALE[(k*2+2)%SCALE.length],KW/2,.4)}}),{root:SC,threshold:.45});
-secs.forEach(x=>io.observe(x));
-const hx=h=>[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];
-const KF={top:['#F7E4D4','#F3C98F','#22304B'],hor:['#F5B7A3','#EC8B60','#B8625A'],sun:['#FFF4DE','#F7A35C','#E4573F'],
- L:[['#EBAB91','#DC8F6B','#7D4A5C'],['#DD8E73','#C86A4C','#5A3650'],['#C66E5A','#A44E3E','#3B2741'],['#93504A','#6E3735','#1E1629']],cloud:['#FBF0E4','#FBE3C2','#5B4C6A']};
-for(const k in KF)KF[k]=k==='L'?KF[k].map(a=>a.map(hx)):KF[k].map(hx);
-const mix=(a,b,f)=>a.map((v,i)=>v+(b[i]-v)*f);
-function kf(arr,p){return p<.5?mix(arr[0],arr[1],p/.5):mix(arr[1],arr[2],(p-.5)/.5)}
-const rgb=(c,a)=>`rgba(${c[0]|0},${c[1]|0},${c[2]|0},${a==null?1:a})`;
-const LAY=[{b:.64,m:[[.06,.11,.10],[.29,.07,.15],[.45,.05,.07]]},{b:.71,m:[[0,.15,.09],[.21,.06,.17],[.40,.08,.08]]},{b:.79,m:[[.13,.09,.12],[.36,.12,.05]]},{b:.89,m:[[0,.2,.05],[.5,.25,.025]]}];
-const ZM=[.04,.11,.22,.42],LIFT=[0,.015,.04,.09];
-const STARS=Array.from({length:70},()=>[Math.random(),Math.random()*.6,Math.random()*1.3+.4,Math.random()*6.28]);
-const CLOUDS=[[.22,.16,1],[.78,.16,1],[.5,.09,.8],[.12,.33,.7],[.88,.33,.7]];
-function hAt(x,L){const xx=x<.5?x:1-x;let h=0;for(const [c,w,ht] of L.m){const d=Math.abs(xx-c),sl=w*.28;const v=d<w?ht:d<w+sl?ht*(1-(d-w)/sl):0;if(v>h)h=v}return h}
-function cactus(x,y,s,c){sx.fillStyle=c;const r=(a,b,w,h)=>{sx.beginPath();sx.roundRect(x+a*s,y+b*s,w*s,h*s,w*s/2);sx.fill()};r(-3,-46,6,48);r(-12,-30,5,18);r(-12,-16,10,4);r(7,-36,5,18);r(2,-22,10,4)}
-function drawSky(){
-  const p=sp,W2=KW,H2=KH;
-  const g=sx.createLinearGradient(0,0,0,H2*.72);g.addColorStop(0,rgb(kf(KF.top,p)));g.addColorStop(1,rgb(kf(KF.hor,p)));sx.fillStyle=g;sx.fillRect(0,0,W2,H2);
-  const sa=Math.max(0,(p-.62)/.38);if(sa>0){sx.fillStyle='#fff6e6';for(const [a,b,r,ph] of STARS){sx.globalAlpha=sa*(.45+.55*Math.sin(t*1.5+ph)**2);sx.fillRect(a*W2,b*H2,r,r)}sx.globalAlpha=1}
-  const sr=Math.min(W2,H2)*.15*(1+p*.18),sy=H2*(.30+p*.46),sc=kf(KF.sun,p);
-  sx.fillStyle=rgb(sc,.16);sx.beginPath();sx.arc(W2/2,sy,sr*1.7,0,7);sx.fill();
-  sx.fillStyle=rgb(sc,.28);sx.beginPath();sx.arc(W2/2,sy,sr*1.3,0,7);sx.fill();
-  sx.fillStyle=rgb(sc);sx.beginPath();sx.arc(W2/2,sy,sr,0,7);sx.fill();
-  const cc=kf(KF.cloud,p);
-  CLOUDS.forEach(([cx0,cy0,k],i)=>{const dr=reduce?0:Math.sin(t*.07+i*1.7)*W2*.03;const x=cx0*W2+dr,y=(cy0-p*.12)*H2,w=W2*.24*k,h=W2*.045*k;
-    sx.fillStyle=rgb(cc,.92);sx.beginPath();sx.roundRect(x-w/2,y,w,h,h/2);sx.fill();sx.beginPath();sx.roundRect(x-w*.32,y-h*.8,w*.55,h,h/2);sx.fill();sx.beginPath();sx.roundRect(x-w*.1,y-h*1.5,w*.3,h,h/2);sx.fill()});
-  LAY.forEach((L,i)=>{const c=kf(KF.L[i],p),s=1+p*ZM[i],oy=H2*.66;sx.save();sx.translate(W2/2,oy-p*LIFT[i]*H2);sx.scale(s,s);sx.translate(-W2/2,-oy);
-    sx.fillStyle=rgb(c);sx.beginPath();sx.moveTo(-W2*.3,H2*1.2);for(let x=-W2*.3;x<=W2*1.3;x+=3){const n=x/W2;sx.lineTo(x,H2*L.b-hAt(Math.min(1,Math.max(0,n)),L)*H2)}sx.lineTo(W2*1.3,H2*1.2);sx.closePath();sx.fill();
-    if(i===2){sx.fillStyle=rgb(mix(c,[255,240,220],.12));for(let k=1;k<5;k++)sx.fillRect(-W2*.3,H2*L.b+k*H2*.012,W2*1.6,1)}
-    if(i===3){const u=Math.min(W2,H2)/420;cactus(W2*.13,H2*L.b-H2*.02,u*1.25,rgb(c));cactus(W2*.87,H2*L.b-H2*.02,u*1.25,rgb(c));cactus(W2*.3,H2*L.b+H2*.01,u*.8,rgb(c));cactus(W2*.7,H2*L.b+H2*.01,u*.8,rgb(c))}
-    sx.restore()});
-  if(!reduce){sx.fillStyle=rgb(cc,.5);for(let k=0;k<26;k++){const a=(k*97.13+t*14*(1+k%3))%(W2+40)-20,b=H2*(.7+((k*53)%30)/100)+Math.sin(t+k)*4;sx.fillRect(a,b,1.5,1.5)}}
-  const ink=p<.5?[74,44,42]:mix([74,44,42],[246,231,208],Math.min(1,Math.max(0,(p-.5)/.18)));SKY.style.setProperty('--sk',rgb(ink));document.documentElement.style.setProperty('--sk',rgb(ink));
-}
-function skyLoop(){if(!skyRun)return;const e=SC.scrollHeight-SC.clientHeight;spT=e>0?SC.scrollTop/e:0;sp+=(spT-sp)*(reduce?1:.12);drawSky();if(!reduce)requestAnimationFrame(skyLoop)}
-SC.addEventListener('scroll',()=>{if(reduce&&skyRun)skyLoop()},{passive:true});
-function skySize(){const d=Math.min(devicePixelRatio||1,2);KW=innerWidth;KH=innerHeight;sk.width=KW*d;sk.height=KH*d;sx.setTransform(d,0,0,d,0,0)}
-function skyCheck(){const on=innerWidth<=700&&cur===0;document.body.classList.toggle('skymode',on);if(on&&!skyRun){skyRun=true;skySize();requestAnimationFrame(skyLoop)}if(!on)skyRun=false}
-addEventListener('resize',()=>{skySize();skyCheck()});
 $('bSeries').onclick=()=>openSeries(P[cur].series);
-$('bWork').onclick=()=>{closeAll();if(innerWidth<=700&&cur)show(0)};
+$('bWork').onclick=closeAll;
 $('bSound').onclick=e=>{e.stopPropagation();SOUND=!SOUND;USERMUTED=!SOUND;if(SOUND){if(!audioOn())SOUND=false}else audioOff();$('bSound').textContent=SOUND?'Sound on':'Sound off';$('bSound').setAttribute('aria-pressed',SOUND)};
 $('bIndex').onclick=()=>{closeAll();$('ovIndex').classList.add('on');press('bIndex');document.querySelectorAll('#grid h3').forEach((h,i)=>{h._t=h._t||h.textContent;setTimeout(()=>scramble(h,h._t,500),i*90)})};
 $('bAbout').onclick=()=>{closeAll();$('ovAbout').classList.add('on');press('bAbout');document.querySelectorAll('.cv h3').forEach((h,i)=>{h._t=h._t||h.textContent;setTimeout(()=>scramble(h,h._t,450),i*70)})};
@@ -544,7 +463,7 @@ $('grid').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(
 const wake=()=>{if(SOUND&&!USERMUTED)audioOn();if(AC&&AC.state==='running')['pointerdown','keydown','touchstart'].forEach(ev=>removeEventListener(ev,wake,true))};
 ['pointerdown','keydown','touchstart'].forEach(ev=>addEventListener(ev,wake,true));
 try{audioOn()}catch(e){}
-resize();show(0);skyCheck();scramble($('bioName'),'Sebastián Linck',1100);if(!reduce)requestAnimationFrame(frame);
+resize();show(0);scramble($('bioName'),'Sebastián Linck',1100);if(!reduce)requestAnimationFrame(frame);
 }
 </script>
 </body>
