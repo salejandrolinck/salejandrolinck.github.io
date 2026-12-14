@@ -135,8 +135,8 @@ button.crow:hover,.citem.open>button.crow{color:var(--acc)}
 @media(max-width:760px){.crow{grid-template-columns:44px 1fr 56px}.crow>:nth-child(3),.crow>:nth-child(4),.crow>:nth-child(5){display:none}.cbody{grid-template-columns:1fr}}
 </style>
 <style>
-.fw{display:inline-block;transition:transform .14s ease-out,color .14s;transform-origin:50% 60%;position:relative;will-change:transform}
-.fw.big{background:#0b0c0e;box-shadow:0 0 0 2px #0b0c0e;border-radius:2px}
+.fw{display:inline-block;transition:transform .14s ease-out,color .14s;transform-origin:50% 70%;position:relative;will-change:transform}
+
 </style>
 <div class="ov" id="ovIndex" role="dialog" aria-label="Index">
   <button class="close mono" data-close>[ × ]</button>
@@ -450,9 +450,14 @@ function fishWrap(el){if(el._fw)return;el._fw=1;const tw=document.createTreeWalk
 let FE=null;
 function fishAt(x,y){const fy=y-46;const el=document.elementFromPoint(x,fy)?.closest(FISH)||document.elementFromPoint(x,y)?.closest(FISH);
   if(el!==FE){fishOff();FE=el;if(el)fishWrap(el)}if(!FE)return;
-  const host=FE.closest('.bio,.cap,.about,.cv,.cinfo,.shead,.chead')||FE;
-  host.querySelectorAll('.fw').forEach(w=>{const r=w.getBoundingClientRect();const dx=r.left+r.width/2-x,dy=r.top+r.height/2-fy;const k=Math.exp(-(dx*dx/(2*70*70)+dy*dy/(2*13*13)));
-    const sc=1+.7*k;w.style.transform=k>.03?`scale(${sc.toFixed(3)})`:'';w.style.zIndex=k>.03?String(3+Math.round(k*20)):'';w.classList.toggle('big',k>.03);w.style.color=k>.4?'var(--ink)':''})}
+  const host=FE.closest('.bio,.cap,.about,.cv,.cinfo,.shead,.chead')||FE;const ws=[...host.querySelectorAll('.fw')];if(!ws.length)return;
+  const op=ws[0].offsetParent;if(!op)return;const R0=op.getBoundingClientRect(),fx=x-R0.left,fyy=fy-R0.top;
+  const rows=new Map();
+  ws.forEach(w=>{const cxw=w.offsetLeft+w.offsetWidth/2,cyw=w.offsetTop+w.offsetHeight/2,dx=cxw-fx,dy=cyw-fyy;const k=Math.exp(-(dx*dx/(2*80*80)+dy*dy/(2*9*9)));
+    w._k=k;w._s=1+.75*k;w._c=cxw;w._e=w.offsetWidth*(w._s-1);const key=w.offsetTop;if(!rows.has(key))rows.set(key,[]);rows.get(key).push(w)});
+  rows.forEach(r=>{r.sort((a,b)=>a._c-b._c);const L=r.filter(w=>w._c<fx).reverse(),Rr=r.filter(w=>w._c>=fx);
+    let acc=0;L.forEach(w=>{w._dx=-(acc+w._e/2);acc+=w._e});acc=0;Rr.forEach(w=>{w._dx=acc+w._e/2;acc+=w._e})});
+  ws.forEach(w=>{const on=w._k>.02||Math.abs(w._dx)>.5;w.style.transform=on?`translateX(${w._dx.toFixed(1)}px) scale(${w._s.toFixed(3)})`:'';w.style.zIndex=on?String(3+Math.round(w._k*20)):'';w.style.color=w._k>.35?'var(--ink)':''})}
 function fishOff(){document.querySelectorAll('.fw[style]').forEach(w=>{w.style.transform='';w.style.color='';w.style.zIndex='';w.classList.remove('big')});FE=null}
 addEventListener('touchstart',e=>{const q=e.touches[0];fishAt(q.clientX,q.clientY)},{passive:true});
 addEventListener('touchmove',e=>{const q=e.touches[0];fishAt(q.clientX,q.clientY)},{passive:true});
