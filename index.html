@@ -485,7 +485,7 @@ const LAY=[{b:.64,m:[[.06,.11,.10],[.29,.07,.15],[.45,.05,.07]]},{b:.71,m:[[0,.1
 const ZM=[.04,.11,.22,.42],LIFT=[0,.015,.04,.09];
 const STARS=Array.from({length:70},()=>[Math.random(),Math.random()*.6,Math.random()*1.3+.4,Math.random()*6.28]);
 const CLOUDS=[[.22,.16,1],[.78,.16,1],[.5,.09,.8],[.12,.33,.7],[.88,.33,.7]];
-function hAt(x,L){const xx=x<.5?x:1-x;let h=0;for(const [c,w,ht] of L.m){const d=Math.abs(xx-c),sl=w*.5;const v=d<w?ht:d<w+sl?ht*(1-(d-w)/sl):0;if(v>h)h=v}return h}
+function hAt(x,L){const xx=x<.5?x:1-x;let h=0;for(const [c,w,ht] of L.m){const d=Math.abs(xx-c),sl=w*.28;const v=d<w?ht:d<w+sl?ht*(1-(d-w)/sl):0;if(v>h)h=v}return h}
 function cactus(x,y,s,c){sx.fillStyle=c;const r=(a,b,w,h)=>{sx.beginPath();sx.roundRect(x+a*s,y+b*s,w*s,h*s,w*s/2);sx.fill()};r(-3,-46,6,48);r(-12,-30,5,18);r(-12,-16,10,4);r(7,-36,5,18);r(2,-22,10,4)}
 function drawSky(){
   const p=sp,W2=KW,H2=KH;
@@ -499,9 +499,9 @@ function drawSky(){
   CLOUDS.forEach(([cx0,cy0,k],i)=>{const dr=reduce?0:Math.sin(t*.07+i*1.7)*W2*.03;const x=cx0*W2+dr,y=(cy0-p*.12)*H2,w=W2*.24*k,h=W2*.045*k;
     sx.fillStyle=rgb(cc,.92);sx.beginPath();sx.roundRect(x-w/2,y,w,h,h/2);sx.fill();sx.beginPath();sx.roundRect(x-w*.32,y-h*.8,w*.55,h,h/2);sx.fill();sx.beginPath();sx.roundRect(x-w*.1,y-h*1.5,w*.3,h,h/2);sx.fill()});
   LAY.forEach((L,i)=>{const c=kf(KF.L[i],p),s=1+p*ZM[i],oy=H2*.66;sx.save();sx.translate(W2/2,oy-p*LIFT[i]*H2);sx.scale(s,s);sx.translate(-W2/2,-oy);
-    sx.fillStyle=rgb(c);sx.beginPath();sx.moveTo(-W2*.3,H2*1.2);for(let x=-W2*.3;x<=W2*1.3;x+=3){const n=x/W2;sx.lineTo(x,H2*L.b-hAt(Math.min(1,Math.max(0,n)),L)*Math.min(H2,W2*1.55))}sx.lineTo(W2*1.3,H2*1.2);sx.closePath();sx.fill();
+    sx.fillStyle=rgb(c);sx.beginPath();sx.moveTo(-W2*.3,H2*1.2);for(let x=-W2*.3;x<=W2*1.3;x+=3){const n=x/W2;sx.lineTo(x,H2*L.b-hAt(Math.min(1,Math.max(0,n)),L)*H2)}sx.lineTo(W2*1.3,H2*1.2);sx.closePath();sx.fill();
     if(i===2){sx.fillStyle=rgb(mix(c,[255,240,220],.12));for(let k=1;k<5;k++)sx.fillRect(-W2*.3,H2*L.b+k*H2*.012,W2*1.6,1)}
-    if(i===3){const u=Math.min(W2,H2)/420;cactus(W2*.14,H2*L.b-H2*.005,u*1.7,rgb(c));cactus(W2*.86,H2*L.b-H2*.005,u*1.7,rgb(c));cactus(W2*.31,H2*L.b+H2*.02,u*1.05,rgb(c));cactus(W2*.69,H2*L.b+H2*.02,u*1.05,rgb(c))}
+    if(i===3){const u=Math.min(W2,H2)/420;cactus(W2*.13,H2*L.b-H2*.02,u*1.25,rgb(c));cactus(W2*.87,H2*L.b-H2*.02,u*1.25,rgb(c));cactus(W2*.3,H2*L.b+H2*.01,u*.8,rgb(c));cactus(W2*.7,H2*L.b+H2*.01,u*.8,rgb(c))}
     sx.restore()});
   if(!reduce){sx.fillStyle=rgb(cc,.5);for(let k=0;k<26;k++){const a=(k*97.13+t*14*(1+k%3))%(W2+40)-20,b=H2*(.7+((k*53)%30)/100)+Math.sin(t+k)*4;sx.fillRect(a,b,1.5,1.5)}}
   const ink=p<.5?[74,44,42]:mix([74,44,42],[246,231,208],Math.min(1,Math.max(0,(p-.5)/.18)));SKY.style.setProperty('--sk',rgb(ink));document.documentElement.style.setProperty('--sk',rgb(ink));
