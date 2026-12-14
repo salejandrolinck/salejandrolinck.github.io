@@ -38,24 +38,6 @@ a{color:inherit}
 .top nav button:hover,.top nav button[aria-pressed=true]{color:var(--ink)}
 </style>
 <canvas id="stage" aria-label="Generative form for the current project"></canvas>
-<style>
-#atmo{position:fixed;inset:0;pointer-events:none;z-index:1}
-#atmo .vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,transparent 55%,rgba(0,0,0,.55) 100%)}
-#atmo .tint{position:absolute;inset:0;mix-blend-mode:soft-light;opacity:.16;transition:background-color 1.6s}
-#atmo .grain{position:absolute;inset:-60px;opacity:.075;background-size:160px 160px;animation:grain .6s steps(5) infinite}
-@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-22px,14px)}40%{transform:translate(18px,-26px)}60%{transform:translate(-12px,-8px)}80%{transform:translate(26px,20px)}100%{transform:translate(0,0)}}
-#enter{position:fixed;inset:0;z-index:20;background:#0b0c0e;display:grid;place-items:center;text-align:center;cursor:pointer;transition:opacity 1.4s ease}
-#enter.out{opacity:0;pointer-events:none}
-#enter h1{margin:0;font:400 clamp(54px,11vw,132px)/.85 "VT323",monospace;text-transform:uppercase;letter-spacing:.01em}
-#enter p{margin:22px 0 0;color:var(--dim);font-size:12px;letter-spacing:.22em;text-transform:uppercase}
-#enter .go{color:var(--ink);animation:pulse 2.2s ease-in-out infinite}
-@keyframes pulse{50%{opacity:.35}}
-.top,.cap,.bio{transition:opacity 1.2s ease}
-body.idle .top,body.idle .cap{opacity:.06}
-body.idle.inwork .bio{opacity:.06}
-</style>
-<div id="atmo" aria-hidden="true"><div class="tint" id="tint"></div><div class="vig"></div><div class="grain" id="grain"></div></div>
-<div id="enter" role="button" tabindex="0" aria-label="Enter the site"><div><h1 id="enterName">Sebastián Linck</h1><p class="go" id="enterGo">Enter</p><p>Best with headphones</p></div></div>
 <header class="top mono">
   <span class="name"></span>
   <nav><button id="bSound" aria-pressed="true" aria-label="Sound">Sound on</button><button id="bWork" aria-pressed="true">Work</button><button id="bCamp">Campaigns</button><button id="bIndex">Index</button><button id="bAbout">About</button></nav>
@@ -365,7 +347,6 @@ function fxMosaic(base){
   cx.globalAlpha=1}
 const SH=[["s01.webp",94,200],["s02.webp",51,61],["s03.webp",105,200],["s04.webp",171,157],["s05.webp",163,200],["s06.webp",90,200],["s07.webp",77,200],["s08.webp",123,200],["s09.webp",200,157],["s10.webp",73,64],["s11.webp",200,126],["s12.webp",200,90],["s13.webp",200,110],["s14.webp",99,200],["s15.webp",117,134],["s16.webp",116,150],["s17.webp",194,188],["s18.webp",72,178],["s19.webp",96,200],["s20.webp",116,112],["s21.webp",200,145],["s22.webp",87,200],["s23.webp",200,130],["s24.webp",98,200],["s25.webp",144,200],["s26.webp",178,200],["s27.webp",113,200],["s28.webp",100,200],["s29.webp",150,200],["s30.webp",200,179],["s31.webp",200,151],["s32.webp",124,200],["s33.webp",200,104],["s34.webp",200,83],["s35.webp",133,200],["s36.webp",200,193],["s37.webp",133,74],["s38.webp",78,200],["s39.webp",62,40],["s40.webp",53,81],["s41.webp",160,167],["s42.webp",151,136],["s43.webp",135,145],["s44.webp",134,200],["s45.webp",113,200],["s46.webp",197,200],["s47.webp",112,200],["s48.webp",169,200],["s49.webp",199,152],["s50.webp",130,200],["s51.webp",200,160],["s53.webp",43,64],["s54.webp",126,59],["s55.webp",85,72],["s56.webp",200,75],["s57.webp",200,126],["s58.webp",89,91],["s59.webp",188,200],["s61.webp",200,175],["s62.webp",200,145],["s63.webp",56,49],["s64.webp",71,47],["s65.webp",62,44],["s66.webp",59,53],["s68.webp",200,103],["s73.webp",200,122],["s74.webp",200,171],["s75.webp",200,98],["s78.webp",200,79],["s79.webp",200,155],["s80.webp",197,196],["s81.webp",199,107]];
 let FL=[],flReady=false,flFresh=true;
-let HOME_T=1e9,LEAVE_T=-9;
 const SCALE=[196,220,261.63,293.66,329.63,392,440,523.25,587.33,659.25];
 function noteOf(im){try{const c=document.createElement('canvas');c.width=c.height=16;const g=c.getContext('2d');g.drawImage(im,0,0,16,16);const d=g.getImageData(0,0,16,16).data;let r=0,gg=0,b=0,n=0;
   for(let i=0;i<d.length;i+=4)if(d[i+3]>128){r+=d[i];gg+=d[i+1];b+=d[i+2];n++}if(!n)return 3;r/=n;gg/=n;b/=n;
@@ -396,7 +377,7 @@ addEventListener('touchmove',e=>{const q=e.touches[0];if(tY!=null)qAdd((tY-q.cli
 addEventListener('touchend',()=>{tY=null;setTimeout(()=>{mouse.x=mouse.y=-9999},400)},{passive:true});
 let ZONES=[];function zones(){ZONES=['bio','cap','top'].map(id=>{const e=id==='top'?document.querySelector('.top'):$(id);if(!e||innerWidth<700&&id==='bio')return null;const r=e.getBoundingClientRect();return [r.left-20,r.top-20,r.right+20,r.bottom+20]}).filter(Boolean)}
 function fxFloat(){
-  if(flFresh){flInit();zones()}const fk=Math.max(0,Math.min(1,(t-HOME_T)/1.8)),fe=fk*fk*(3-2*fk);if(fk<1){cx.globalAlpha=1;cx.fillStyle='rgba(11,12,14,.14)';cx.fillRect(0,0,W,H)}else clearAll();
+  if(flFresh){flInit();zones()}clearAll();
   Qs+=(Q-Qs)*.12;const Dg=Math.hypot(W,H)*.75;const MX=Math.max(...FL.map(o=>Math.max(o.dw,o.dh)));
   for(const o of FL){
     const dp=.35+.65*Math.max(o.dw,o.dh)/MX;const ux=o.x-W/2,uy=o.y-H/2,ul=Math.hypot(ux,uy)+1,off=Qs*Qs*Dg*(.55+.45*dp),ox=ux/ul*off,oy=uy/ul*off;
@@ -408,7 +389,7 @@ function fxFloat(){
     if(sp<.15){o.vx+=Math.cos(o.ph)*.01;o.vy+=Math.sin(o.ph)*.01}
     o.x+=o.vx;o.y+=o.vy;o.r+=o.vr+Math.sin(t*.5+o.ph)*.0008;
     const m=Math.max(o.dw,o.dh);if(o.x<-m)o.x=W+m;if(o.x>W+m)o.x=-m;if(o.y<-m)o.y=H+m;if(o.y>H+m)o.y=-m;
-    cx.save();cx.translate(o.x+ox,o.y+oy);cx.rotate(o.r+Qs*(o.ph-3.14)*.8);const zk=(1+Qs*.5*dp)*(.55+.45*fe);cx.scale(zk,zk);cx.globalAlpha=.95*fe;cx.drawImage(o.im,-o.dw/2,-o.dh/2,o.dw,o.dh);cx.restore()}
+    cx.save();cx.translate(o.x+ox,o.y+oy);cx.rotate(o.r+Qs*(o.ph-3.14)*.8);const zk=1+Qs*.5*dp;cx.scale(zk,zk);cx.globalAlpha=.95;cx.drawImage(o.im,-o.dw/2,-o.dh/2,o.dw,o.dh);cx.restore()}
   cx.globalAlpha=1}
 function frame(){
   t+=.016;const h=P[cur].hue;for(let k=0;k<3;k++)col[k]+=(h[k]-col[k])*.04;
@@ -426,7 +407,6 @@ function frame(){
     cx.fillStyle=p.c||base;cx.globalAlpha=(p.c?.8:.55)+(p.c?.2:.45)*Math.sin(t*2+p.ph)**2;cx.fillRect(p.x,p.y,p.c?p.s+.8:p.s,p.c?p.s+.8:p.s);
   }
   cx.globalAlpha=1;
-  const lk=(t-LEAVE_T)/1.3;if(lk>=0&&lk<1&&FL.length){for(const o of FL){cx.save();cx.translate(o.x,o.y);cx.rotate(o.r+lk*(o.ph-3.14)*.6);const z=1+lk*.35;cx.scale(z,z);cx.globalAlpha=.9*(1-lk)*(1-lk);cx.drawImage(o.im,-o.dw/2,-o.dh/2,o.dw,o.dh);cx.restore()}cx.globalAlpha=1}
   if(!reduce)requestAnimationFrame(frame);
 }
 
@@ -438,13 +418,7 @@ function scramble(el,text,dur){if(!el)return;dur=dur||650;text=String(text);if(r
     for(let i=0;i<n;i++){const ch=text[i];o+=i<k||ch===' '||ch==='/'||ch==='·'?ch:GL[Math.random()*GL.length|0]}
     el.textContent=o;if(p<1)requestAnimationFrame(step)})(t0)}
 function show(i){
-  const prev=cur;cur=(i+P.length)%P.length;const p=P[cur];
-  if(prev!==cur&&typeof parts!=='undefined'){
-    if(prev===0&&FL.length){LEAVE_T=t;parts.forEach(q=>{const o=FL[Math.random()*FL.length|0];q.x=o.x+(Math.random()-.5)*o.dw;q.y=o.y+(Math.random()-.5)*o.dh;const a=Math.random()*6.28;q.vx=Math.cos(a)*3;q.vy=Math.sin(a)*3})}
-    else if(cur===0){HOME_T=t}
-    else parts.forEach(q=>{const a=Math.random()*6.28,v=3+Math.random()*7;q.vx+=Math.cos(a)*v;q.vy+=Math.sin(a)*v});
-  }
-  document.body.classList.toggle('inwork',cur!==0);const tn=$('tint');if(tn)tn.style.backgroundColor=`rgb(${p.hue.join(',')})`;
+  cur=(i+P.length)%P.length;const p=P[cur];
   scramble($('cTitle'),p.t,700);$('cMeta').textContent=p.m;$('cDesc').textContent=p.d;$('cMeta')._fw=$('cDesc')._fw=0;
   $('bSeries').hidden=!p.series;$('count').textContent=cur?`[ ${String(cur).padStart(2,'0')} / ${String(P.length-1).padStart(2,'0')} ]`:`[ ${String(P.length-1).padStart(2,'0')} works ]`;
   fresh=true;setTargets();if(reduce){cx.fillStyle='#0b0c0e';cx.fillRect(0,0,W,H);frame()}
@@ -489,15 +463,6 @@ addEventListener('touchstart',e=>{const q=e.touches[0];fishAt(q.clientX,q.client
 addEventListener('touchmove',e=>{const q=e.touches[0];fishAt(q.clientX,q.clientY)},{passive:true});
 addEventListener('touchend',()=>setTimeout(fishOff,250),{passive:true});
 addEventListener('touchcancel',fishOff,{passive:true});
-
-/* ---------- immersion: intro, grain, idle ---------- */
-(function(){const c=document.createElement('canvas');c.width=c.height=160;const g=c.getContext('2d'),d=g.createImageData(160,160);for(let i=0;i<d.data.length;i+=4){const v=Math.random()*255|0;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255}g.putImageData(d,0,0);$('grain').style.backgroundImage=`url(${c.toDataURL()})`;if(reduce)$('grain').style.animation='none'})();
-let ENTERED=false;
-function enterSite(){if(ENTERED)return;ENTERED=true;if(SOUND&&!USERMUTED){try{audioOn()}catch(e){}}$('enter').classList.add('out');HOME_T=t+.3;setTimeout(()=>scramble($('bioName'),'Sebastián Linck',1100),500);setTimeout(()=>$('enter').remove(),1600);idlePing()}
-$('enter').addEventListener('click',enterSite);$('enter').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')enterSite()});
-scramble($('enterName'),'Sebastián Linck',1400);
-let idleT=null;function idlePing(){document.body.classList.remove('idle');clearTimeout(idleT);idleT=setTimeout(()=>{if(ENTERED&&!document.querySelector('.ov.on,.lb.on'))document.body.classList.add('idle')},4500)}
-['pointermove','pointerdown','keydown','touchstart','wheel','scroll'].forEach(ev=>addEventListener(ev,idlePing,{passive:true}));
 $('bSeries').onclick=()=>openSeries(P[cur].series);
 $('bWork').onclick=closeAll;
 $('bSound').onclick=e=>{e.stopPropagation();SOUND=!SOUND;USERMUTED=!SOUND;if(SOUND){if(!audioOn())SOUND=false}else audioOff();$('bSound').textContent=SOUND?'Sound on':'Sound off';$('bSound').setAttribute('aria-pressed',SOUND)};
@@ -528,9 +493,10 @@ $('bCamp').onclick=()=>{closeAll();$('ovCamp').classList.add('on');press('bCamp'
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=closeAll);
 $('grid').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){if(+b.dataset.go<0){openSeries('formas')}else{closeAll();show(+b.dataset.go)}}});
 
-const wake=()=>{if(!ENTERED)return;if(SOUND&&!USERMUTED)audioOn();if(AC&&AC.state==='running')['pointerdown','keydown','touchstart'].forEach(ev=>removeEventListener(ev,wake,true))};
+const wake=()=>{if(SOUND&&!USERMUTED)audioOn();if(AC&&AC.state==='running')['pointerdown','keydown','touchstart'].forEach(ev=>removeEventListener(ev,wake,true))};
 ['pointerdown','keydown','touchstart'].forEach(ev=>addEventListener(ev,wake,true));
-resize();show(0);if(!reduce)requestAnimationFrame(frame);
+try{audioOn()}catch(e){}
+resize();show(0);scramble($('bioName'),'Sebastián Linck',1100);if(!reduce)requestAnimationFrame(frame);
 }
 </script>
 </body>
