@@ -545,8 +545,8 @@ setInterval(rCheck,400);
 let bleepT=0;
 function bleep(){if(!SOUND||!AC||!MASTER||AC.state!=='running')return;const now=AC.currentTime;if(now<bleepT)return;bleepT=now+.09;
   const F=[880,1046.5,1174.7,1568,1760,2093,2349.3,2637],n=3+(Math.random()*3|0),lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=3200;lp.connect(MASTER);
-  for(let k=0;k<n;k++){const o=AC.createOscillator(),g=AC.createGain(),t0=now+k*.045;o.type=k%2?'square':'triangle';o.frequency.setValueAtTime(F[Math.random()*F.length|0],t0);
-    g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.045,t0+.004);g.gain.setValueAtTime(.045,t0+.03);g.gain.linearRampToValueAtTime(0,t0+.036);o.connect(g);g.connect(lp);o.start(t0);o.stop(t0+.04)}}
+  for(let k=0;k<n;k++){const o=AC.createOscillator(),g=AC.createGain(),t0=now+k*.045;o.type='sine';o.frequency.setValueAtTime(F[Math.random()*F.length|0],t0);
+    g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.06,t0+.006);g.gain.setValueAtTime(.06,t0+.026);g.gain.linearRampToValueAtTime(0,t0+.034);o.connect(g);g.connect(lp);o.start(t0);o.stop(t0+.04)}}
 document.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;const bt=e.target.closest('button,a,[role=button]');if(bt&&!bt.contains(e.relatedTarget))bleep();})
 document.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;const host=e.target.closest(FISH);if(!host)return;fishWrap(host);
   const w=e.target.closest('.fw');if(!w||w._busy)return;w._busy=1;const tx=w.textContent;w.style.minWidth=w.offsetWidth+'px';w.style.color='var(--acc)';scramble(w,tx,380);bleep();
