@@ -399,7 +399,7 @@ function audioOn(){if(!AC){const A=window.AudioContext||window.webkitAudioContex
   AC.resume().catch(()=>{});MASTER.gain.cancelScheduledValues(AC.currentTime);MASTER.gain.setTargetAtTime(1,AC.currentTime,.15);return true}
 function chime(){setTimeout(()=>{bleepT=0;bleep()},60)}
 function audioOff(){if(AC){MASTER.gain.setTargetAtTime(0,AC.currentTime,.2)}}
-function pluck(f,x,v,force){if(SOUND&&!force)bleep();return;const t0=AC.currentTime,g=AC.createGain(),o=AC.createOscillator(),o2=AC.createOscillator(),g2=AC.createGain();
+function pluck(f,x,v,force){return;const t0=AC.currentTime,g=AC.createGain(),o=AC.createOscillator(),o2=AC.createOscillator(),g2=AC.createGain();
   const pn=AC.createStereoPanner?AC.createStereoPanner():null;o.type='triangle';o.frequency.value=f;o2.type='sine';o2.frequency.value=f*2.003;g2.gain.value=.25;
   const a=Math.min(.45,.18+v*.3);g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(a,t0+.008);g.gain.exponentialRampToValueAtTime(.0008,t0+1.6);
   o.connect(g);o2.connect(g2);g2.connect(g);if(pn){pn.pan.value=Math.max(-1,Math.min(1,x/W*2-1));g.connect(pn);pn.connect(MASTER)}else g.connect(MASTER);
