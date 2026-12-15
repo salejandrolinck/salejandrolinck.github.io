@@ -484,7 +484,7 @@ $('lbP').onclick=()=>lbShow(li-1);$('lbN').onclick=()=>lbShow(li+1);$('lbX').onc
 function setFx(m){MODE=m;fresh=true;CELLS=null;clearAll();document.querySelectorAll('[data-fx]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.fx===m));try{localStorage.setItem('fx',m)}catch(e){}if(reduce)frame()}
 
 /* fisheye reading: drag a finger over text */
-const FISH='.bio p,.cap p,.about p,.cv li,.cinfo p,.shead p,.chead p';
+const FISH='.bio p,.cap p,.about p,.cv li,.cinfo p,.shead p,.chead p,#reel p';
 function fishWrap(el){if(el._fw)return;el._fw=1;const tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),ns=[];while(tw.nextNode())ns.push(tw.currentNode);
   ns.forEach(n=>{if(!n.textContent.trim())return;const f=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w))f.appendChild(document.createTextNode(w));else{const sp=document.createElement('span');sp.className='fw';sp.textContent=w;f.appendChild(sp)}});n.replaceWith(f)})}
 let FE=null;
@@ -541,6 +541,16 @@ $('rFr').onclick=rOpen;$('rO').onclick=rOpen;$('rFr').onkeydown=e=>{if(e.key==='
 $('rPrev').onclick=e=>{e.stopPropagation();rSlide(rI-1)};$('rNext').onclick=e=>{e.stopPropagation();rSlide(rI+1)};
 function rCheck(){const home=cur===0&&!document.querySelector('.ov.on,#lb.on');document.body.classList.toggle('home',cur===0);if(home)rStart();else rStop()}
 setInterval(rCheck,400);
+
+/* hover a word: letters scramble + 60s computer bleeps */
+let bleepT=0;
+function bleep(){if(!SOUND||!AC||!MASTER||AC.state!=='running')return;const now=AC.currentTime;if(now<bleepT)return;bleepT=now+.09;
+  const F=[880,1046.5,1174.7,1568,1760,2093,2349.3,2637],n=3+(Math.random()*3|0),lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=3200;lp.connect(MASTER);
+  for(let k=0;k<n;k++){const o=AC.createOscillator(),g=AC.createGain(),t0=now+k*.045;o.type=k%2?'square':'triangle';o.frequency.setValueAtTime(F[Math.random()*F.length|0],t0);
+    g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.045,t0+.004);g.gain.setValueAtTime(.045,t0+.03);g.gain.linearRampToValueAtTime(0,t0+.036);o.connect(g);g.connect(lp);o.start(t0);o.stop(t0+.04)}}
+document.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;const host=e.target.closest(FISH);if(!host)return;fishWrap(host);
+  const w=e.target.closest('.fw');if(!w||w._busy)return;w._busy=1;const tx=w.textContent;w.style.minWidth=w.offsetWidth+'px';w.style.color='var(--acc)';scramble(w,tx,380);bleep();
+  setTimeout(()=>{w.textContent=tx;w.style.color='';w.style.minWidth='';w._busy=0},460)});
 $('bSeries').onclick=()=>openSeries(P[cur].series);
 $('bWork').onclick=closeAll;
 $('bSound').onclick=e=>{e.stopPropagation();SOUND=!SOUND;USERMUTED=!SOUND;if(SOUND){if(!audioOn())SOUND=false}else audioOff();$('bSound').textContent=SOUND?'Sound on':'Sound off';$('bSound').setAttribute('aria-pressed',SOUND)};
