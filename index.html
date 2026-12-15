@@ -138,6 +138,40 @@ button.crow:hover,.citem.open>button.crow{color:var(--acc)}
 .fw{display:inline-block;transition:transform .14s ease-out,color .14s;transform-origin:50% 70%;position:relative;will-change:transform}
 
 </style>
+<style>
+#reel{position:fixed;z-index:2;left:calc(min(300px,30vw) + 70px);right:22px;top:84px;display:none}
+body.home #reel{display:block}
+body.home .cap{display:none}
+#reel .fr{position:relative;width:100%;aspect-ratio:16/9;max-height:calc(100vh - 190px);background:#0b0c0e;overflow:hidden;cursor:pointer}
+#reel .fr::before,#reel .fr::after,#reel .cn::before,#reel .cn::after{content:"";position:absolute;width:14px;height:14px;border:1px solid var(--ink);z-index:3;pointer-events:none}
+#reel .fr::before{left:6px;top:6px;border-right:0;border-bottom:0}#reel .fr::after{right:6px;top:6px;border-left:0;border-bottom:0}
+#reel .cn{position:absolute;inset:0;pointer-events:none;z-index:3}#reel .cn::before{left:6px;bottom:6px;border-right:0;border-top:0}#reel .cn::after{right:6px;bottom:6px;border-left:0;border-top:0}
+#reel .sl{position:absolute;inset:0;opacity:0;transition:opacity .9s ease}
+#reel .sl.on{opacity:1}
+#reel .sl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#reel .sl.im img{object-fit:contain;background:#0b0c0e}
+#reel .sl.im.on img{animation:kb 7s ease-out forwards}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.07)}}
+#reel .sl iframe{position:absolute;left:50%;top:50%;width:100%;height:100%;border:0;transform:translate(-50%,-50%) scale(1.22);pointer-events:none;opacity:0;transition:opacity .8s}
+#reel .sl iframe.ok{opacity:1}
+#reel .rc{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-top:12px}
+#reel .rc h3{margin:0;font:400 clamp(28px,3.2vw,44px)/.9 "VT323",monospace;text-transform:uppercase}
+#reel .rc .meta{color:var(--dim);margin:4px 0 0;font-size:12px}
+#reel .rc .nav{display:flex;align-items:center;gap:6px;color:var(--dim);white-space:nowrap}
+#reel .rc .nav button{min-width:44px;min-height:44px;color:var(--ink)}
+#reel .rc .nav button:hover{color:var(--acc)}
+#reel .rc .open{display:inline-block;margin-top:8px;color:var(--acc);font-size:12px}
+@media (prefers-reduced-motion:reduce){#reel .sl.im.on img{animation:none}}
+@media (max-width:700px){
+  #reel{position:relative;left:auto;right:auto;top:auto;margin:28px 16px 120px}
+  #reel .fr{max-height:none;aspect-ratio:4/3}
+}
+</style>
+<div id="reel" aria-label="Selected excerpts">
+  <div class="fr" id="rFr" role="button" tabindex="0" aria-label="Open this project"><span class="cn"></span></div>
+  <div class="rc"><div><h3 id="rT" class="px"></h3><p class="meta" id="rM"></p><span class="open" id="rO">Open →</span></div>
+  <div class="nav"><button id="rPrev" aria-label="Previous excerpt">←</button><span id="rN">[ 01 / 01 ]</span><button id="rNext" aria-label="Next excerpt">→</button></div></div>
+</div>
 <div class="ov" id="ovIndex" role="dialog" aria-label="Index">
   <button class="close mono" data-close>[ × ]</button>
   <div class="grid" id="grid"></div>
@@ -463,6 +497,44 @@ addEventListener('touchstart',e=>{const q=e.touches[0];fishAt(q.clientX,q.client
 addEventListener('touchmove',e=>{const q=e.touches[0];fishAt(q.clientX,q.clientY)},{passive:true});
 addEventListener('touchend',()=>setTimeout(fishOff,250),{passive:true});
 addEventListener('touchcancel',fishOff,{passive:true});
+
+/* ---------- home reel: excerpts of campaigns and projects ---------- */
+const RL=[
+ {yt:'7UbKw0i4GgA',s:8,t:'edding',m:'Campaign · La línea que más importa · 2021',camp:'edding'},
+ {img:'formas/formas-02.jpg',t:'Forma / No forma',m:'Painting · Acrylic on canvas',ser:'formas'},
+ {yt:'A8XINZxKXf0',s:2,t:'Husqvarna',m:'Campaign · One of a Kind · 2024',camp:'One of a Kind'},
+ {yt:'_P2Fwu38dRQ',s:12,t:'Mister Trapo',m:'Campaign · #PasoAPaso · 2025',camp:'Mister Trapo'},
+ {img:'formas/formas-07.jpg',t:'Forma / No forma',m:'Drawing · Markers on paper',ser:'formas'},
+ {yt:'e8Omx8X6ZzM',s:15,t:'Moto Guzzi',m:'Campaign · Cate-Ring · 2021',camp:'Cate-Ring'},
+ {yt:'Ki7QtY_SVU4',s:6,t:'Sierra de los Padres',m:'Campaign · Lo natural es para todos · 2024',camp:'Lo natural es para todos'},
+ {img:'formas/formas-10.jpg',t:'Forma / No forma',m:'Sketchbook · Markers',ser:'formas'},
+ {yt:'KgQPEBeSAog',s:4,t:'Motion Clinic',m:'Campaign · 2025',camp:'Motion Clinic'},
+ {yt:'a5SAUxwsrzA',s:4,t:'La casa de los artistas',m:'Sony Music · 2025',camp:'La casa de los artistas'},
+ {img:'formas/formas-04.jpg',t:'Forma / No forma',m:'Painting · Acrylic on canvas',ser:'formas'}
+];
+let rI=0,rTm=null,rOn=false;
+function rSlide(i){
+  rI=(i+RL.length)%RL.length;const r=RL[rI],fr=$('rFr');
+  const el=document.createElement('div');el.className='sl'+(r.img?' im':'');
+  if(r.img)el.innerHTML=`<img src="${r.img}" alt="${r.t}">`;
+  else{el.innerHTML=`<img src="https://i.ytimg.com/vi/${r.yt}/hqdefault.jpg" alt="">`;
+    const f=document.createElement('iframe');f.title=r.t;f.allow='autoplay; encrypted-media';f.setAttribute('referrerpolicy','strict-origin-when-cross-origin');f.tabIndex=-1;
+    f.src=`https://www.youtube.com/embed/${r.yt}?autoplay=1&mute=1&controls=0&playsinline=1&rel=0&iv_load_policy=3&modestbranding=1&disablekb=1&fs=0&start=${r.s}&end=${r.s+9}&loop=1&playlist=${r.yt}&origin=${encodeURIComponent(location.origin)}`;
+    f.onload=()=>setTimeout(()=>f.classList.add('ok'),900);el.appendChild(f)}
+  fr.appendChild(el);requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('on')));
+  [...fr.querySelectorAll('.sl')].forEach(x=>{if(x!==el){x.classList.remove('on');setTimeout(()=>x.remove(),950)}});
+  scramble($('rT'),r.t,600);$('rM').textContent=r.m;$('rO').textContent=r.ser?'View series →':'Watch campaign →';
+  $('rN').textContent=`[ ${String(rI+1).padStart(2,'0')} / ${String(RL.length).padStart(2,'0')} ]`;
+  clearTimeout(rTm);if(!reduce)rTm=setTimeout(()=>rOn&&rSlide(rI+1),r.img?5200:8000);
+}
+function rStart(){if(rOn)return;rOn=true;rSlide(rI)}
+function rStop(){rOn=false;clearTimeout(rTm);$('rFr').querySelectorAll('.sl').forEach(x=>x.remove())}
+function rOpen(){const r=RL[rI];if(r.ser){openSeries(r.ser);return}
+  $('bCamp').click();const b=[...document.querySelectorAll('#ctab [data-c]')].find(x=>x.textContent.includes(r.camp));if(b){b.click();setTimeout(()=>b.scrollIntoView({block:'start',behavior:'smooth'}),80)}}
+$('rFr').onclick=rOpen;$('rO').onclick=rOpen;$('rFr').onkeydown=e=>{if(e.key==='Enter')rOpen()};
+$('rPrev').onclick=e=>{e.stopPropagation();rSlide(rI-1)};$('rNext').onclick=e=>{e.stopPropagation();rSlide(rI+1)};
+function rCheck(){const home=cur===0&&!document.querySelector('.ov.on,#lb.on');document.body.classList.toggle('home',cur===0);if(home)rStart();else rStop()}
+setInterval(rCheck,400);
 $('bSeries').onclick=()=>openSeries(P[cur].series);
 $('bWork').onclick=closeAll;
 $('bSound').onclick=e=>{e.stopPropagation();SOUND=!SOUND;USERMUTED=!SOUND;if(SOUND){if(!audioOn())SOUND=false}else audioOff();$('bSound').textContent=SOUND?'Sound on':'Sound off';$('bSound').setAttribute('aria-pressed',SOUND)};
