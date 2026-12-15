@@ -395,12 +395,11 @@ function noteOf(im){try{const c=document.createElement('canvas');c.width=c.heigh
 let AC=null,MASTER=null,SOUND=false,USERMUTED=true;
 function audioOn(){if(!AC){const A=window.AudioContext||window.webkitAudioContext;if(!A)return false;AC=new A();
   const comp=AC.createDynamicsCompressor();MASTER=AC.createGain();MASTER.gain.value=0;MASTER.connect(comp);comp.connect(AC.destination);
-  const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1400;const pad=AC.createGain();pad.gain.value=.06;lp.connect(pad);pad.connect(MASTER);
-  [196,293.66,392.4].forEach((f,i)=>{const o=AC.createOscillator();o.type=i?'sine':'triangle';o.frequency.value=f;const lfo=AC.createOscillator(),lg=AC.createGain();lfo.frequency.value=.05+i*.03;lg.gain.value=1.5;lfo.connect(lg);lg.connect(o.detune);o.connect(lp);o.start();lfo.start()})}
+}
   AC.resume().catch(()=>{});MASTER.gain.cancelScheduledValues(AC.currentTime);MASTER.gain.setTargetAtTime(1,AC.currentTime,.15);return true}
-function chime(){[523.25,659.25,783.99].forEach((f,i)=>setTimeout(()=>pluck(f,W/2,.9,true),i*110))}
+function chime(){setTimeout(()=>{bleepT=0;bleep()},60)}
 function audioOff(){if(AC){MASTER.gain.setTargetAtTime(0,AC.currentTime,.2)}}
-function pluck(f,x,v,force){if((!SOUND&&!force)||!AC)return;const t0=AC.currentTime,g=AC.createGain(),o=AC.createOscillator(),o2=AC.createOscillator(),g2=AC.createGain();
+function pluck(f,x,v,force){return;const t0=AC.currentTime,g=AC.createGain(),o=AC.createOscillator(),o2=AC.createOscillator(),g2=AC.createGain();
   const pn=AC.createStereoPanner?AC.createStereoPanner():null;o.type='triangle';o.frequency.value=f;o2.type='sine';o2.frequency.value=f*2.003;g2.gain.value=.25;
   const a=Math.min(.45,.18+v*.3);g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(a,t0+.008);g.gain.exponentialRampToValueAtTime(.0008,t0+1.6);
   o.connect(g);o2.connect(g2);g2.connect(g);if(pn){pn.pan.value=Math.max(-1,Math.min(1,x/W*2-1));g.connect(pn);pn.connect(MASTER)}else g.connect(MASTER);
