@@ -40,7 +40,7 @@ a{color:inherit}
 <canvas id="stage" aria-label="Generative form for the current project"></canvas>
 <header class="top mono">
   <span class="name"></span>
-  <nav><button id="bSound" aria-pressed="false" aria-label="Play sound" title="Play sound">▶</button><button id="bWork" aria-pressed="true">Work</button><button id="bCamp">Campaigns</button><button id="bIndex">Index</button><button id="bAbout">About</button></nav>
+  <nav><button id="bSound" aria-pressed="false" aria-label="Play sound">▶</button><button id="bWork" aria-pressed="true">Work</button><button id="bCamp">Campaigns</button><button id="bIndex">Index</button><button id="bAbout">About</button></nav>
 </header>
 
 <style>
@@ -553,7 +553,7 @@ document.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;co
   setTimeout(()=>{w.textContent=tx;w.style.color='';w.style.minWidth='';w._busy=0},460)});
 $('bSeries').onclick=()=>openSeries(P[cur].series);
 $('bWork').onclick=closeAll;
-$('bSound').onclick=e=>{e.stopPropagation();SOUND=!SOUND;USERMUTED=!SOUND;if(SOUND){if(!audioOn())SOUND=false}else audioOff();$('bSound').textContent=SOUND?'■':'▶';$('bSound').setAttribute('aria-label',SOUND?'Stop sound':'Play sound');$('bSound').title=SOUND?'Stop sound':'Play sound';$('bSound').setAttribute('aria-pressed',SOUND)};
+$('bSound').onclick=e=>{e.stopPropagation();SOUND=!SOUND;USERMUTED=!SOUND;if(SOUND){if(!audioOn())SOUND=false}else audioOff();$('bSound').textContent=SOUND?'■':'▶';$('bSound').setAttribute('aria-label',SOUND?'Stop sound':'Play sound');$('bSound').setAttribute('aria-pressed',SOUND)};
 $('bIndex').onclick=()=>{closeAll();$('ovIndex').classList.add('on');press('bIndex');document.querySelectorAll('#grid h3').forEach((h,i)=>{h._t=h._t||h.textContent;setTimeout(()=>scramble(h,h._t,500),i*90)})};
 $('bAbout').onclick=()=>{closeAll();$('ovAbout').classList.add('on');press('bAbout');document.querySelectorAll('.cv h3').forEach((h,i)=>{h._t=h._t||h.textContent;setTimeout(()=>scramble(h,h._t,450),i*70)})};
 const CAMP=[
