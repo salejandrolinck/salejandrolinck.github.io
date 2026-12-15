@@ -154,7 +154,7 @@ body.home .cap{display:none}
 @keyframes kb{from{transform:scale(1)}to{transform:scale(1.07)}}
 #reel .sl iframe{position:absolute;left:50%;top:50%;width:100%;height:100%;border:0;transform:translate(-50%,-50%) scale(1.22);pointer-events:none;opacity:0;transition:opacity .8s}
 #reel .sl iframe.ok{opacity:1}
-#reel .rc{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-top:12px}
+#reel .rc{text-shadow:0 0 10px #0b0c0e,0 0 3px #0b0c0e;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-top:12px}
 #reel .rc h3{margin:0;font:400 clamp(28px,3.2vw,44px)/.9 "VT323",monospace;text-transform:uppercase}
 #reel .rc .meta{color:var(--dim);margin:4px 0 0;font-size:12px}
 #reel .rc .nav{display:flex;align-items:center;gap:6px;color:var(--dim);white-space:nowrap}
@@ -409,7 +409,7 @@ addEventListener('wheel',e=>{qAdd(Math.max(-80,Math.min(80,e.deltaY)))},{passive
 let tY=null;addEventListener('touchstart',e=>{const q=e.touches[0];tY=q.clientY;mouse.x=q.clientX;mouse.y=q.clientY},{passive:true});
 addEventListener('touchmove',e=>{const q=e.touches[0];if(tY!=null)qAdd((tY-q.clientY)*1.2);tY=q.clientY;mouse.x=q.clientX;mouse.y=q.clientY},{passive:true});
 addEventListener('touchend',()=>{tY=null;setTimeout(()=>{mouse.x=mouse.y=-9999},400)},{passive:true});
-let ZONES=[];function zones(){ZONES=['bio','cap','top'].map(id=>{const e=id==='top'?document.querySelector('.top'):$(id);if(!e||innerWidth<700&&id==='bio')return null;const r=e.getBoundingClientRect();return [r.left-20,r.top-20,r.right+20,r.bottom+20]}).filter(Boolean)}
+let ZONES=[];setInterval(()=>{if(cur===0)zones()},1500);function zones(){ZONES=['bio','cap','top','rc'].map(id=>{const e=id==='top'?document.querySelector('.top'):id==='rc'?document.querySelector('#reel .rc'):$(id);if(e&&!e.offsetParent&&id!=='top')return null;if(!e||innerWidth<700&&id==='bio')return null;const r=e.getBoundingClientRect();return [r.left-20,r.top-20,r.right+20,r.bottom+20]}).filter(Boolean)}
 function fxFloat(){
   if(flFresh){flInit();zones()}clearAll();
   Qs+=(Q-Qs)*.12;const Dg=Math.hypot(W,H)*.75;const MX=Math.max(...FL.map(o=>Math.max(o.dw,o.dh)));
