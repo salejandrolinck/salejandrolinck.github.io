@@ -399,7 +399,7 @@ function audioOn(){if(!AC){const A=window.AudioContext||window.webkitAudioContex
   AC.resume().catch(()=>{});MASTER.gain.cancelScheduledValues(AC.currentTime);MASTER.gain.setTargetAtTime(1,AC.currentTime,.15);return true}
 function chime(){setTimeout(()=>{bleepT=0;bleep()},60)}
 function audioOff(){if(AC){MASTER.gain.setTargetAtTime(0,AC.currentTime,.2)}}
-function pluck(f,x,v,force){return;const t0=AC.currentTime,g=AC.createGain(),o=AC.createOscillator(),o2=AC.createOscillator(),g2=AC.createGain();
+function pluck(f,x,v,force){if(SOUND&&!force)bleep();return;const t0=AC.currentTime,g=AC.createGain(),o=AC.createOscillator(),o2=AC.createOscillator(),g2=AC.createGain();
   const pn=AC.createStereoPanner?AC.createStereoPanner():null;o.type='triangle';o.frequency.value=f;o2.type='sine';o2.frequency.value=f*2.003;g2.gain.value=.25;
   const a=Math.min(.45,.18+v*.3);g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(a,t0+.008);g.gain.exponentialRampToValueAtTime(.0008,t0+1.6);
   o.connect(g);o2.connect(g2);g2.connect(g);if(pn){pn.pan.value=Math.max(-1,Math.min(1,x/W*2-1));g.connect(pn);pn.connect(MASTER)}else g.connect(MASTER);
@@ -547,6 +547,7 @@ function bleep(){if(!SOUND||!AC||!MASTER||AC.state!=='running')return;const now=
   const F=[880,1046.5,1174.7,1568,1760,2093,2349.3,2637],n=3+(Math.random()*3|0),lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=3200;lp.connect(MASTER);
   for(let k=0;k<n;k++){const o=AC.createOscillator(),g=AC.createGain(),t0=now+k*.045;o.type=k%2?'square':'triangle';o.frequency.setValueAtTime(F[Math.random()*F.length|0],t0);
     g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.045,t0+.004);g.gain.setValueAtTime(.045,t0+.03);g.gain.linearRampToValueAtTime(0,t0+.036);o.connect(g);g.connect(lp);o.start(t0);o.stop(t0+.04)}}
+document.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;const bt=e.target.closest('button,a,[role=button]');if(bt&&!bt.contains(e.relatedTarget))bleep();})
 document.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;const host=e.target.closest(FISH);if(!host)return;fishWrap(host);
   const w=e.target.closest('.fw');if(!w||w._busy)return;w._busy=1;const tx=w.textContent;w.style.minWidth=w.offsetWidth+'px';w.style.color='var(--acc)';scramble(w,tx,380);bleep();
   setTimeout(()=>{w.textContent=tx;w.style.color='';w.style.minWidth='';w._busy=0},460)});
