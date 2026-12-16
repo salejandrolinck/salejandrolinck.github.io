@@ -30,6 +30,7 @@ header{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-conte
 header>*{pointer-events:auto}
 .mark{display:flex;align-items:center;gap:9px;font:400 15px/1 var(--serif);letter-spacing:.08em;text-transform:uppercase;text-decoration:none}
 .mark i{width:18px;height:10px;display:inline-block;background:radial-gradient(circle at 30% 50%,var(--ink) 0 3px,transparent 3.5px),radial-gradient(circle at 70% 50%,var(--ink) 0 3px,transparent 3.5px)}
+.mark .gau{display:none}
 .br{font:500 10.5px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase}
 .br::before{content:"[ "}.br::after{content:" ]"}
 .side{position:fixed;top:50%;z-index:6;transform:translateY(-50%);font:400 10.5px/1 var(--sans);color:var(--red);letter-spacing:.04em;white-space:nowrap;pointer-events:none;transition:opacity .3s}
@@ -132,6 +133,8 @@ body.hov #list a.on{opacity:1}
  #list a sup{display:none}
  #list a{font-size:9.4vw;line-height:1.08;white-space:nowrap;opacity:.5}
  #list a .b{display:none}
+ .mark i,.mark span{display:none}
+ .mark .gau{display:block}
  #bg .ly{filter:brightness(.4) saturate(.65) contrast(1.08)}
  #foot{background:linear-gradient(transparent,rgba(0,0,0,.7));left:0;right:0;bottom:0;padding:24px 14px 14px}
  #list a.on{opacity:1}
@@ -142,7 +145,7 @@ body.hov #list a.on{opacity:1}
 <body>
 <div id="bg"></div><div id="shade"></div><div id="grain"></div>
 <header>
- <a class="mark" href="#" id="home"><i></i>Sebastián Linck</a>
+ <a class="mark" href="#" id="home" aria-label="Sebastián Linck"><svg class="gau" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><g fill="currentColor"><path d="M11.2 4.6h9.6l1.2 7H10z"/><path d="M2.5 12.6c3.5-1.6 23.5-1.6 27 0 .3.9-.4 1.6-1.4 1.8-5.2.9-19 .9-24.2 0-1-.2-1.7-.9-1.4-1.8z"/><path d="M12.6 15.4h6.8l8.6 11.2H4z"/></g><path d="M10.6 9.4h10.8l.3 1.3H10.3z" fill="#0c0c0c"/><path d="M16 15.4v4.4" stroke="#0c0c0c" stroke-width="1.2"/><path d="M6 27v2.4M9 27v2.4M12 27v2.4M15 27v2.4M18 27v2.4M21 27v2.4M24 27v2.4" stroke="currentColor" stroke-width="1" stroke-linecap="round"/></svg><i></i><span>Sebastián Linck</span></a>
  <button class="br" id="bMenu" aria-expanded="false">Menu</button>
 </header>
 <div class="side" id="sL"></div><div class="side" id="sR"></div>
