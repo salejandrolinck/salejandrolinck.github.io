@@ -157,7 +157,10 @@ button.crow:hover,.citem.open>button.crow{color:var(--acc)}
 body.home #reel{display:block}
 body.home .cap{display:none}
 #reel .fr{position:relative;width:100%;aspect-ratio:2.39/1;max-height:calc(100vh - 220px);background:#000;overflow:hidden;cursor:pointer;border:1px solid #2a2b2e}
-#reel .sl{position:absolute;inset:0}
+#reel .sl{position:absolute;inset:0;overflow:hidden}
+#reel .sl iframe{position:absolute;left:0;top:50%;width:100%;aspect-ratio:16/9;height:auto;transform:translateY(-50%) scale(1.12);border:0;pointer-events:none;opacity:0;transition:opacity .5s;filter:grayscale(1) contrast(1.3) brightness(.96)}
+#reel .sl iframe.in{opacity:1}
+#reel .fr:hover .sl iframe{filter:grayscale(.15) contrast(1.15) brightness(.95)}
 #reel .sl img,#reel .sl video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.3) brightness(.96);transform-origin:50% 50%}
 #reel .sl.on img,#reel .sl.on video{animation:push 5.2s linear forwards}
 #reel .fr:hover .sl img,#reel .fr:hover .sl video{filter:grayscale(.15) contrast(1.15) brightness(.95);transition:filter .5s}
@@ -526,18 +529,17 @@ addEventListener('touchcancel',fishOff,{passive:true});
 /* ---------- home reel: excerpts of campaigns and projects ---------- */
 const RL=[
  {vid:'work/reel/vea-a.mp4',src:'work/reel/vea-a.jpg',t:'VEA',m:'La compra más barata de la historia · 2021',camp:'La compra más barata'},
- {src:'https://i.ytimg.com/vi/Kc68o9xXfmw/maxres1.jpg',t:'Husqvarna',m:'One of a Kind · 2024',camp:'One of a Kind'},
+ {yt:'Kc68o9xXfmw',st:45,src:'https://i.ytimg.com/vi/Kc68o9xXfmw/maxres1.jpg',t:'Husqvarna',m:'One of a Kind · 2024',camp:'One of a Kind'},
  {src:'work/img/unicef-leche.jpg',t:'UNICEF',m:'Alimentos imposibles · 2024',camp:'Alimentos imposibles'},
  {vid:'work/reel/spinit-a.mp4',src:'work/reel/spinit-a.jpg',t:'Spinit',m:'La promo con más pique · 2026',camp:'La promo con más pique'},
- {src:'https://i.ytimg.com/vi/e8Omx8X6ZzM/maxres2.jpg',t:'Moto Guzzi',m:'Cate-Ring · 2021',camp:'Cate-Ring'},
- {vid:'work/reel/azul-b.mp4',src:'work/reel/azul-b.jpg',t:'Adviters',m:'Semana Azul · 2025',camp:'Semana Azul'},
+ {yt:'e8Omx8X6ZzM',st:55,src:'https://i.ytimg.com/vi/e8Omx8X6ZzM/maxres2.jpg',t:'Moto Guzzi',m:'Cate-Ring · 2021',camp:'Cate-Ring'},
+ {vid:'work/reel/azul-c.mp4',src:'work/reel/azul-c.jpg',t:'Adviters',m:'Semana Azul · 2025',camp:'Semana Azul'},
  {src:'work/img/saturnalia.jpg',t:'La Saturnalia',m:'Gastro-cultural space · Mexico City · 2026',camp:'La Saturnalia'},
- {src:'https://i.ytimg.com/vi/Ki7QtY_SVU4/maxres1.jpg',t:'Sierra de los Padres',m:'Lo natural es para todos · 2024',camp:'Lo natural es para todos'},
- {src:'https://i.ytimg.com/vi/KgQPEBeSAog/maxres1.jpg',t:'Motion Clinic',m:'Film · 2025',camp:'Motion Clinic'},
+ {yt:'Ki7QtY_SVU4',st:9,src:'https://i.ytimg.com/vi/Ki7QtY_SVU4/maxres1.jpg',t:'Sierra de los Padres',m:'Lo natural es para todos · 2024',camp:'Lo natural es para todos'},
+ {yt:'KgQPEBeSAog',st:11,src:'https://i.ytimg.com/vi/KgQPEBeSAog/maxres1.jpg',t:'Motion Clinic',m:'Film · 2025',camp:'Motion Clinic'},
  {vid:'work/reel/motion-a.mp4',src:'work/reel/motion-a.jpg',t:'The Perfect Surgery',m:'Creative Code',camp:'The Perfect Surgery'},
- {src:'https://i.ytimg.com/vi/Ku0QuOTHZ5Y/maxres2.jpg',t:'Mister Trapo',m:'#PasoAPaso · 2025',camp:'Mister Trapo'},
- {src:'work/img/ricas-way.jpg',t:"Rica's Way",m:'Illustration project · 2024',camp:"Rica's Way"},
- {src:'https://i.ytimg.com/vi/a5SAUxwsrzA/maxres1.jpg',t:'Sony Music',m:'La casa de los artistas · 2025',camp:'La casa de los artistas'}
+ {yt:'Ku0QuOTHZ5Y',st:52,src:'https://i.ytimg.com/vi/Ku0QuOTHZ5Y/maxres2.jpg',t:'Mister Trapo',m:'#PasoAPaso · 2025',camp:'Mister Trapo'},
+ {yt:'a5SAUxwsrzA',st:8,src:'https://i.ytimg.com/vi/a5SAUxwsrzA/maxres1.jpg',t:'Sony Music',m:'La casa de los artistas · 2025',camp:'La casa de los artistas'}
 ];
 RL.forEach(r=>{const i=new Image();i.src=r.src});
 (function(){const c=document.createElement('canvas');c.width=c.height=180;const g=c.getContext('2d'),d=g.createImageData(180,180);for(let i=0;i<d.data.length;i+=4){const v=Math.random()*255|0;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255}g.putImageData(d,0,0);$('rGr').style.backgroundImage=`url(${c.toDataURL()})`})();
@@ -545,12 +547,12 @@ let rI=0,rTm=null,rOn=false,rT0=performance.now();
 setInterval(()=>{if(!rOn)return;const ms=performance.now()-rT0,f=Math.floor(ms/1000*24)%24,sec=Math.floor(ms/1000);$('rTc').textContent=`00:${String(Math.floor(sec/60)%60).padStart(2,'0')}:${String(sec%60).padStart(2,'0')}:${String(f).padStart(2,'0')}`},42);
 function rSlide(i){
   rI=(i+RL.length)%RL.length;const r=RL[rI],fr=$('rFr');
-  const el=document.createElement('div');el.className='sl on';el.innerHTML=r.vid?`<video src="${r.vid}" poster="${r.src}" autoplay muted loop playsinline preload="auto" aria-label="${r.t} — ${r.m}"></video>`:`<img src="${r.src}" alt="${r.t} — ${r.m}">`;
+  const el=document.createElement('div');el.className='sl on';el.innerHTML=r.yt?`<img src="${r.src}" alt="${r.t} — ${r.m}"><iframe src="https://www.youtube.com/embed/${r.yt}?autoplay=1&mute=1&controls=0&start=${r.st}&end=${r.st+10}&playsinline=1&rel=0&iv_load_policy=3&disablekb=1&modestbranding=1&origin=${encodeURIComponent(location.origin)}" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin" tabindex="-1" aria-hidden="true" onload="setTimeout(()=>this.classList.add('in'),1400)"></iframe>`:r.vid?`<video src="${r.vid}" poster="${r.src}" autoplay muted loop playsinline preload="auto" aria-label="${r.t} — ${r.m}"></video>`:`<img src="${r.src}" alt="${r.t} — ${r.m}">`;
   fr.querySelectorAll('.sl').forEach(x=>x.remove());fr.insertBefore(el,fr.firstChild);
   const fl=$('rFl');fl.classList.remove('go');void fl.offsetWidth;fl.classList.add('go');
   scramble($('rT'),r.t,500);$('rM').textContent=r.m;
   $('rSc').textContent=`SC.${String(rI+1).padStart(2,'0')} — ${r.t}`;$('rN').textContent=`[ ${String(rI+1).padStart(2,'0')} / ${String(RL.length).padStart(2,'0')} ]`;
-  clearTimeout(rTm);if(!reduce)rTm=setTimeout(()=>rOn&&rSlide(rI+1),5000);
+  clearTimeout(rTm);if(!reduce)rTm=setTimeout(()=>rOn&&rSlide(rI+1),r.yt?7500:5000);
 }
 function rStart(){if(rOn)return;rOn=true;rSlide(rI)}
 function rStop(){rOn=false;clearTimeout(rTm);$('rFr').querySelectorAll('.sl').forEach(x=>x.remove())}
