@@ -236,7 +236,7 @@ const CAMP=[
  {t:'Motion Clinic',sub:'Brand film',client:'Motion Clinic',agency:'Los Bravos',role:'General Direction · Creative Direction',year:'2025',bg:{yt:'KgQPEBeSAog',st:11,sc:1.36,img:'https://i.ytimg.com/vi/KgQPEBeSAog/maxres1.jpg'},m:[{yt:'KgQPEBeSAog',n:'Film'},{img:'work/img/do-it-again.jpg',n:'“Do it again”',fit:1}]},
  {t:'The Perfect Surgery',sub:'Creative code · website design & development',client:'Motion Clinic',agency:'Los Bravos',role:'General Direction · Creative Direction',year:'2025',bg:{mp4:'work/reel/motion-a.mp4',img:'work/reel/motion-a.jpg'},m:[{mp4:'work/v/motion-web.mp4',poster:'work/v/motion-web.jpg',n:'Walkthrough'},{img:'work/img/motion-web-plate.jpg',n:'Home'}]},
  {t:'Semana Azul',sub:'Web platform for autism awareness week',client:'Adviters',agency:'Adviters',role:'Creative & Marketing Director',year:'2025',bg:{mp4:'work/reel/azul-c.mp4',img:'work/reel/azul-c.jpg'},m:[{mp4:'work/v/semana-azul.mp4',poster:'work/v/semana-azul.jpg?v=3',n:'Case film'}]},
- {t:'La casa de los artistas',client:'Sony Music',agency:'Freelance',role:'General Direction',year:'2025',bg:{yt:'a5SAUxwsrzA',st:8,img:'https://i.ytimg.com/vi/a5SAUxwsrzA/maxres1.jpg'},m:[{yt:'a5SAUxwsrzA',n:'Film'}]},
+ {t:'La casa de los artistas',client:'Sony Music',agency:'Freelance',role:'General Direction',year:'2025',bg:{yt:'a5SAUxwsrzA',st:8,pre:1,img:'https://i.ytimg.com/vi/a5SAUxwsrzA/maxres1.jpg'},m:[{yt:'a5SAUxwsrzA',n:'Film'}]},
  {t:'Alimentos imposibles',client:'UNICEF Argentina',agency:'',role:'',year:'2024',awards:'FePI Silver 2024',bg:{img:'work/img/unicef-leche.jpg'},m:[{img:'work/img/unicef-leche.jpg',n:'Milk'},{img:'work/img/unicef-manzana.jpg',n:'Apple'}]},
  {t:'Lo natural es para todos',client:'Sierra de los Padres',agency:'Viernes',role:'General Direction',year:'2024',bg:{yt:'Ki7QtY_SVU4',st:9,img:'https://i.ytimg.com/vi/Ki7QtY_SVU4/maxres1.jpg'},m:[{yt:'Ki7QtY_SVU4',n:'Film'}]},
  {t:'One of a Kind',client:'Husqvarna',agency:'Viernes',role:'General Direction',year:'2024',bg:{yt:'Kc68o9xXfmw',st:45,img:'https://i.ytimg.com/vi/Kc68o9xXfmw/maxres1.jpg'},m:[{yt:'A8XINZxKXf0',n:'Trailer'},{yt:'Kc68o9xXfmw',n:'Máximo Cavazzani'},{yt:'-I6GP7ic_OY',n:'Charly Karamanian'},{yt:'ZxOJA2T-TJg',n:'Alejandra Hartman'}]},
@@ -270,16 +270,18 @@ const A=[...L.querySelectorAll('a')];
 
 /* background */
 const BG=$('bg');let cur=-1,ytT=null;
+const YL={};let Z=1;
+function ytLayer(i){const b=ALL[i].bg,ly=document.createElement('div');ly.className='ly';if(!b.pre)ly.innerHTML=`<img src="${b.img}" alt="">`;
+ const f=document.createElement('iframe');f.src=`https://www.youtube.com/embed/${b.yt}?autoplay=1&mute=1&controls=0&start=${b.st||0}&loop=1&playlist=${b.yt}&playsinline=1&rel=0&iv_load_policy=3&cc_load_policy=0&disablekb=1&modestbranding=1&origin=${encodeURIComponent(location.origin)}`;f.allow='autoplay; encrypted-media';f.referrerPolicy='strict-origin-when-cross-origin';f.tabIndex=-1;if(b.sc)f.style.transform=`translate(-50%,-50%) scale(${b.sc})`;f.setAttribute('aria-hidden','true');f.onload=()=>setTimeout(()=>f.classList.add('in'),b.pre?900:1300);
+ ly.appendChild(f);BG.appendChild(ly);YL[i]=ly;return ly}
 function show(i){if(i===cur)return;cur=i;const c=ALL[i],b=c.bg||{};clearTimeout(ytT);
- const ly=document.createElement('div');ly.className='ly';
- if(b.mp4)ly.innerHTML=`<video src="${b.mp4}" poster="${b.img||''}" autoplay muted loop playsinline preload="auto"></video>`;
- else if(b.img)ly.innerHTML=`<img src="${b.img}" alt="">`;
- BG.appendChild(ly);requestAnimationFrame(()=>requestAnimationFrame(()=>ly.classList.add('on')));
- const old=[...BG.children].slice(0,-1);setTimeout(()=>old.forEach(o=>o.remove()),800);
- if(b.yt)ytT=setTimeout(()=>{if(cur!==i)return;const f=document.createElement('iframe');f.src=`https://www.youtube.com/embed/${b.yt}?autoplay=1&mute=1&controls=0&start=${b.st||0}&loop=1&playlist=${b.yt}&playsinline=1&rel=0&iv_load_policy=3&cc_load_policy=0&disablekb=1&modestbranding=1&origin=${encodeURIComponent(location.origin)}`;f.allow='autoplay; encrypted-media';f.referrerPolicy='strict-origin-when-cross-origin';f.tabIndex=-1;if(b.sc)f.style.transform=`translate(-50%,-50%) scale(${b.sc})`;f.setAttribute('aria-hidden','true');f.onload=()=>setTimeout(()=>f.classList.add('in'),1300);ly.appendChild(f)},touch?500:280);
+ let ly;if(b.yt&&YL[i])ly=YL[i];
+ else if(b.yt){ly=document.createElement('div');ly.className='ly';ly.innerHTML=`<img src="${b.img}" alt="">`;BG.appendChild(ly);ytT=setTimeout(()=>{if(cur!==i)return;ly.remove();const n=ytLayer(i);n.style.zIndex=++Z;n.innerHTML.length;requestAnimationFrame(()=>n.classList.add('on'))},touch?500:280)}
+ else{ly=document.createElement('div');ly.className='ly';if(b.mp4)ly.innerHTML=`<video src="${b.mp4}" poster="${b.img||''}" autoplay muted loop playsinline preload="auto"></video>`;else if(b.img)ly.innerHTML=`<img src="${b.img}" alt="">`;BG.appendChild(ly)}
+ ly.style.zIndex=++Z;requestAnimationFrame(()=>requestAnimationFrame(()=>ly.classList.add('on')));
+ setTimeout(()=>[...BG.children].forEach(o=>{if(o===ly||o.style.zIndex==Z)return;if(Object.values(YL).includes(o))o.classList.remove('on');else o.remove()}),800);
  scr($('sL'),c.client||'');scr($('sR'),c.year||'');
  $('cnt').textContent=`[ ${String(i+1).padStart(2,'0')} / ${String(ALL.length).padStart(2,'0')} ]`;
- A.forEach(a=>a.classList.toggle('cur',+a.dataset.i===i));
 }
 /* idle auto cycle */
 let idle=null,hovering=false;const AUTO=ALL.map((c,i)=>i).filter(i=>ALL[i].bg&&(ALL[i].bg.mp4||ALL[i].bg.img||ALL[i].bg.yt));let ai=0;
@@ -355,7 +357,7 @@ const fit=()=>{bh=cp.offsetHeight;if(!pos){pos=bh;L.scrollTop=pos}};fit();addEve
 L.addEventListener('scroll',()=>{if(!bh)return;let t=L.scrollTop;if(t<bh*.5){t+=bh;L.scrollTop=t}else if(t>bh*1.5){t-=bh;L.scrollTop=t}if(Math.abs(t-pos)>1.5)pos=t},{passive:true});
 ['pointerdown','touchstart','wheel'].forEach(ev=>L.addEventListener(ev,()=>{held=true;clearTimeout(L._h);L._h=setTimeout(()=>held=false,2200)},{passive:true}));
 const anyOv=()=>document.querySelector('.ov.on');
-show(1);cycle();
+ALL.forEach((c,k)=>{if(c.bg&&c.bg.pre)ytLayer(k)});show(1);cycle();
 }
 </script>
 </body>
