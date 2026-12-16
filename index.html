@@ -452,7 +452,7 @@ function frame(){
 
 const $=id=>document.getElementById(id);
 const GL='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&$!?/<>*+=';
-function scramble(el,text,dur){if(!el)return;dur=dur||650;text=String(text);if(reduce){el.textContent=text;return}
+function scramble(el,text,dur){if(!el)return;dur=dur||650;text=String(text);el._tg=text;if(reduce){el.textContent=text;return}
   const t0=performance.now(),n=text.length;el._sc=(el._sc||0)+1;const id=el._sc;
   (function step(now){if(el._sc!==id)return;const p=Math.min(1,(now-t0)/dur),k=Math.floor(p*n);let o='';
     for(let i=0;i<n;i++){const ch=text[i];o+=i<k||ch===' '||ch==='/'||ch==='·'?ch:GL[Math.random()*GL.length|0]}
@@ -548,6 +548,8 @@ function bleep(){if(!SOUND||!AC||!MASTER||AC.state!=='running')return;const now=
   const F=[880,1046.5,1174.7,1568,1760,2093,2349.3,2637],n=3+(Math.random()*3|0),lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=3200;lp.connect(MASTER);
   for(let k=0;k<n;k++){const o=AC.createOscillator(),g=AC.createGain(),t0=now+k*.045;o.type='sine';o.frequency.setValueAtTime(F[Math.random()*F.length|0],t0);
     g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.06,t0+.006);g.gain.setValueAtTime(.06,t0+.026);g.gain.linearRampToValueAtTime(0,t0+.034);o.connect(g);g.connect(lp);o.start(t0);o.stop(t0+.04)}}
+document.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;const h=e.target.closest('.px,.crow b,#grid h3,.cv h3');if(!h||h._hb||h.contains(e.relatedTarget))return;
+  const tx=h._tg||h.textContent;h._hb=1;scramble(h,tx,520);bleep();setTimeout(()=>{if(h._tg===tx)h.textContent=tx;h._hb=0},600)});
 document.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;const bt=e.target.closest('button,a,[role=button]');if(bt&&!bt.contains(e.relatedTarget))bleep();})
 document.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;const host=e.target.closest(FISH);if(!host)return;fishWrap(host);
   const w=e.target.closest('.fw');if(!w||w._busy)return;w._busy=1;const tx=w.textContent;w.style.minWidth=w.offsetWidth+'px';w.style.color='var(--acc)';scramble(w,tx,380);bleep();
