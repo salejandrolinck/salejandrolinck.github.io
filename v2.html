@@ -22,7 +22,7 @@ a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;curso
 @keyframes drift{from{transform:scale(1.08)}to{transform:scale(1)}}
 #shade{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(120% 90% at 50% 50%,rgba(0,0,0,.12),rgba(0,0,0,.62)),linear-gradient(rgba(0,0,0,.28),rgba(0,0,0,.28));transition:background .5s}
 body.hov #shade{background:radial-gradient(120% 90% at 50% 50%,rgba(0,0,0,0),rgba(0,0,0,.5))}
-#grain{position:fixed;inset:-50%;z-index:2;pointer-events:none;opacity:.09;animation:gr .5s steps(4) infinite}
+#grain{position:fixed;inset:-50%;z-index:2;pointer-events:none;opacity:.06;animation:gr .5s steps(4) infinite;background-size:180px 180px}
 @keyframes gr{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}}
 /* chrome */
 header{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:16px 20px;pointer-events:none}
@@ -36,7 +36,7 @@ header>*{pointer-events:auto}
 #sL{left:14px}#sR{right:14px}
 #foot{position:fixed;left:20px;right:20px;bottom:16px;z-index:6;display:flex;justify-content:space-between;font:500 10px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);pointer-events:none}
 /* list */
-#list{position:fixed;inset:0;z-index:5;overflow-y:auto;scrollbar-width:none;padding:calc(50vh - 40px) 0;text-align:center;-webkit-mask:linear-gradient(transparent,#000 14%,#000 86%,transparent);mask:linear-gradient(transparent,#000 14%,#000 86%,transparent)}
+#list{position:fixed;inset:0;z-index:5;overflow-y:auto;scrollbar-width:none;padding:15vh 0 40vh;text-align:center;-webkit-mask:linear-gradient(transparent,#000 14%,#000 86%,transparent);mask:linear-gradient(transparent,#000 14%,#000 86%,transparent)}
 #list::-webkit-scrollbar{display:none}
 #list a{display:block;width:max-content;max-width:94vw;margin:0 auto;font:400 clamp(38px,6.6vw,84px)/.98 var(--serif);text-transform:uppercase;color:var(--red);text-decoration:none;letter-spacing:-.005em;transition:opacity .35s,transform .35s;cursor:pointer;padding:2px 0}
 #list a .b{opacity:0;display:inline-block;transition:opacity .25s,transform .25s;transform:scaleX(.4)}
@@ -131,7 +131,7 @@ header>*{pointer-events:auto}
 </style>
 </head>
 <body>
-<div id="bg"></div><div id="shade"></div><canvas id="grain"></canvas>
+<div id="bg"></div><div id="shade"></div><div id="grain"></div>
 <header>
  <a class="mark" href="#" id="home"><i></i>Sebastián Linck</a>
  <button class="br" id="bMenu" aria-expanded="false">Menu</button>
@@ -250,7 +250,7 @@ const ALL=[...CAMP,...VIS];
 const SER=[['formas-01','Acrylic on canvas'],['formas-02','Acrylic on canvas'],['formas-03','Acrylic and collage on canvas'],['formas-04','Acrylic on canvas'],['formas-05','Acrylic on paper'],['formas-06','Markers on paper'],['formas-07','Markers on paper'],['formas-08','Markers in sketchbook'],['formas-09','Markers in sketchbook'],['formas-10','Markers in sketchbook'],['formas-11','Markers in sketchbook'],['formas-12','Markers and pencil in sketchbook'],['formas-13','Markers in sketchbook'],['formas-14','Markers in sketchbook'],['formas-15','Paint markers on paper · 2020']];
 
 /* grain */
-(()=>{const c=$('grain');c.width=c.height=200;const g=c.getContext('2d'),d=g.createImageData(200,200);for(let i=0;i<d.data.length;i+=4){const v=Math.random()*255|0;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255}g.putImageData(d,0,0);c.style.cssText+='width:200%;height:200%;image-rendering:pixelated;background:url('+c.toDataURL()+');';})();
+(()=>{const c=document.createElement('canvas');c.width=c.height=180;const g=c.getContext('2d'),d=g.createImageData(180,180);for(let i=0;i<d.data.length;i+=4){const v=Math.random()*255|0;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255}g.putImageData(d,0,0);$('grain').style.backgroundImage='url('+c.toDataURL()+')';})();
 
 /* scramble */
 const GL='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789·/—';
@@ -343,7 +343,7 @@ document.querySelectorAll('li.pv').forEach(li=>{const show=()=>{PV.innerHTML=li.
 $('about').addEventListener('scroll',hidePv,{passive:true});
 
 /* start */
-show(AUTO[0]);cycle();
+if(touch)L.style.paddingTop='calc(50vh - 40px)';show(1);cycle();
 }
 </script>
 </body>
