@@ -36,7 +36,7 @@ header>*{pointer-events:auto}
 #sL{left:14px}#sR{right:14px}
 #foot{position:fixed;left:20px;right:20px;bottom:16px;z-index:6;display:flex;justify-content:space-between;font:500 10px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);pointer-events:none}
 /* list */
-#list{position:fixed;inset:0;z-index:5;overflow-y:auto;scrollbar-width:none;padding:15vh 0 40vh;text-align:center;-webkit-mask:linear-gradient(transparent,#000 14%,#000 86%,transparent);mask:linear-gradient(transparent,#000 14%,#000 86%,transparent)}
+#list{position:fixed;inset:0;z-index:5;overflow-y:auto;scrollbar-width:none;padding:0;text-align:center;-webkit-mask:linear-gradient(transparent,#000 14%,#000 86%,transparent);mask:linear-gradient(transparent,#000 14%,#000 86%,transparent)}
 #list::-webkit-scrollbar{display:none}
 #list a{display:block;width:max-content;max-width:94vw;margin:0 auto;font:400 clamp(38px,6.6vw,84px)/.98 var(--serif);text-transform:uppercase;color:var(--red);text-decoration:none;letter-spacing:-.005em;transition:opacity .35s,transform .35s;cursor:pointer;padding:2px 0}
 #list a .b{opacity:0;display:inline-block;transition:opacity .25s,transform .25s;transform:scaleX(.4)}
@@ -262,7 +262,8 @@ function scr(el,txt,ms=420){const t0=performance.now();cancelAnimationFrame(el._
 /* list */
 const L=$('list');
 const it=(c,i)=>`<a data-i="${i}" tabindex="0"><span class="b">[</span>${c.t}<span class="b">]</span></a>`;
-L.innerHTML='<div class="sec">Films &amp; campaigns</div>'+CAMP.map(it).join('')+'<div class="sec">Visual projects</div>'+VIS.map((c,k)=>it(c,CAMP.length+k)).join('');
+const BLK='<div class="cp"><div class="sec">Films &amp; campaigns</div>'+CAMP.map(it).join('')+'<div class="sec">Visual projects</div>'+VIS.map((c,k)=>it(c,CAMP.length+k)).join('')+'</div>';
+L.innerHTML=BLK+BLK+BLK;
 const A=[...L.querySelectorAll('a')];
 
 /* background */
@@ -282,8 +283,8 @@ function show(i){if(i===cur)return;cur=i;const c=ALL[i],b=c.bg||{};clearTimeout(
 let idle=null,hovering=false;const AUTO=ALL.map((c,i)=>i).filter(i=>ALL[i].bg&&(ALL[i].bg.mp4||ALL[i].bg.img||ALL[i].bg.yt));let ai=0;
 function cycle(){clearTimeout(idle);if(hovering||touch||reduce)return;idle=setTimeout(()=>{ai=(AUTO.indexOf(cur)+1)%AUTO.length;show(AUTO[ai]);cycle()},ALL[cur]&&ALL[cur].bg.yt?8000:5500)}
 
-function focusItem(a){A.forEach(x=>x.classList.toggle('on',x===a));L.classList.add('fx');document.body.classList.add('hov');show(+a.dataset.i)}
-function blurAll(){A.forEach(x=>x.classList.remove('on'));L.classList.remove('fx');document.body.classList.remove('hov')}
+function focusItem(a){A.forEach(x=>x.classList.toggle('on',x===a));document.body.classList.add('hov');show(+a.dataset.i)}
+function blurAll(){A.forEach(x=>x.classList.remove('on'));document.body.classList.remove('hov')}
 if(!touch){
  L.addEventListener('mouseover',e=>{const a=e.target.closest('a');if(!a)return;hovering=true;clearTimeout(idle);focusItem(a)});
  L.addEventListener('mouseout',e=>{const a=e.target.closest('a');if(a&&!a.contains(e.relatedTarget)){hovering=false;blurAll();cycle()}});
@@ -346,7 +347,14 @@ document.querySelectorAll('li.pv').forEach(li=>{const show=()=>{PV.innerHTML=li.
 $('about').addEventListener('scroll',hidePv,{passive:true});
 
 /* start */
-if(touch)L.style.paddingTop='calc(50vh - 40px)';show(1);cycle();
+/* endless list: three copies, jump by one copy, slow drift */
+let bh=0,pos=0,held=false;const cp=L.querySelector('.cp');
+const fit=()=>{bh=cp.offsetHeight;if(!pos){pos=bh;L.scrollTop=pos}};fit();addEventListener('resize',()=>{const o=bh;bh=cp.offsetHeight;pos=L.scrollTop=L.scrollTop/o*bh});document.fonts&&document.fonts.ready.then(()=>{const o=bh;bh=cp.offsetHeight;if(o)L.scrollTop=pos=L.scrollTop/o*bh});
+L.addEventListener('scroll',()=>{if(!bh)return;let t=L.scrollTop;if(t<bh*.5){t+=bh;L.scrollTop=t}else if(t>bh*1.5){t-=bh;L.scrollTop=t}if(Math.abs(t-pos)>1.5)pos=t},{passive:true});
+['pointerdown','touchstart','wheel'].forEach(ev=>L.addEventListener(ev,()=>{held=true;clearTimeout(L._h);L._h=setTimeout(()=>held=false,2200)},{passive:true}));
+const anyOv=()=>document.querySelector('.ov.on');
+(function drift(){if(!reduce&&!hovering&&!held&&!anyOv()&&bh){pos+=.4;L.scrollTop=pos}requestAnimationFrame(drift)})();
+show(1);cycle();
 }
 </script>
 </body>
