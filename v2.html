@@ -56,7 +56,7 @@ body.hov #list a.on{opacity:1}
 .ov:not(.on){pointer-events:none}
 .ov .x{position:fixed;top:16px;right:20px;z-index:3}
 /* menu */
-#menu{background:transparent;overflow:hidden}
+#menu{background:rgba(10,10,10,.96);overflow:hidden}
 #menu .panel{position:absolute;left:0;right:0;top:0;height:64vh;background:var(--red);color:#140806;display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px;padding:16px 20px 20px;transform:translateY(-100%);transition:transform .6s cubic-bezier(.7,0,.2,1)}
 #menu.on .panel{transform:none}
 #menu .panel p{max-width:300px;font-size:12px;margin-bottom:12px}
@@ -69,7 +69,7 @@ body.hov #list a.on{opacity:1}
 #menu .clip::before,#menu .clip::after{content:"";position:absolute;width:10px;height:10px;border:1px solid #140806;z-index:2}
 #menu .clip::before{left:-6px;top:-6px;border-right:0;border-bottom:0}#menu .clip::after{right:-6px;bottom:-6px;border-left:0;border-top:0}
 #menu .x{color:#140806}
-#menu .word{position:absolute;left:0;right:0;bottom:0;height:36vh;background:rgba(10,10,10,.9);display:flex;align-items:flex-end;justify-content:center;overflow:hidden;transform:translateY(100%);transition:transform .6s cubic-bezier(.7,0,.2,1)}
+#menu .word{position:absolute;left:0;right:0;bottom:0;height:36vh;background:transparent;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;transform:translateY(100%);transition:transform .6s cubic-bezier(.7,0,.2,1)}
 #menu.on .word{transform:none}
 #menu .word span{font:400 15.5vw/.8 var(--serif);color:var(--red);text-transform:uppercase;white-space:nowrap;letter-spacing:-.01em;transform:translateY(8%)}
 /* project */
