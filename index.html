@@ -16,8 +16,8 @@
 :root{color-scheme:dark;--bg:#0b0c0e;--ink:#e9e5dd;--dim:#8a877f;--line:#2a2b2e;--acc:#ff8a6b}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 "Martian Mono",ui-monospace,monospace;overflow:hidden}
-.mono{font-family:"Martian Mono",ui-monospace,monospace;font-size:12.5px;letter-spacing:.01em}
+body{margin:0;background:var(--bg);color:var(--ink);font:12px/1.65 "Martian Mono",ui-monospace,monospace;overflow:hidden}
+.mono{font-family:"Martian Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.01em}
 .disp{font-family:"VT323",ui-monospace,monospace;font-weight:400;text-transform:uppercase;letter-spacing:.01em;line-height:.9}
 .px{font-family:"VT323",ui-monospace,monospace!important;font-weight:400!important;font-stretch:100%!important;text-transform:uppercase;text-shadow:none!important}
 body{font-stretch:87.5%;font-weight:350}
@@ -33,36 +33,36 @@ a{color:inherit}
 <style>
 #stage{position:fixed;inset:0;width:100%;height:100%;display:block}
 .top{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:14px 22px;z-index:3}
-.top .name{color:var(--dim)}
-.top nav{display:flex;gap:22px}
-.top nav button{min-height:44px;color:var(--dim);white-space:nowrap}
+.top .name{color:var(--dim);font-size:10px;letter-spacing:.2em;text-transform:uppercase}
+.top nav{display:flex;gap:20px}
+.top nav button{min-height:44px;color:var(--dim);white-space:nowrap;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase}
 .top nav button:hover,.top nav button[aria-pressed=true]{color:var(--ink)}
 </style>
 <canvas id="stage" aria-label="Generative form for the current project"></canvas>
 <header class="top mono">
-  <span class="name"></span>
+  <span class="name">Films · Campaigns · Works — Est. 2007</span>
   <nav><button id="bSound" aria-pressed="false" aria-label="Play sound"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1 L13 7 L2 13 Z" fill="currentColor"/></svg></button><button id="bWork" aria-pressed="true">Work</button><button id="bCamp">Campaigns</button><button id="bIndex">Index</button><button id="bAbout">About</button></nav>
 </header>
 
 <style>
 .bio{position:fixed;left:22px;top:84px;width:min(300px,30vw);z-index:2}
 .bio .tag{display:flex;justify-content:space-between;color:var(--dim);margin-bottom:22px}
-.bio p{margin:0 0 14px;font-size:13px;color:#cfcbc2;text-shadow:0 0 10px #0b0c0e,0 0 3px #0b0c0e,0 0 1px #0b0c0e}
+.bio p{margin:0 0 12px;font-size:11.5px;line-height:1.7;color:#cfcbc2;text-shadow:0 0 10px #0b0c0e,0 0 3px #0b0c0e,0 0 1px #0b0c0e}
 .bio .note{color:var(--dim);font-size:12px;margin-top:22px}
 .bio.hide{opacity:0;pointer-events:none}
 .bio{transition:opacity .5s}
 </style>
 <aside class="bio" id="bio">
-  <div class="tag mono"><span class="disp px" id="bioName" style="font-size:40px;color:var(--ink);white-space:nowrap">Sebastián Linck</span></div>
+  <div class="tag mono"><span class="disp px" id="bioName" style="font-size:22px;letter-spacing:.04em;color:var(--ink);white-space:nowrap">Sebastián Linck</span></div>
   <p>I’m an Argentine creative director and visual artist. For twenty years I’ve directed campaigns and brands; in parallel I paint, draw and photograph.</p>
   <p>My personal work looks at form and at everyday rituals: the shapes I’ve sketched for years, and the neighbours who still take their chairs out to the sidewalk at dusk.</p>
 </aside>
 
 <style>
 .cap{position:fixed;right:22px;bottom:22px;z-index:2;text-align:right;max-width:min(420px,60vw)}
-.cap h2{margin:0;font:400 clamp(40px,5.5vw,72px)/.85 "VT323",monospace;text-transform:uppercase}
+.cap h2{margin:0;font:400 clamp(22px,2.4vw,32px)/.9 "VT323",monospace;text-transform:uppercase}
 .cap .meta{color:var(--dim);margin:4px 0 0}
-.cap .desc{color:#cfcbc2;font-size:12.5px;margin:10px 0 0}
+.cap .desc{color:#cfcbc2;font-size:11.5px;margin:10px 0 0}
 .cap{text-shadow:0 0 10px #0b0c0e,0 0 3px #0b0c0e}
 .ctrl{display:flex;justify-content:flex-end;align-items:center;gap:6px;margin-top:12px}
 .ctrl button{width:44px;height:44px;color:var(--dim);font-size:18px}
@@ -89,50 +89,53 @@ a{color:inherit}
 .ov.on{display:block}
 .ov .close{position:fixed;top:14px;right:22px;min-height:44px;color:var(--dim)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:36px 40px;max-width:1240px}
-.grid h3{margin:0 0 10px;padding-bottom:8px;border-bottom:1px solid var(--line);font:400 28px/1 "VT323",monospace;text-transform:uppercase}
+.grid h3{margin:0 0 10px;padding-bottom:8px;border-bottom:1px solid var(--line);font:400 18px/1 "VT323",monospace;text-transform:uppercase}
 .grid ul{list-style:none;margin:0;padding:0}
 .grid li{color:var(--dim);padding:3px 0}
 .grid li button{color:#cfcbc2;text-align:left;min-height:28px}
 .grid li button:hover{color:var(--acc)}
 .grid li span{color:var(--dim)}
 .about{max-width:620px}
-.shead{max-width:1240px;margin-bottom:26px}.shead h2{margin:0;font:400 clamp(44px,7vw,96px)/.85 "VT323",monospace;text-transform:uppercase}.shead p{margin:6px 0 0;color:var(--dim)}
+.shead{max-width:1240px;margin-bottom:26px}.shead h2{margin:0;font:400 clamp(26px,3.4vw,44px)/.9 "VT323",monospace;text-transform:uppercase}.shead p{margin:6px 0 0;color:var(--dim)}
 .masonry{columns:3 280px;column-gap:18px;max-width:1240px}
 .masonry figure{margin:0 0 18px;break-inside:avoid;cursor:zoom-in}
 .masonry img{width:100%;display:block;background:#16171a}
-.masonry figcaption{display:flex;justify-content:space-between;color:var(--dim);font:12px "Martian Mono",monospace;padding-top:6px}
+.masonry figcaption{display:flex;justify-content:space-between;color:var(--dim);font:10.5px "Martian Mono",monospace;padding-top:6px}
 .lb{position:fixed;inset:0;z-index:6;background:rgba(8,9,10,.97);display:none;place-items:center;padding:60px 16px 70px}
 .lb.on{display:grid}.lb img{max-width:100%;max-height:calc(100vh - 140px);object-fit:contain}
 .lb .close{position:fixed;top:14px;right:22px;min-height:44px;color:var(--dim)}
 .lbbar{position:fixed;bottom:12px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:14px;color:var(--dim)}
 .lbbar button{width:44px;height:44px;color:var(--dim);font-size:18px}.lbbar button:hover{color:var(--acc)}
-.about p{font-size:13.5px;color:#cfcbc2}
+.about p{font-size:12px;line-height:1.75;color:#cfcbc2}
 .cv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:28px 40px;margin:30px 0}
-.cv h3{margin:0 0 8px;padding-bottom:6px;border-bottom:1px solid var(--line);font:400 26px/1 "VT323",monospace;text-transform:uppercase;color:var(--ink)}
+.cv h3{margin:0 0 8px;padding-bottom:6px;border-bottom:1px solid var(--line);font:400 16px/1 "VT323",monospace;text-transform:uppercase;color:var(--ink)}
 .cv ul{list-style:none;margin:0;padding:0}
-.cv li{color:#cfcbc2;padding:3px 0;font-size:12.5px}
+.field{display:grid;grid-template-columns:1.6fr 1fr;gap:16px;margin:0 0 30px}.field figure{margin:0}.field img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block;filter:grayscale(1) contrast(1.15);transition:filter .5s}.field figure:hover img{filter:none}.field figcaption{margin-top:6px;color:var(--dim);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase}
+@media(max-width:700px){.field{grid-template-columns:1fr}}
+.cv li{color:#cfcbc2;padding:3px 0;font-size:11px}
 .cv li a{color:#cfcbc2;text-decoration:underline;text-decoration-color:#55534e;text-underline-offset:3px}.cv li a:hover{color:var(--acc)}
-.cv li span{color:var(--dim);font:12px "Martian Mono",monospace;margin-left:6px}
+.cv li span{color:var(--dim);font:10.5px "Martian Mono",monospace;margin-left:6px}
 .about{max-width:880px}
-.chead{max-width:1240px;margin-bottom:22px}.chead h2{margin:0;font:400 clamp(44px,7vw,96px)/.85 "VT323",monospace;text-transform:uppercase}.chead p{margin:6px 0 0;color:var(--dim)}
+.chead{max-width:1240px;margin-bottom:22px}.chead h2{margin:0;font:400 clamp(26px,3.4vw,44px)/.9 "VT323",monospace;text-transform:uppercase}.chead p{margin:6px 0 0;color:var(--dim)}
 .ctab{max-width:1240px;border-top:1px solid var(--line)}
-.crow{display:grid;grid-template-columns:64px 2.2fr 1.3fr 1.6fr 1.3fr 60px;gap:14px;align-items:baseline;width:100%;text-align:left;padding:12px 0;border-bottom:1px solid var(--line);color:#cfcbc2;font-size:12.5px;min-height:44px}
-.crow.h{color:var(--dim);font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.crow{display:grid;grid-template-columns:64px 2.2fr 1.3fr 1.6fr 1.3fr 60px;gap:14px;align-items:baseline;width:100%;text-align:left;padding:12px 0;border-bottom:1px solid var(--line);color:#cfcbc2;font-size:11px;min-height:44px}
+.crow.h{color:var(--dim);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase}
 button.crow:hover,.citem.open>button.crow{color:var(--acc)}
-.crow b{font:400 24px/1 "VT323",monospace;text-transform:uppercase;font-weight:400}
+.crow b{font:400 18px/1 "VT323",monospace;text-transform:uppercase;font-weight:400}
 .cbody{display:none;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;padding:20px 0 34px;border-bottom:1px solid var(--line)}
 .citem.open .cbody{display:grid}
 .vid{position:relative;aspect-ratio:16/9;background:#16171a;overflow:hidden}
 .vid button{position:absolute;inset:0;width:100%;height:100%;display:grid;place-items:center;color:var(--ink)}
 .vid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.8}
-.vid .play{position:relative;font:400 28px/1 "VT323",monospace;background:rgba(11,12,14,.75);padding:10px 16px}
+.vid .play{position:relative;font:400 18px/1 "VT323",monospace;background:rgba(11,12,14,.75);padding:10px 16px}
+.vid video{position:absolute;inset:0;width:100%;height:100%;background:#000}.vid .still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.vid .still.ct{object-fit:contain;background:#f4f2ee}
 .vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .vid .soon{position:absolute;inset:0;display:grid;place-items:center;color:var(--dim);font:400 24px/1 "VT323",monospace;text-transform:uppercase}
-.cinfo h4{margin:0 0 6px;font:400 20px/1 "VT323",monospace;text-transform:uppercase;color:var(--dim)}
-.cinfo p{margin:0 0 18px;color:#cfcbc2;font-size:13px}
-.ytl{display:inline-block;margin-top:8px;color:var(--dim);font-size:12px}.ytl:hover{color:var(--acc)}
-.vlist{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px}.vlist button{color:var(--dim);font-size:12px;min-height:32px}.vlist button[aria-pressed="true"],.vlist button:hover{color:var(--acc)}
-.cinfo .role{color:var(--ink);font-size:14px}
+.cinfo h4{margin:0 0 6px;font:400 14px/1 "VT323",monospace;text-transform:uppercase;color:var(--dim)}
+.cinfo p{margin:0 0 16px;color:#cfcbc2;font-size:11.5px}
+.ytl{display:inline-block;margin-top:8px;color:var(--dim);font-size:10.5px;letter-spacing:.08em}.ytl:hover{color:var(--acc)}
+.vlist{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px}.vlist button{color:var(--dim);font-size:10.5px;min-height:32px}.vlist button[aria-pressed="true"],.vlist button:hover{color:var(--acc)}
+.cinfo .role{color:var(--ink);font-size:12px}
 @media(max-width:760px){.crow{grid-template-columns:44px 1fr 56px}.crow>:nth-child(3),.crow>:nth-child(4),.crow>:nth-child(5){display:none}.cbody{grid-template-columns:1fr}}
 </style>
 <style>
@@ -145,9 +148,9 @@ body.home #reel{display:block}
 body.home .cap{display:none}
 #reel .fr{position:relative;width:100%;aspect-ratio:2.39/1;max-height:calc(100vh - 220px);background:#000;overflow:hidden;cursor:pointer;border:1px solid #2a2b2e}
 #reel .sl{position:absolute;inset:0}
-#reel .sl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.3) brightness(.96);transform-origin:50% 50%}
-#reel .sl.on img{animation:push 5.2s linear forwards}
-#reel .fr:hover .sl img{filter:grayscale(.15) contrast(1.15) brightness(.95);transition:filter .5s}
+#reel .sl img,#reel .sl video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.3) brightness(.96);transform-origin:50% 50%}
+#reel .sl.on img,#reel .sl.on video{animation:push 5.2s linear forwards}
+#reel .fr:hover .sl img,#reel .fr:hover .sl video{filter:grayscale(.15) contrast(1.15) brightness(.95);transition:filter .5s}
 @keyframes push{from{transform:scale(1.02)}to{transform:scale(1.1)}}
 #reel .fl{position:absolute;inset:0;background:#000;z-index:2;opacity:0;pointer-events:none}
 #reel .fl.go{animation:flash .22s steps(1) forwards}
@@ -155,16 +158,16 @@ body.home .cap{display:none}
 #reel .gr{position:absolute;inset:-40px;z-index:3;pointer-events:none;opacity:.14;mix-blend-mode:screen;background-size:180px 180px;animation:grn .5s steps(4) infinite}
 @keyframes grn{0%{transform:translate(0,0)}25%{transform:translate(-18px,12px)}50%{transform:translate(14px,-20px)}75%{transform:translate(-8px,-6px)}}
 #reel .vg{position:absolute;inset:0;z-index:3;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,transparent 50%,rgba(0,0,0,.6) 100%)}
-#reel .hud{position:absolute;z-index:4;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#f2efe8;pointer-events:none;mix-blend-mode:difference}
+#reel .hud{position:absolute;z-index:4;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:#f2efe8;pointer-events:none;mix-blend-mode:difference}
 #reel .hud.tl{left:12px;top:10px}#reel .hud.tr{right:12px;top:10px}#reel .hud.bl{left:12px;bottom:10px}#reel .hud.br{right:12px;bottom:10px}
 #reel .rc{text-shadow:0 0 10px #0b0c0e,0 0 3px #0b0c0e;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-top:0;border-top:0}
-#reel .rc h3{margin:10px 0 0;font:400 clamp(44px,6vw,96px)/.8 "VT323",monospace;text-transform:uppercase;letter-spacing:-.01em}
-#reel .rc .meta{color:var(--dim);margin:6px 0 0;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+#reel .rc h3{margin:12px 0 0;font:400 clamp(20px,2.2vw,28px)/.9 "VT323",monospace;text-transform:uppercase;letter-spacing:-.01em}
+#reel .rc .meta{color:var(--dim);margin:5px 0 0;font-size:10px;letter-spacing:.16em;text-transform:uppercase}
 #reel .rc .nav{display:flex;align-items:center;gap:0;white-space:nowrap}
-#reel .rc .nav button{min-width:48px;min-height:44px;background:#0b0c0e;border:1px solid #3a3b3f;color:var(--ink);font-size:14px}
+#reel .rc .nav button{min-width:44px;min-height:44px;background:#0b0c0e;border:1px solid #2e2f33;color:var(--ink);font-size:12px}
 #reel .rc .nav button+button{border-left:0}
 #reel .rc .nav button:hover{background:var(--ink);color:#0b0c0e}
-#reel .rc .open{display:inline-block;margin-top:10px;color:var(--acc);font-size:12px;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+#reel .rc .open{display:inline-block;margin-top:8px;color:var(--acc);font-size:10px;letter-spacing:.16em;text-transform:uppercase;cursor:pointer}
 @media (prefers-reduced-motion:reduce){#reel .sl.on img,#reel .gr{animation:none}}
 @media (max-width:700px){
   #reel{position:relative;left:auto;right:auto;top:auto;margin:28px 16px 120px}
@@ -230,8 +233,10 @@ body.home .cap{display:none}
       </ul></section>
       <section><h3>Teaching</h3><ul>
         <li>Lecturer, Advertising Campaigns II · Universidad de Palermo <span>2025</span></li>
+        <li>Talks and conversations at universities on creativity, brands and technology</li>
       </ul></section>
       <section><h3>Juror</h3><ul>
+        <li>AdForum PHNX Awards · Jury member <span>2026</span></li>
         <li>Effie Awards Latin America <span>2022</span></li>
         <li>FePI International Independent Advertising Festival <span>2022</span></li>
         <li>Graduation projects · Universidad de Palermo <span>2018 – 19</span></li>
@@ -250,6 +255,8 @@ body.home .cap{display:none}
         <li>Diente Awards, Mention · VEA, “La compra más barata de la historia” <span>2021</span></li>
       </ul></section>
     </div>
+    <div class="field"><figure><img loading="lazy" src="work/img/talk-facultad.jpg" alt="Sebastián Linck in conversation on stage at a university auditorium"><figcaption>On stage · talk at university</figcaption></figure>
+    <figure><img loading="lazy" src="work/img/phnx-jury.jpg" alt="AdForum PHNX 2026 jury member card of Sebastián Linck"><figcaption>Jury · The AdForum PHNX <span>2026</span></figcaption></figure></div>
     <p class="mono" style="color:var(--dim)">Contact — salejandrolinck@gmail.com</p>
   </div>
 </div>
@@ -506,27 +513,30 @@ addEventListener('touchcancel',fishOff,{passive:true});
 
 /* ---------- home reel: excerpts of campaigns and projects ---------- */
 const RL=[
- ['Kc68o9xXfmw','maxres1','Husqvarna','One of a Kind · 2024','One of a Kind'],
- ['e8Omx8X6ZzM','maxres2','Moto Guzzi','Cate-Ring · 2021','Cate-Ring'],
- ['Ki7QtY_SVU4','maxres1','Sierra de los Padres','Lo natural es para todos · 2024','Lo natural es para todos'],
- ['Ku0QuOTHZ5Y','maxres2','Mister Trapo','#PasoAPaso · 2025','Mister Trapo'],
- ['KgQPEBeSAog','maxres1','Motion Clinic','2025','Motion Clinic'],
- ['ZxOJA2T-TJg','maxres1','Husqvarna','One of a Kind · Alejandra Hartman · 2024','One of a Kind'],
- ['a5SAUxwsrzA','maxres1','Sony Music','La casa de los artistas · 2025','La casa de los artistas'],
- ['e8Omx8X6ZzM','maxres3','Moto Guzzi','Cate-Ring · 2021','Cate-Ring'],
- ['-I6GP7ic_OY','maxres2','Husqvarna','One of a Kind · Charly Karamanian · 2024','One of a Kind'],
- ['7UbKw0i4GgA','maxres1','edding','La línea que más importa · 2021','edding'],
- ['Ki7QtY_SVU4','maxres3','Sierra de los Padres','Lo natural es para todos · 2024','Lo natural es para todos'],
- ['Ku0QuOTHZ5Y','maxres3','Mister Trapo','#PasoAPaso · 2025','Mister Trapo'],
- ['KgQPEBeSAog','maxres3','Motion Clinic','2025','Motion Clinic']
-].map(([yt,f,t,m,camp])=>({src:`https://i.ytimg.com/vi/${yt}/${f}.jpg`,t,m,camp}));
+ {vid:'work/reel/vea-a.mp4',src:'work/reel/vea-a.jpg',t:'VEA',m:'La compra más barata de la historia · 2021',camp:'La compra más barata'},
+ {src:'https://i.ytimg.com/vi/Kc68o9xXfmw/maxres1.jpg',t:'Husqvarna',m:'One of a Kind · 2024',camp:'One of a Kind'},
+ {src:'work/img/unicef-leche.jpg',t:'UNICEF',m:'Alimentos imposibles · 2024',camp:'Alimentos imposibles'},
+ {vid:'work/reel/spinit-a.mp4',src:'work/reel/spinit-a.jpg',t:'Spinit',m:'La promo con más pique · 2026',camp:'La promo con más pique'},
+ {src:'https://i.ytimg.com/vi/e8Omx8X6ZzM/maxres2.jpg',t:'Moto Guzzi',m:'Cate-Ring · 2021',camp:'Cate-Ring'},
+ {vid:'work/reel/azul-a.mp4',src:'work/reel/azul-a.jpg',t:'Adviters',m:'Semana Azul · 2025',camp:'Semana Azul'},
+ {src:'work/img/saturnalia.jpg',t:'La Saturnalia',m:'Brand identity',camp:'La Saturnalia'},
+ {src:'https://i.ytimg.com/vi/Ki7QtY_SVU4/maxres1.jpg',t:'Sierra de los Padres',m:'Lo natural es para todos · 2024',camp:'Lo natural es para todos'},
+ {vid:'work/reel/motion-a.mp4',src:'work/reel/motion-a.jpg',t:'Motion Clinic',m:'Website · 2025',camp:'Motion Clinic'},
+ {src:'work/img/unicef-manzana.jpg',t:'UNICEF',m:'Alimentos imposibles · 2024',camp:'Alimentos imposibles'},
+ {vid:'work/reel/vea-b.mp4',src:'work/reel/vea-b.jpg',t:'VEA',m:'La compra más barata de la historia · 2021',camp:'La compra más barata'},
+ {src:'https://i.ytimg.com/vi/Ku0QuOTHZ5Y/maxres2.jpg',t:'Mister Trapo',m:'#PasoAPaso · 2025',camp:'Mister Trapo'},
+ {src:'work/img/mister-mop.jpg',t:'Mister Trapo',m:'Packaging · 2025',camp:'Mister Trapo'},
+ {src:'https://i.ytimg.com/vi/-I6GP7ic_OY/maxres2.jpg',t:'Husqvarna',m:'One of a Kind · Charly Karamanian · 2024',camp:'One of a Kind'},
+ {src:'work/img/ricas-way.jpg',t:"Rica's Way",m:'Illustration & brand world',camp:"Rica's Way"},
+ {src:'https://i.ytimg.com/vi/a5SAUxwsrzA/maxres1.jpg',t:'Sony Music',m:'La casa de los artistas · 2025',camp:'La casa de los artistas'}
+];
 RL.forEach(r=>{const i=new Image();i.src=r.src});
 (function(){const c=document.createElement('canvas');c.width=c.height=180;const g=c.getContext('2d'),d=g.createImageData(180,180);for(let i=0;i<d.data.length;i+=4){const v=Math.random()*255|0;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255}g.putImageData(d,0,0);$('rGr').style.backgroundImage=`url(${c.toDataURL()})`})();
 let rI=0,rTm=null,rOn=false,rT0=performance.now();
 setInterval(()=>{if(!rOn)return;const ms=performance.now()-rT0,f=Math.floor(ms/1000*24)%24,sec=Math.floor(ms/1000);$('rTc').textContent=`00:${String(Math.floor(sec/60)%60).padStart(2,'0')}:${String(sec%60).padStart(2,'0')}:${String(f).padStart(2,'0')}`},42);
 function rSlide(i){
   rI=(i+RL.length)%RL.length;const r=RL[rI],fr=$('rFr');
-  const el=document.createElement('div');el.className='sl on';el.innerHTML=`<img src="${r.src}" alt="${r.t} — ${r.m}">`;
+  const el=document.createElement('div');el.className='sl on';el.innerHTML=r.vid?`<video src="${r.vid}" poster="${r.src}" autoplay muted loop playsinline preload="auto" aria-label="${r.t} — ${r.m}"></video>`:`<img src="${r.src}" alt="${r.t} — ${r.m}">`;
   fr.querySelectorAll('.sl').forEach(x=>x.remove());fr.insertBefore(el,fr.firstChild);
   const fl=$('rFl');fl.classList.remove('go');void fl.offsetWidth;fl.classList.add('go');
   scramble($('rT'),r.t,500);$('rM').textContent=r.m;
@@ -560,25 +570,36 @@ $('bSound').onclick=e=>{e.stopPropagation();SOUND=!SOUND;USERMUTED=!SOUND;if(SOU
 $('bIndex').onclick=()=>{closeAll();$('ovIndex').classList.add('on');press('bIndex');document.querySelectorAll('#grid h3').forEach((h,i)=>{h._t=h._t||h.textContent;setTimeout(()=>scramble(h,h._t,500),i*90)})};
 $('bAbout').onclick=()=>{closeAll();$('ovAbout').classList.add('on');press('bAbout');document.querySelectorAll('.cv h3').forEach((h,i)=>{h._t=h._t||h.textContent;setTimeout(()=>scramble(h,h._t,450),i*70)})};
 const CAMP=[
- {t:'Mister Trapo',sub:'#PasoAPaso',client:'Mister Trapo',agency:'Los Bravos',role:'General Direction · Creative Direction',year:'2025',yt:[['_P2Fwu38dRQ','Cómo limpiar los pisos'],['9BNy9-sDo_g','Cómo limpiar los vidrios'],['Ku0QuOTHZ5Y','Cómo limpiar el horno'],['pZD2Byh49QA','Cómo limpiar la pantalla del celular']]},
- {t:'edding',sub:'La línea que más importa',client:'edding',agency:'Viernes',role:'General Direction',year:'2021',awards:'Obrar 2020 · FePI Bronze 2020',yt:[['7UbKw0i4GgA','Film']]},
- {t:'Motion Clinic',sub:'',client:'Motion Clinic',agency:'Los Bravos',role:'General Direction · Creative Direction',year:'2025',yt:[['KgQPEBeSAog','Film']]},
- {t:'Lo natural es para todos',sub:'',client:'Sierra de los Padres',agency:'Viernes',role:'General Direction',year:'2024',yt:[['Ki7QtY_SVU4','Film']]},
- {t:'One of a Kind',sub:'',client:'Husqvarna',agency:'Viernes',role:'General Direction',year:'2024',yt:[['A8XINZxKXf0','Trailer'],['Kc68o9xXfmw','Máximo Cavazzani'],['-I6GP7ic_OY','Charly Karamanian'],['ZxOJA2T-TJg','Alejandra Hartman']]},
- {t:'La casa de los artistas',sub:'',client:'Sony Music',agency:'Freelance',role:'General Direction',year:'2025',yt:[['a5SAUxwsrzA','Film']]},
- {t:'Cate-Ring',sub:'',client:'Moto Guzzi',agency:'Viernes',role:'General Direction',year:'2021',awards:'FePI Silver 2020',yt:[['e8Omx8X6ZzM','Film']]},
- {t:'Levité',sub:'',client:'Levité',agency:'Young & Rubicam',role:'Brand Manager',year:'2010',cat:'TV · Film',yt:[],
+ {t:'La promo con más pique',client:'Spinit',agency:'',role:'',year:'2026',m:[{mp4:'work/v/spinit.mp4',poster:'work/v/spinit.jpg',n:'Film'}]},
+ {t:'Mister Trapo',sub:'#PasoAPaso',client:'Mister Trapo',agency:'Los Bravos',role:'General Direction · Creative Direction',year:'2025',m:[{yt:'_P2Fwu38dRQ',n:'Cómo limpiar los pisos'},{yt:'9BNy9-sDo_g',n:'Cómo limpiar los vidrios'},{yt:'Ku0QuOTHZ5Y',n:'Cómo limpiar el horno'},{yt:'pZD2Byh49QA',n:'Cómo limpiar la pantalla del celular'},{img:'work/img/mister-mop.jpg',n:'Packaging · Mister Mop & Mister Kit'}]},
+ {t:'Motion Clinic',sub:'',client:'Motion Clinic',agency:'Los Bravos',role:'General Direction · Creative Direction',year:'2025',m:[{yt:'KgQPEBeSAog',n:'Film'},{mp4:'work/v/motion-web.mp4',poster:'work/v/motion-web.jpg',n:'Website'},{img:'work/img/do-it-again.jpg',n:'“Do it again”',fit:'contain'}]},
+ {t:'Semana Azul 2025',sub:'Web platform for autism awareness week',client:'Adviters',agency:'Adviters',role:'Creative & Marketing Director',year:'2025',m:[{mp4:'work/v/semana-azul.mp4',poster:'work/v/semana-azul.jpg',n:'Case film'}]},
+ {t:'La casa de los artistas',sub:'',client:'Sony Music',agency:'Freelance',role:'General Direction',year:'2025',m:[{yt:'a5SAUxwsrzA',n:'Film'}]},
+ {t:'Alimentos imposibles',sub:'',client:'UNICEF Argentina',agency:'',role:'',year:'2024',awards:'FePI Silver 2024',m:[{img:'work/img/unicef-leche.jpg',n:'Milk'},{img:'work/img/unicef-manzana.jpg',n:'Apple'}]},
+ {t:'Lo natural es para todos',sub:'',client:'Sierra de los Padres',agency:'Viernes',role:'General Direction',year:'2024',m:[{yt:'Ki7QtY_SVU4',n:'Film'}]},
+ {t:'One of a Kind',sub:'',client:'Husqvarna',agency:'Viernes',role:'General Direction',year:'2024',m:[{yt:'A8XINZxKXf0',n:'Trailer'},{yt:'Kc68o9xXfmw',n:'Máximo Cavazzani'},{yt:'-I6GP7ic_OY',n:'Charly Karamanian'},{yt:'ZxOJA2T-TJg',n:'Alejandra Hartman'}]},
+ {t:'La compra más barata de la historia',sub:'',client:'VEA',agency:'Viernes',role:'',year:'2021',awards:'Diente Awards · Mention 2021',m:[{mp4:'work/v/vea-provincias.mp4',poster:'work/v/vea-provincias.jpg',n:'Case film'}]},
+ {t:'edding',sub:'La línea que más importa',client:'edding',agency:'Viernes',role:'General Direction',year:'2021',awards:'Obrar 2020 · FePI Bronze 2020',m:[{yt:'7UbKw0i4GgA',n:'Film'}]},
+ {t:'Cate-Ring',sub:'',client:'Moto Guzzi',agency:'Viernes',role:'General Direction',year:'2021',awards:'FePI Silver 2020',m:[{yt:'e8Omx8X6ZzM',n:'Film'}]},
+ {t:'La Saturnalia',sub:'Brand identity',client:'La Saturnalia',agency:'',role:'',year:'',m:[{img:'work/img/saturnalia.jpg',n:'Light box'}]},
+ {t:"Rica's Way",sub:'Illustration & brand world',client:"Rica's Way",agency:'',role:'',year:'',m:[{img:'work/img/ricas-way.jpg',n:'Illustrations',fit:'contain'}]},
+ {t:'Levité',sub:'',client:'Levité',agency:'Young & Rubicam',role:'Brand Manager',year:'2010',cat:'TV · Film',m:[],
   what:'Managed the brand and the account with the client, and followed the creative process and production through to air.'}
 ];
 CAMP.forEach((c,i)=>c.ref='C.'+String(i+1).padStart(2,'0'));
 const D=v=>v||'—';
-function player(id,t){return `<button data-yt="${id}" aria-label="Play ${t}"><img loading="lazy" src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt=""><span class="play">[ ▶ PLAY ]</span></button>`}
-$('ctab').innerHTML='<div class="crow h"><span>Ref</span><span>Campaign</span><span>Client</span><span>Role</span><span>Agency</span><span>Year</span></div>'+CAMP.map((c,i)=>{const v=c.yt[0];
+function media(x,t){
+  if(x.yt)return `<button data-yt="${x.yt}" aria-label="Play ${t}"><img loading="lazy" src="https://i.ytimg.com/vi/${x.yt}/hqdefault.jpg" alt=""><span class="play">[ ▶ PLAY ]</span></button>`;
+  if(x.mp4)return `<button data-mp4="${x.mp4}" aria-label="Play ${t}"><img loading="lazy" src="${x.poster}" alt=""><span class="play">[ ▶ PLAY ]</span></button>`;
+  return `<img class="still${x.fit==='contain'?' ct':''}" loading="lazy" src="${x.img}" alt="${t} — ${x.n}">`}
+function mlink(x){return x.yt?`<a class="ytl" href="https://www.youtube.com/watch?v=${x.yt}" target="_blank" rel="noopener">Watch on YouTube ↗</a>`:''}
+$('ctab').innerHTML='<div class="crow h"><span>Ref</span><span>Campaign</span><span>Client</span><span>Role</span><span>Agency</span><span>Year</span></div>'+CAMP.map((c,i)=>{const v=c.m[0];
  return `<div class="citem"><button class="crow" data-c="${i}" aria-expanded="false"><span>${c.ref}</span><b>${c.t}</b><span>${D(c.client)}</span><span>${D(c.role)}</span><span>${D(c.agency)}</span><span>${D(c.year)}</span></button>
- <div class="cbody"><div><div class="vid">${v?player(v[0],c.t):'<span class="soon">Video coming soon</span>'}</div>${v?`<a class="ytl" href="https://www.youtube.com/watch?v=${v[0]}" target="_blank" rel="noopener">Watch on YouTube ↗</a>`:''}${c.yt.length>1?`<div class="vlist">${c.yt.map(([id,n],k)=>`<button data-sw="${id}" aria-pressed="${k===0}">${String(k+1).padStart(2,'0')} · ${n}</button>`).join('')}</div>`:''}</div>
+ <div class="cbody"><div><div class="vid">${v?media(v,c.t):'<span class="soon">Video coming soon</span>'}</div><span class="ylk">${v?mlink(v):''}</span>${c.m.length>1?`<div class="vlist">${c.m.map((x,k)=>`<button data-sw="${k}" aria-pressed="${k===0}">${String(k+1).padStart(2,'0')} · ${x.n}</button>`).join('')}</div>`:''}</div>
  <div class="cinfo">${c.sub?`<h4>Title</h4><p>${c.sub}</p>`:''}<h4>My role</h4><p class="role">${D(c.role)}</p>${c.what?`<h4>What I did</h4><p>${c.what}</p>`:''}${c.cat?`<h4>Category</h4><p>${c.cat}</p>`:''}${c.credits?`<h4>Credits</h4><p>${c.credits}</p>`:''}${c.awards?`<h4>Awards</h4><p>${c.awards}</p>`:''}</div></div></div>`}).join('');
-$('ctab').addEventListener('click',e=>{const sw=e.target.closest('[data-sw]');if(sw){const it=sw.closest('.citem'),vd=it.querySelector('.vid'),c=CAMP[+it.querySelector('[data-c]').dataset.c];vd._h=null;vd.innerHTML=player(sw.dataset.sw,c.t);it.querySelectorAll('[data-sw]').forEach(x=>x.setAttribute('aria-pressed',x===sw));const l=it.querySelector('.ytl');if(l)l.href='https://www.youtube.com/watch?v='+sw.dataset.sw;vd.querySelector('[data-yt]').click();return}
+$('ctab').addEventListener('click',e=>{const sw=e.target.closest('[data-sw]');if(sw){const it=sw.closest('.citem'),vd=it.querySelector('.vid'),c=CAMP[+it.querySelector('[data-c]').dataset.c],x=c.m[+sw.dataset.sw];vd._h=null;vd.innerHTML=media(x,c.t);it.querySelector('.ylk').innerHTML=mlink(x);it.querySelectorAll('[data-sw]').forEach(z=>z.setAttribute('aria-pressed',z===sw));const pb=vd.querySelector('[data-yt],[data-mp4]');if(pb)pb.click();return}
  const y=e.target.closest('[data-yt]');if(y){if(SOUND)$('bSound').click();const vd=y.parentNode;vd._h=vd._h||vd.innerHTML;vd.innerHTML=`<iframe src="https://www.youtube.com/embed/${y.dataset.yt}?autoplay=1&rel=0&playsinline=1&origin=${encodeURIComponent(location.origin)}" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen title="Video"></iframe>`;return}
+ const mv=e.target.closest('[data-mp4]');if(mv){if(SOUND)$('bSound').click();const vd=mv.parentNode;vd._h=vd._h||vd.innerHTML;vd.innerHTML=`<video src="${mv.dataset.mp4}" controls autoplay playsinline preload="auto"></video>`;return}
  const b=e.target.closest('[data-c]');if(!b)return;const it=b.parentNode,o=!it.classList.contains('open');it.classList.toggle('open',o);b.setAttribute('aria-expanded',o);if(o){const h=b.querySelector('b');h._t=h._t||h.textContent;scramble(h,h._t,500)}});
 $('bCamp').onclick=()=>{closeAll();$('ovCamp').classList.add('on');press('bCamp');scramble($('cTitle2'),'Campaigns',700);document.querySelectorAll('#ctab .crow b').forEach((h,i)=>{h._t=h._t||h.textContent;setTimeout(()=>scramble(h,h._t,450),i*80)})};
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=closeAll);
