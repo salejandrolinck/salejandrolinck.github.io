@@ -110,8 +110,6 @@ a{color:inherit}
 .cv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:28px 40px;margin:30px 0}
 .cv h3{margin:0 0 8px;padding-bottom:6px;border-bottom:1px solid var(--line);font:400 16px/1 "VT323",monospace;text-transform:uppercase;color:var(--ink)}
 .cv ul{list-style:none;margin:0;padding:0}
-.field{display:grid;grid-template-columns:1.6fr 1fr;gap:16px;margin:0 0 30px}.field figure{margin:0}.field img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block;filter:grayscale(1) contrast(1.15);transition:filter .5s}.field figure:hover img{filter:none}.field figcaption{margin-top:6px;color:var(--dim);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase}
-@media(max-width:700px){.field{grid-template-columns:1fr}}
 .cv li{color:#cfcbc2;padding:3px 0;font-size:11px}
 .cv li a{color:#cfcbc2;text-decoration:underline;text-decoration-color:#55534e;text-underline-offset:3px}.cv li a:hover{color:var(--acc)}
 .cv li span{color:var(--dim);font:10.5px "Martian Mono",monospace;margin-left:6px}
@@ -182,6 +180,15 @@ body.home .cap{display:none}
   <div class="rc"><div><h3 id="rT" class="px"></h3><p class="meta" id="rM"></p><span class="open" id="rO">Watch campaign →</span></div>
   <div class="nav"><button id="rPrev" aria-label="Previous still">←</button><button id="rNext" aria-label="Next still">→</button></div></div>
 </div>
+<style>
+.cv li.haspv{cursor:zoom-in}
+.cv li.haspv::after{content:" ◐";color:var(--acc);font-size:9px;vertical-align:2px}
+#pv{position:fixed;z-index:30;pointer-events:none;display:flex;gap:8px;opacity:0;transform:translateY(6px) scale(.98);transition:opacity .18s,transform .18s}
+#pv.on{opacity:1;transform:none}
+#pv img{display:block;height:min(34vh,300px);width:auto;max-width:42vw;object-fit:cover;box-shadow:0 18px 40px rgba(0,0,0,.6);border:1px solid #2a2b2e;background:#000}
+@media (max-width:700px){#pv img{height:auto;width:44vw;max-width:none}}
+</style>
+<div id="pv" aria-hidden="true"></div>
 <div class="ov" id="ovIndex" role="dialog" aria-label="Index">
   <button class="close mono" data-close>[ × ]</button>
   <div class="grid" id="grid"></div>
@@ -232,11 +239,11 @@ body.home .cap{display:none}
         <li>This site: generative code and sound in JavaScript, with shapes cut from my own drawings</li>
       </ul></section>
       <section><h3>Teaching</h3><ul>
-        <li>Lecturer, Advertising Campaigns II · Universidad de Palermo <span>2025</span></li>
+        <li class="haspv" data-pv="work/img/up-class-1.jpg|work/img/up-class-2.jpg">Lecturer, Advertising Campaigns II · Universidad de Palermo <span>2025</span></li>
         <li>Talks and conversations at universities on creativity, brands and technology</li>
       </ul></section>
       <section><h3>Juror</h3><ul>
-        <li>AdForum PHNX Awards · Jury member <span>2026</span></li>
+        <li class="haspv" data-pv="work/img/phnx-jury.jpg">AdForum PHNX Awards · Jury member <span>2026</span></li>
         <li>Effie Awards Latin America <span>2022</span></li>
         <li>FePI International Independent Advertising Festival <span>2022</span></li>
         <li>Graduation projects · Universidad de Palermo <span>2018 – 19</span></li>
@@ -245,18 +252,16 @@ body.home .cap{display:none}
         <li><a href="https://www.forbesargentina.com/negocios/la-guerra-clicks-cambio-publicidad-analisis-datos-n25646" target="_blank" rel="noopener">Forbes Argentina · “La guerra de los clicks”, advertising and data</a> <span>2022</span></li>
         <li><a href="https://www.iprofesional.com/tecnologia/372302-la-publicidad-se-transforma-con-el-analisis-de-datos" target="_blank" rel="noopener">iProfesional · “¿Qué cambió en la publicidad con el análisis de datos?”</a> <span>2022</span></li>
         <li>LatinSpots · Interview as Managing Director of IDNTITY</li>
-        <li>IAE Business School · How AI is transforming marketing and advertising <span>2024</span></li>
+        <li class="haspv" data-pv="work/img/iae-panel.jpg|work/img/talk-facultad.jpg">IAE Business School · How AI is transforming marketing and advertising <span>2024</span></li>
       </ul></section>
       <section><h3>Awards</h3><ul>
-        <li>FePI Silver · UNICEF, “Alimentos imposibles” <span>2024</span></li>
+        <li class="haspv" data-pv="work/img/fepi-unicef-trophy.jpg">FePI Silver · UNICEF, “Alimentos imposibles” <span>2024</span></li>
         <li>Obrar Award · edding, “La línea que más importa” <span>2020</span></li>
         <li>FePI Bronze · edding, “La línea que más importa” <span>2020</span></li>
         <li>FePI Silver · “Moto-ring” <span>2020</span></li>
         <li>Diente Awards, Mention · VEA, “La compra más barata de la historia” <span>2021</span></li>
       </ul></section>
     </div>
-    <div class="field"><figure><img loading="lazy" src="work/img/talk-facultad.jpg" alt="Sebastián Linck in conversation on stage at a university auditorium"><figcaption>On stage · talk at university</figcaption></figure>
-    <figure><img loading="lazy" src="work/img/phnx-jury.jpg" alt="AdForum PHNX 2026 jury member card of Sebastián Linck"><figcaption>Jury · The AdForum PHNX <span>2026</span></figcaption></figure></div>
     <p class="mono" style="color:var(--dim)">Contact — salejandrolinck@gmail.com</p>
   </div>
 </div>
@@ -284,7 +289,7 @@ const SERIES={formas:{t:'FORMA / NO FORMA',d:'A study of form, and of no-form, a
  ['formas-01','Acrylic on canvas'],['formas-02','Acrylic on canvas'],['formas-03','Acrylic and collage on canvas'],
  ['formas-04','Acrylic on canvas'],['formas-05','Acrylic on paper'],['formas-06','Markers on paper'],
  ['formas-07','Markers on paper'],['formas-08','Markers in sketchbook'],
- ['formas-09','Markers in sketchbook'],['formas-10','Markers in sketchbook'],['formas-11','Markers in sketchbook'],['formas-12','Markers and pencil in sketchbook'],['formas-13','Markers in sketchbook'],['formas-14','Markers in sketchbook']]}};
+ ['formas-09','Markers in sketchbook'],['formas-10','Markers in sketchbook'],['formas-11','Markers in sketchbook'],['formas-12','Markers and pencil in sketchbook'],['formas-13','Markers in sketchbook'],['formas-14','Markers in sketchbook'],['formas-15','Paint markers on paper · 2020']]}};
 const IMG={};P.forEach(p=>{if(p.img){const im=new Image();im.onload=()=>{IMG[p.id]=im;if(P[cur].id===p.id)setTargets()};im.src=p.img}});
 const IDX=[
  {h:'Personal work',items:[['Forma / No forma',1],['Forma / No forma — series',-1],['Vereda',2]]},
@@ -479,7 +484,7 @@ cv.addEventListener('click',()=>{if(cur)show(cur+1)});
 $('grid').innerHTML=IDX.map(g=>`<div><h3>${g.h}</h3><ul>${g.items.map(([n,i])=>i===null?`<li><span>${n}</span></li>`:`<li><button data-go="${i}">${n}</button></li>`).join('')}</ul></div>`).join('');
 const navs=['bWork','bCamp','bIndex','bAbout'];
 function press(id){navs.forEach(n=>$(n).setAttribute('aria-pressed',n===id))}
-function closeAll(){document.querySelectorAll('#ctab .vid').forEach(v=>{if(v._h){v.innerHTML=v._h;v._h=null}});['ovIndex','ovCamp','ovAbout','ovSeries','lb'].forEach(i=>$(i).classList.remove('on'));press('bWork')}
+function closeAll(){if(typeof pvHide==='function')pvHide();document.querySelectorAll('#ctab .vid').forEach(v=>{if(v._h){v.innerHTML=v._h;v._h=null}});['ovIndex','ovCamp','ovAbout','ovSeries','lb'].forEach(i=>$(i).classList.remove('on'));press('bWork')}
 let SER=null,li=0;
 function openSeries(key){SER=SERIES[key];closeAll();scramble($('sTitle'),SER.t,800);$('sDesc').textContent=SER.d;
   $('masonry').innerHTML=SER.items.map(([f,m],i)=>`<figure data-i="${i}"><img loading="lazy" src="formas/thumbs/${f}.jpg" alt="${SER.t} ${String(i+1).padStart(2,'0')}, ${m}"><figcaption><span>${String(i+1).padStart(2,'0')}</span><span>${m}</span></figcaption></figure>`).join('');
@@ -520,9 +525,9 @@ const RL=[
  {src:'https://i.ytimg.com/vi/e8Omx8X6ZzM/maxres2.jpg',t:'Moto Guzzi',m:'Cate-Ring · 2021',camp:'Cate-Ring'},
  {vid:'work/reel/azul-a.mp4',src:'work/reel/azul-a.jpg',t:'Adviters',m:'Semana Azul · 2025',camp:'Semana Azul'},
  {src:'work/img/saturnalia.jpg',t:'La Saturnalia',m:'Gastro-cultural space · Mexico City · 2026',camp:'La Saturnalia'},
- {src:'work/img/saturnalia-venue.jpg',t:'La Saturnalia',m:'Live music · Hamburgo 315, CDMX · 2026',camp:'La Saturnalia'},
+ {src:'work/img/saturnalia-night.jpg',t:'La Saturnalia',m:'Live music · Hamburgo 315, CDMX · 2026',camp:'La Saturnalia'},
  {src:'https://i.ytimg.com/vi/Ki7QtY_SVU4/maxres1.jpg',t:'Sierra de los Padres',m:'Lo natural es para todos · 2024',camp:'Lo natural es para todos'},
- {vid:'work/reel/motion-a.mp4',src:'work/reel/motion-a.jpg',t:'Motion Clinic',m:'Website · 2025',camp:'Motion Clinic'},
+ {vid:'work/reel/motion-a.mp4',src:'work/reel/motion-a.jpg',t:'Motion Clinic',m:'The Perfect Surgery · Website · 2025',camp:'The Perfect Surgery'},
  {src:'work/img/unicef-manzana.jpg',t:'UNICEF',m:'Alimentos imposibles · 2024',camp:'Alimentos imposibles'},
  {vid:'work/reel/vea-b.mp4',src:'work/reel/vea-b.jpg',t:'VEA',m:'La compra más barata de la historia · 2021',camp:'La compra más barata'},
  {src:'https://i.ytimg.com/vi/Ku0QuOTHZ5Y/maxres2.jpg',t:'Mister Trapo',m:'#PasoAPaso · 2025',camp:'Mister Trapo'},
@@ -565,6 +570,15 @@ document.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;co
 document.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;const host=e.target.closest(FISH);if(!host)return;fishWrap(host);
   const w=e.target.closest('.fw');if(!w||w._busy)return;w._busy=1;const tx=w.textContent;w.style.minWidth=w.offsetWidth+'px';w.style.color='var(--acc)';scramble(w,tx,380);bleep();
   setTimeout(()=>{w.textContent=tx;w.style.color='';w.style.minWidth='';w._busy=0},460)});
+
+/* hover preview photos in About */
+const PV=$('pv');let pvEl=null;
+function pvShow(li){if(pvEl===li)return;pvEl=li;PV.replaceChildren(...li.dataset.pv.split('|').map(u=>{const i=new Image();i.src=u;i.alt='';return i}));PV.classList.add('on')}
+function pvHide(){pvEl=null;PV.classList.remove('on')}
+function pvMove(x,y){const r=PV.getBoundingClientRect(),w=r.width||300,h=r.height||300;let L=x+22,T=y+22;if(L+w>innerWidth-10)L=x-w-22;if(T+h>innerHeight-10)T=Math.max(10,y-h-22);PV.style.left=Math.max(10,L)+'px';PV.style.top=T+'px'}
+document.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const li=e.target.closest&&e.target.closest('.cv li.haspv');if(li){pvShow(li);pvMove(e.clientX,e.clientY)}else if(pvEl)pvHide()},{passive:true});
+document.addEventListener('click',e=>{const li=e.target.closest&&e.target.closest('.cv li.haspv');if(li&&matchMedia('(hover:none)').matches){if(pvEl===li){pvHide();return}pvShow(li);const r=li.getBoundingClientRect();setTimeout(()=>{const pr=PV.getBoundingClientRect();PV.style.left=Math.max(10,(innerWidth-pr.width)/2)+'px';PV.style.top=Math.max(10,r.top-pr.height-10)+'px'},60)}else if(pvEl&&!li)pvHide()});
+['scroll','wheel'].forEach(ev=>addEventListener(ev,()=>{if(matchMedia('(hover:none)').matches)pvHide()},{passive:true,capture:true}));
 $('bSeries').onclick=()=>openSeries(P[cur].series);
 $('bWork').onclick=closeAll;
 $('bSound').onclick=e=>{e.stopPropagation();SOUND=!SOUND;USERMUTED=!SOUND;if(SOUND){if(!audioOn())SOUND=false}else audioOff();$('bSound').innerHTML=SOUND?'<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="2" width="10" height="10" fill="currentColor"/></svg>':'<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1 L13 7 L2 13 Z" fill="currentColor"/></svg>';$('bSound').setAttribute('aria-label',SOUND?'Stop sound':'Play sound');$('bSound').setAttribute('aria-pressed',SOUND)};
@@ -574,7 +588,8 @@ const CAMP=[
  {t:'Semana del Descanso',sub:'Integral campaign for a cyber-week style shopping event',client:'Semana del Descanso',agency:'Los Bravos',role:'General Direction',year:'2026',m:[{mp4:'work/v/influencer.mp4',poster:'work/v/influencer.jpg',n:'Influencer film',vert:1}]},
  {t:'La promo con más pique',client:'Spinit',agency:'',role:'',year:'2026',m:[{mp4:'work/v/spinit.mp4',poster:'work/v/spinit.jpg',n:'Film'}]},
  {t:'Mister Trapo',sub:'#PasoAPaso',client:'Mister Trapo',agency:'Los Bravos',role:'General Direction · Creative Direction',year:'2025',m:[{yt:'_P2Fwu38dRQ',n:'Cómo limpiar los pisos'},{yt:'9BNy9-sDo_g',n:'Cómo limpiar los vidrios'},{yt:'Ku0QuOTHZ5Y',n:'Cómo limpiar el horno'},{yt:'pZD2Byh49QA',n:'Cómo limpiar la pantalla del celular'},{img:'work/img/mister-mop.jpg',n:'Packaging · Mister Mop & Mister Kit'}]},
- {t:'Motion Clinic',sub:'',client:'Motion Clinic',agency:'Los Bravos',role:'General Direction · Creative Direction',year:'2025',m:[{yt:'KgQPEBeSAog',n:'Film'},{mp4:'work/v/motion-web.mp4',poster:'work/v/motion-web.jpg',n:'Website'},{img:'work/img/do-it-again.jpg',n:'“Do it again”',fit:'contain'}]},
+ {t:'Motion Clinic',sub:'',client:'Motion Clinic',agency:'Los Bravos',role:'General Direction · Creative Direction',year:'2025',m:[{yt:'KgQPEBeSAog',n:'Film'},{img:'work/img/do-it-again.jpg',n:'“Do it again”',fit:'contain'}]},
+ {t:'The Perfect Surgery',sub:'Website design & development',client:'Motion Clinic',agency:'Los Bravos',role:'General Direction · Creative Direction',year:'2025',m:[{img:'work/img/motion-web-plate.jpg',n:'Home'},{mp4:'work/v/motion-web.mp4',poster:'work/v/motion-web.jpg',n:'Walkthrough'}]},
  {t:'Semana Azul 2025',sub:'Web platform for autism awareness week',client:'Adviters',agency:'Adviters',role:'Creative & Marketing Director',year:'2025',m:[{mp4:'work/v/semana-azul.mp4',poster:'work/v/semana-azul.jpg',n:'Case film'}]},
  {t:'La casa de los artistas',sub:'',client:'Sony Music',agency:'Freelance',role:'General Direction',year:'2025',m:[{yt:'a5SAUxwsrzA',n:'Film'}]},
  {t:'Alimentos imposibles',sub:'',client:'UNICEF Argentina',agency:'',role:'',year:'2024',awards:'FePI Silver 2024',m:[{img:'work/img/unicef-leche.jpg',n:'Milk'},{img:'work/img/unicef-manzana.jpg',n:'Apple'}]},
@@ -583,7 +598,7 @@ const CAMP=[
  {t:'La compra más barata de la historia',sub:'',client:'VEA',agency:'Viernes',role:'',year:'2021',awards:'Diente Awards · Mention 2021',m:[{mp4:'work/v/vea-provincias.mp4',poster:'work/v/vea-provincias.jpg',n:'Case film'}]},
  {t:'edding',sub:'La línea que más importa',client:'edding',agency:'Viernes',role:'General Direction',year:'2021',awards:'Obrar 2020 · FePI Bronze 2020',m:[{yt:'7UbKw0i4GgA',n:'Film'}]},
  {t:'Cate-Ring',sub:'',client:'Moto Guzzi',agency:'Viernes',role:'General Direction',year:'2021',awards:'FePI Silver 2020',m:[{yt:'e8Omx8X6ZzM',n:'Film'}]},
- {t:'La Saturnalia',sub:'Gastro-cultural space in Mexico City',client:'La Saturnalia',agency:'Own venture',role:'Creative Director & Partner',year:'2026',link:['https://www.instagram.com/lasaturnaliamx/','Instagram · @lasaturnaliamx'],m:[{img:'work/img/saturnalia.jpg',n:'Light box'},{img:'work/img/saturnalia-venue.jpg',n:'The room'},{img:'work/img/saturnalia-food.jpg',n:'Kitchen',fit:'contain'},{img:'work/img/saturnalia-aymena.jpg',n:'Poster · Aymena',fit:'contain'},{img:'work/img/saturnalia-llorona.jpg',n:'Poster · La Llorona',fit:'contain'},{img:'work/img/saturnalia-sabatino.jpg',n:'Poster · Sabatino',fit:'contain'},{img:'work/img/saturnalia-tertulia.jpg',n:'Poster · Una Tertulia',fit:'contain'},{img:'work/img/saturnalia-taller.jpg',n:'Poster · Workshop',fit:'contain'}]},
+ {t:'La Saturnalia',sub:'Gastro-cultural space in Mexico City',client:'La Saturnalia',agency:'Own venture',role:'Creative Director & Partner',year:'2026',link:['https://www.instagram.com/lasaturnaliamx/','Instagram · @lasaturnaliamx'],m:[{img:'work/img/saturnalia.jpg',n:'Light box'},{img:'work/img/saturnalia-night.jpg',n:'A night at La Saturnalia',fit:'contain'},{img:'work/img/saturnalia-venue.jpg',n:'The room'},{img:'work/img/saturnalia-food.jpg',n:'Kitchen',fit:'contain'},{img:'work/img/saturnalia-aymena.jpg',n:'Poster · Aymena',fit:'contain'},{img:'work/img/saturnalia-llorona.jpg',n:'Poster · La Llorona',fit:'contain'},{img:'work/img/saturnalia-sabatino.jpg',n:'Poster · Sabatino',fit:'contain'},{img:'work/img/saturnalia-tertulia.jpg',n:'Poster · Una Tertulia',fit:'contain'},{img:'work/img/saturnalia-taller.jpg',n:'Poster · Workshop',fit:'contain'}]},
  {t:"Rica's Way",sub:'Illustration project',client:"Rica's Way",agency:'',role:'Creative Director',year:'2024',m:[{img:'work/img/ricas-way.jpg',n:'Illustrations',fit:'contain'}]},
  {t:'Levité',sub:'',client:'Levité',agency:'Young & Rubicam',role:'Brand Manager',year:'2010',cat:'TV · Film',m:[],
   what:'Managed the brand and the account with the client, and followed the creative process and production through to air.'}
