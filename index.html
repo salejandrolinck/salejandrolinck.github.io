@@ -41,7 +41,7 @@ a{color:inherit}
 <canvas id="stage" aria-label="Generative form for the current project"></canvas>
 <header class="top mono">
   <span class="name">Films · Campaigns · Works — Est. 2007</span>
-  <nav><button id="bSound" aria-pressed="false" aria-label="Play sound"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1 L13 7 L2 13 Z" fill="currentColor"/></svg></button><button id="bWork" aria-pressed="true">Work</button><button id="bCamp">Campaigns</button><button id="bIndex">Index</button><button id="bAbout">About</button></nav>
+  <nav><button id="bSound" aria-pressed="false" aria-label="Play sound"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1 L13 7 L2 13 Z" fill="currentColor"/></svg></button><button id="bWork" aria-pressed="true">Work</button><button id="bCamp">Campaigns</button><button id="bIndex">Visual Projects</button><button id="bAbout">About</button></nav>
 </header>
 
 <style>
@@ -189,7 +189,7 @@ body.home .cap{display:none}
 @media (max-width:700px){#pv img{height:auto;width:44vw;max-width:none}}
 </style>
 <div id="pv" aria-hidden="true"></div>
-<div class="ov" id="ovIndex" role="dialog" aria-label="Index">
+<div class="ov" id="ovIndex" role="dialog" aria-label="Visual projects">
   <button class="close mono" data-close>[ × ]</button>
   <div class="grid" id="grid"></div>
 </div>
@@ -279,23 +279,18 @@ body.home .cap{display:none}
 <script>
 {
 const P=[
- {id:'home',t:'SELECTED WORK',m:'Painting · Photography · Direction',d:'Shapes cut out of my drawings. Move through them, or use the arrows and the Index to explore the work.',hue:[233,229,221]},
- {id:'formas',t:'FORMA / NO FORMA',m:'Ongoing · Painting, drawing, collage',d:'A long study of form, and of no-form, and of colour: canvases, markers on paper and sketchbooks. Here, one of the paintings rebuilt as light.',hue:[233,229,221],img:'formas/formas-02.jpg',series:'formas'},
- {id:'vereda',t:'VEREDA',m:'2026 – 2027 · Photography, short film, sound',d:'At dusk in Concepción del Uruguay, neighbours carry their chairs to the sidewalk. A portrait of a ritual that is disappearing.',hue:[255,170,140]},
- {id:'motion',t:'MOTION CLINIC',m:'2025 · Campaign',d:'Campaign for a physiotherapy and movement clinic.',hue:[200,220,235]},
- {id:'descanso',t:'SEMANA DEL DESCANSO',m:'2026 · General direction with Gabriel Linck',d:'A national week dedicated to rest.',hue:[190,195,255]}
+ {id:'home',t:'SELECTED WORK',m:'Painting · Photography · Direction',d:'Shapes cut out of my drawings. Move through them, or use the arrows and Visual Projects to explore the work.',hue:[233,229,221]},
+ {id:'formas',t:'FORMAS ORGÁNICAS',m:'Ongoing · Painting, drawing, collage',d:'A long study of form, and of no-form, and of colour: canvases, markers on paper and sketchbooks. Here, one of the paintings rebuilt as light.',hue:[233,229,221],img:'formas/formas-02.jpg',series:'formas'},
+ {id:'vereda',t:'VEREDAS',m:'2026 – 2027 · Photography, short film, sound',d:'At dusk in Concepción del Uruguay, neighbours carry their chairs to the sidewalk. A portrait of a ritual that is disappearing.',hue:[255,170,140]}
 ];
-const SERIES={formas:{t:'FORMA / NO FORMA',d:'A study of form, and of no-form, and of colour: canvases, paper and sketchbooks.',items:[
+const SERIES={formas:{t:'FORMAS ORGÁNICAS',d:'A study of form, and of no-form, and of colour: canvases, paper and sketchbooks.',items:[
  ['formas-01','Acrylic on canvas'],['formas-02','Acrylic on canvas'],['formas-03','Acrylic and collage on canvas'],
  ['formas-04','Acrylic on canvas'],['formas-05','Acrylic on paper'],['formas-06','Markers on paper'],
  ['formas-07','Markers on paper'],['formas-08','Markers in sketchbook'],
  ['formas-09','Markers in sketchbook'],['formas-10','Markers in sketchbook'],['formas-11','Markers in sketchbook'],['formas-12','Markers and pencil in sketchbook'],['formas-13','Markers in sketchbook'],['formas-14','Markers in sketchbook'],['formas-15','Paint markers on paper · 2020']]}};
 const IMG={};P.forEach(p=>{if(p.img){const im=new Image();im.onload=()=>{IMG[p.id]=im;if(P[cur].id===p.id)setTargets()};im.src=p.img}});
 const IDX=[
- {h:'Personal work',items:[['Forma / No forma',1],['Forma / No forma — series',-1],['Vereda',2]]},
- {h:'Direction',items:[['Motion Clinic',3],['Semana del Descanso',4]]},
- {h:'Digital product',items:[['SherpAD — AI shopping assistant',null]]},
- {h:'Training',items:[['Creative Director Program, Miami Ad School',null],['MBA, IAE Business School',null]]}
+ {h:'Visual projects',items:[['Formas orgánicas',1],['Formas orgánicas — series',-1],['Veredas',2]]}
 ];
 const cv=document.getElementById('stage'),cx=cv.getContext('2d');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
