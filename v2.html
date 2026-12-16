@@ -334,7 +334,8 @@ function ytLayer(i){const b=ALL[i].bg,ly=document.createElement('div');ly.classN
  const f=document.createElement('iframe');f.src=`https://www.youtube.com/embed/${b.yt}?autoplay=1&mute=1&controls=0&start=${b.st||0}&loop=1&playlist=${b.yt}&playsinline=1&rel=0&iv_load_policy=3&cc_load_policy=0&disablekb=1&modestbranding=1&origin=${encodeURIComponent(location.origin)}`;f.allow='autoplay; encrypted-media';f.referrerPolicy='strict-origin-when-cross-origin';f.tabIndex=-1;if(b.sc)f.style.transform=`translate(-50%,-50%) scale(${b.sc})`;f.setAttribute('aria-hidden','true');f.onload=()=>setTimeout(()=>f.classList.add('in'),b.pre?900:1300);
  ly.appendChild(f);BG.appendChild(ly);YL[i]=ly;return ly}
 function show(i){if(i===cur)return;cur=i;const c=ALL[i],b=c.bg||{};clearTimeout(ytT);
- let ly;if(b.yt&&YL[i])ly=YL[i];
+ let ly;if(b.yt&&touch){ly=document.createElement('div');ly.className='ly';ly.innerHTML=`<img src="${b.img}" alt="">`;BG.appendChild(ly)}
+ else if(b.yt&&YL[i])ly=YL[i];
  else if(b.yt){ly=document.createElement('div');ly.className='ly';ly.innerHTML=`<img src="${b.img}" alt="">`;BG.appendChild(ly);ytT=setTimeout(()=>{if(cur!==i)return;ly.remove();const n=ytLayer(i);n.style.zIndex=++Z;n.innerHTML.length;requestAnimationFrame(()=>n.classList.add('on'))},touch?500:280)}
  else{ly=document.createElement('div');ly.className='ly';if(b.mp4)ly.innerHTML=`<video src="${b.mp4}" poster="${b.img||''}" autoplay muted loop playsinline preload="auto"></video>`;else if(b.img)ly.innerHTML=`<img src="${b.img}" alt="">`;BG.appendChild(ly)}
  ly.style.zIndex=++Z;requestAnimationFrame(()=>requestAnimationFrame(()=>ly.classList.add('on')));
@@ -480,7 +481,7 @@ const fit=()=>{bh=cp.offsetHeight;if(!pos){pos=bh;L.scrollTop=pos}};fit();addEve
 L.addEventListener('scroll',()=>{if(!bh)return;let t=L.scrollTop;if(t<bh*.5){t+=bh;L.scrollTop=t}else if(t>bh*1.5){t-=bh;L.scrollTop=t}if(Math.abs(t-pos)>1.5)pos=t},{passive:true});
 ['pointerdown','touchstart','wheel'].forEach(ev=>L.addEventListener(ev,()=>{held=true;clearTimeout(L._h);L._h=setTimeout(()=>held=false,2200)},{passive:true}));
 const anyOv=()=>document.querySelector('.ov.on');
-ALL.forEach((c,k)=>{if(c.bg&&c.bg.pre)ytLayer(k)});requestAnimationFrame(()=>{const f=A[ALL.length];L.scrollTop=f.offsetTop-innerHeight/2+f.offsetHeight/2;pos=L.scrollTop;pick()});
+if(!touch)ALL.forEach((c,k)=>{if(c.bg&&c.bg.pre)ytLayer(k)});requestAnimationFrame(()=>{const f=A[ALL.length];L.scrollTop=f.offsetTop-innerHeight/2+f.offsetHeight/2;pos=L.scrollTop;pick()});
 }
 </script>
 </body>

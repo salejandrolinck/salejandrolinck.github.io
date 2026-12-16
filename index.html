@@ -555,12 +555,12 @@ let rI=0,rTm=null,rOn=false,rT0=performance.now();
 setInterval(()=>{if(!rOn)return;const ms=performance.now()-rT0,f=Math.floor(ms/1000*24)%24,sec=Math.floor(ms/1000);$('rTc').textContent=`00:${String(Math.floor(sec/60)%60).padStart(2,'0')}:${String(sec%60).padStart(2,'0')}:${String(f).padStart(2,'0')}`},42);
 function rSlide(i){
   rI=(i+RL.length)%RL.length;const r=RL[rI],fr=$('rFr');
-  const el=document.createElement('div');el.className='sl on';el.innerHTML=r.yt?`<img src="${r.src}" alt="${r.t} — ${r.m}"><iframe src="https://www.youtube.com/embed/${r.yt}?autoplay=1&mute=1&controls=0&start=${r.st}&end=${r.st+10}&playsinline=1&rel=0&iv_load_policy=3&disablekb=1&modestbranding=1&origin=${encodeURIComponent(location.origin)}" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin" tabindex="-1" aria-hidden="true" onload="setTimeout(()=>this.classList.add('in'),1400)"></iframe>`:r.vid?`<video src="${r.vid}" poster="${r.src}" autoplay muted loop playsinline preload="auto" aria-label="${r.t} — ${r.m}"></video>`:`<img src="${r.src}" alt="${r.t} — ${r.m}">`;
+  const el=document.createElement('div');el.className='sl on';el.innerHTML=r.yt&&!matchMedia('(hover:none)').matches?`<img src="${r.src}" alt="${r.t} — ${r.m}"><iframe src="https://www.youtube.com/embed/${r.yt}?autoplay=1&mute=1&controls=0&start=${r.st}&end=${r.st+10}&playsinline=1&rel=0&iv_load_policy=3&cc_load_policy=0&disablekb=1&modestbranding=1&origin=${encodeURIComponent(location.origin)}" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin" tabindex="-1" aria-hidden="true" onload="setTimeout(()=>this.classList.add('in'),1400)"></iframe>`:r.vid?`<video src="${r.vid}" poster="${r.src}" autoplay muted loop playsinline preload="auto" aria-label="${r.t} — ${r.m}"></video>`:`<img src="${r.src}" alt="${r.t} — ${r.m}">`;
   fr.querySelectorAll('.sl').forEach(x=>x.remove());fr.insertBefore(el,fr.firstChild);
   const fl=$('rFl');fl.classList.remove('go');void fl.offsetWidth;fl.classList.add('go');
   scramble($('rT'),r.t,500);$('rM').textContent=r.m;
   $('rSc').textContent=`SC.${String(rI+1).padStart(2,'0')} — ${r.t}`;$('rN').textContent=`[ ${String(rI+1).padStart(2,'0')} / ${String(RL.length).padStart(2,'0')} ]`;
-  clearTimeout(rTm);if(!reduce)rTm=setTimeout(()=>rOn&&rSlide(rI+1),r.yt?7500:5000);
+  clearTimeout(rTm);if(!reduce)rTm=setTimeout(()=>rOn&&rSlide(rI+1),r.yt&&!matchMedia('(hover:none)').matches?7500:5000);
 }
 function rStart(){if(rOn)return;rOn=true;rSlide(rI)}
 function rStop(){rOn=false;clearTimeout(rTm);$('rFr').querySelectorAll('.sl').forEach(x=>x.remove())}
