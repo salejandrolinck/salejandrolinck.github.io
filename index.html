@@ -146,7 +146,8 @@ button.crow:hover,.citem.open>button.crow{color:var(--acc)}
 .ytl{display:inline-block;margin-top:8px;color:var(--dim);font-size:9.5px;letter-spacing:.08em}.ytl:hover{color:var(--acc)}
 .vlist{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px}.vlist button{color:var(--dim);font-size:9.5px;min-height:32px}.vlist button[aria-pressed="true"],.vlist button:hover{color:var(--acc)}
 .cinfo .role{color:var(--ink);font-size:11px}
-@media(max-width:760px){.crow{grid-template-columns:44px 1fr 56px}.crow>:nth-child(3),.crow>:nth-child(4),.crow>:nth-child(5){display:none}.cbody{grid-template-columns:1fr}}
+.cinfo .mo{display:none}
+@media(max-width:760px){.cinfo .mo{display:block}.crow{grid-template-columns:44px 1fr 56px}.crow>:nth-child(3),.crow>:nth-child(4),.crow>:nth-child(5){display:none}.cbody{grid-template-columns:1fr}}
 </style>
 <style>
 .fw{display:inline-block;transition:transform .14s ease-out,color .14s;transform-origin:50% 70%;position:relative;will-change:transform}
@@ -288,6 +289,13 @@ body.home .cap{display:none}
   .bio.hide{display:none}
   .cap{right:16px;left:16px;bottom:16px;max-width:none}
   .cap .desc{display:none}
+  .top{padding:6px 12px;background:linear-gradient(#0b0c0e 70%,rgba(11,12,14,0))}
+  .top .name{display:none}
+  .top nav{gap:0;width:100%;justify-content:space-between}
+  .top nav button{font-size:10px!important;letter-spacing:.08em!important;padding:0 4px}
+  #bSound{min-width:32px}
+  body:not(.home) .bio{display:none}
+  .ov{background:#0b0c0e!important}
 }
 </style>
 
@@ -428,7 +436,7 @@ function pluck(f,x,v,force){return;const t0=AC.currentTime,g=AC.createGain(),o=A
   o.connect(g);o2.connect(g2);g2.connect(g);if(pn){pn.pan.value=Math.max(-1,Math.min(1,x/W*2-1));g.connect(pn);pn.connect(MASTER)}else g.connect(MASTER);
   o.start(t0);o2.start(t0);o.stop(t0+1.7);o2.stop(t0+1.7)}
 (function(){let n=0;SH.forEach(([f,w,h])=>{const im=new Image();im.onload=()=>{FL.push({im,w,h,note:noteOf(im),cool:0});if(++n===SH.length){flReady=true;flFresh=true}};im.onerror=()=>{if(++n===SH.length){flReady=FL.length>0}};im.src='formas/shapes/'+f})})();
-function flInit(){const k=Math.min(W,H)*(innerWidth<700?.13:.088);
+function flInit(){const k=Math.min(W,H)*(innerWidth<700?.1:.088);
   FL.forEach(o=>{const sc=k*(.65+Math.random()*.6)/Math.max(o.w,o.h);o.dw=o.w*sc;o.dh=o.h*sc;
     o.x=W*(innerWidth<700?.05:.27)+Math.random()*W*(innerWidth<700?.9:.7);o.y=Math.random()*H*.9+H*.05;o.vx=(Math.random()-.5)*.4;o.vy=(Math.random()-.5)*.4;o.r=(Math.random()-.5)*1.2;o.vr=(Math.random()-.5)*.004;o.ph=Math.random()*6.28});flFresh=false}
 let SV=0,SKL=1,Q=0,Qs=0,lastSY=scrollY;const qAdd=d=>{Q=Math.max(0,Math.min(1,Q+d/(innerHeight*.9)))};
@@ -451,7 +459,7 @@ function fxFloat(){
     if(sp<.15){o.vx+=Math.cos(o.ph)*.01;o.vy+=Math.sin(o.ph)*.01}
     o.x+=o.vx;o.y+=o.vy;o.r+=o.vr+Math.sin(t*.5+o.ph)*.0008;
     const m=Math.max(o.dw,o.dh);if(o.x<-m)o.x=W+m;if(o.x>W+m)o.x=-m;if(o.y<-m)o.y=H+m;if(o.y>H+m)o.y=-m;
-    cx.save();cx.translate(o.x+ox,o.y+oy);cx.rotate(o.r+Qs*(o.ph-3.14)*.8);const zk=1+Qs*.5*dp;cx.scale(zk,zk);cx.globalAlpha=.95;cx.drawImage(o.im,-o.dw/2,-o.dh/2,o.dw,o.dh);cx.restore()}
+    cx.save();cx.translate(o.x+ox,o.y+oy);cx.rotate(o.r+Qs*(o.ph-3.14)*.8);const zk=1+Qs*.5*dp;cx.scale(zk,zk);cx.globalAlpha=innerWidth<700?.38:.95;cx.drawImage(o.im,-o.dw/2,-o.dh/2,o.dw,o.dh);cx.restore()}
   cx.globalAlpha=1}
 function frame(){
   t+=.016;const h=P[cur].hue;for(let k=0;k<3;k++)col[k]+=(h[k]-col[k])*.04;
@@ -618,7 +626,7 @@ function mlink(x){return x.yt?`<a class="ytl" href="https://www.youtube.com/watc
 $('ctab').innerHTML='<div class="crow h"><span>Ref</span><span>Campaign</span><span>Client</span><span>Role</span><span>Agency</span><span>Year</span></div>'+CAMP.map((c,i)=>{const v=c.m[0];
  return `<div class="citem"><button class="crow" data-c="${i}" aria-expanded="false"><span>${c.ref}</span><b>${c.t}</b><span>${D(c.client)}</span><span>${D(c.role)}</span><span>${D(c.agency)}</span><span>${D(c.year)}</span></button>
  <div class="cbody"><div><div class="vid">${v?media(v,c.t):'<span class="soon">Video coming soon</span>'}</div><span class="ylk">${v?mlink(v):''}</span>${c.m.length>1?`<div class="vlist">${c.m.map((x,k)=>`<button data-sw="${k}" aria-pressed="${k===0}">${String(k+1).padStart(2,'0')} · ${x.n}</button>`).join('')}</div>`:''}</div>
- <div class="cinfo">${c.sub?`<h4>Title</h4><p>${c.sub}</p>`:''}<h4>My role</h4><p class="role">${D(c.role)}</p>${c.what?`<h4>What I did</h4><p>${c.what}</p>`:''}${c.cat?`<h4>Category</h4><p>${c.cat}</p>`:''}${c.credits?`<h4>Credits</h4><p>${c.credits}</p>`:''}${c.awards?`<h4>Awards</h4><p>${c.awards}</p>`:''}${c.link?`<h4>Links</h4><p><a class="ytl" style="margin:0" href="${c.link[0]}" target="_blank" rel="noopener">${c.link[1]} ↗</a></p>`:''}</div></div></div>`}).join('');
+ <div class="cinfo"><div class="mo"><h4>Client</h4><p>${D(c.client)}</p>${c.agency?`<h4>Agency</h4><p>${c.agency}</p>`:''}</div>${c.sub?`<h4>Title</h4><p>${c.sub}</p>`:''}<h4>My role</h4><p class="role">${D(c.role)}</p>${c.what?`<h4>What I did</h4><p>${c.what}</p>`:''}${c.cat?`<h4>Category</h4><p>${c.cat}</p>`:''}${c.credits?`<h4>Credits</h4><p>${c.credits}</p>`:''}${c.awards?`<h4>Awards</h4><p>${c.awards}</p>`:''}${c.link?`<h4>Links</h4><p><a class="ytl" style="margin:0" href="${c.link[0]}" target="_blank" rel="noopener">${c.link[1]} ↗</a></p>`:''}</div></div></div>`}).join('');
 $('ctab').addEventListener('click',e=>{const sw=e.target.closest('[data-sw]');if(sw){const it=sw.closest('.citem'),vd=it.querySelector('.vid'),c=CAMP[+it.querySelector('[data-c]').dataset.c],x=c.m[+sw.dataset.sw];vd._h=null;vd.innerHTML=media(x,c.t);it.querySelector('.ylk').innerHTML=mlink(x);it.querySelectorAll('[data-sw]').forEach(z=>z.setAttribute('aria-pressed',z===sw));const pb=vd.querySelector('[data-yt],[data-mp4]');if(pb)pb.click();return}
  const y=e.target.closest('[data-yt]');if(y){if(SOUND)$('bSound').click();const vd=y.parentNode;vd._h=vd._h||vd.innerHTML;vd.innerHTML=`<iframe src="https://www.youtube.com/embed/${y.dataset.yt}?autoplay=1&rel=0&playsinline=1&origin=${encodeURIComponent(location.origin)}" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen title="Video"></iframe>`;return}
  const mv=e.target.closest('[data-mp4]');if(mv){if(SOUND)$('bSound').click();const vd=mv.parentNode;vd._h=vd._h||vd.innerHTML;vd.innerHTML=`<video src="${mv.dataset.mp4}" controls autoplay playsinline preload="auto"></video>`;return}
