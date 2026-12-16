@@ -50,6 +50,7 @@ header>*{pointer-events:auto}
 /* overlays */
 .ov{position:fixed;inset:0;z-index:30;background:#0c0c0c;overflow-y:auto;opacity:0;visibility:hidden;transition:opacity .45s,visibility 0s .45s}
 .ov.on{opacity:1;visibility:visible;transition:opacity .45s}
+.ov:not(.on){pointer-events:none}
 .ov .x{position:fixed;top:16px;right:20px;z-index:3}
 /* menu */
 #menu{background:transparent;overflow:hidden}
