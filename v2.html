@@ -329,7 +329,7 @@ function openItem(i){const c=ALL[i];if(c.vis==='formas'){openOv('series');return
  <h1>${c.t}</h1>${c.sub?`<p class="sub">${c.sub}</p>`:''}
  ${c.m.length?`<div class="stage" id="pS">${stage(c.m[0],c.t)}</div>`:''}
  ${c.m.length>1?`<div class="strip">${c.m.map((x,j)=>`<button data-sw="${j}" aria-pressed="${j===0}"><img loading="lazy" src="${thumb(x)}" alt=""><small>${String(j+1).padStart(2,'0')} · ${x.n}</small></button>`).join('')}</div>`:''}
- <div class="info"><div><h4>Client</h4><p>${D(c.client)}</p></div><div><h4>My role</h4><p>${D(c.role)}</p></div><div><h4>Agency</h4><p>${D(c.agency)}</p></div><div><h4>Year</h4><p>${D(c.year)}</p></div><div><h4>${c.awards?'Awards':c.link?'Links':'—'}</h4><p>${c.awards||(c.link?`<a href="${c.link[0]}" target="_blank" rel="noopener">${c.link[1]} ↗</a>`:'')}</p></div>${c.what?`<div style="grid-column:1/-1"><h4>What I did</h4><p>${c.what}</p></div>`:''}</div>
+ <div class="info"><div><h4>Client</h4><p>${D(c.client)}</p></div><div><h4>My role</h4><p>${D(c.role)}</p></div><div><h4>Agency</h4><p>${D(c.agency)}</p></div><div><h4>Year</h4><p>${D(c.year)}</p></div>${c.awards||c.link?`<div><h4>${c.awards?'Awards':'Links'}</h4><p>${c.awards||`<a href="${c.link[0]}" target="_blank" rel="noopener">${c.link[1]} ↗</a>`}</p></div>`:''}${c.what?`<div style="grid-column:1/-1"><h4>What I did</h4><p>${c.what}</p></div>`:''}</div>
  <div class="nx"><button data-go="${(i-1+CAMP.length)%CAMP.length}"><small>← Previous</small>${pv.t}</button><button data-go="${(i+1)%CAMP.length}"><small>Next →</small>${nx.t}</button></div>`;
  if(!$('proj').classList.contains('on'))openOv('proj');else $('proj').scrollTo({top:0,behavior:'smooth'});
  show(i);
