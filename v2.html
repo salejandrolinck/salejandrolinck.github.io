@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{--red:#e2463a;--ink:#f1ece4;--dim:rgba(241,236,228,.55);--bg:#0c0c0c;--serif:"Instrument Serif",Georgia,serif;--sans:Inter,Helvetica,Arial,sans-serif}
+:root{--red:#f0443a;--ink:#f1ece4;--dim:rgba(241,236,228,.55);--bg:#0c0c0c;--serif:"Instrument Serif",Georgia,serif;--sans:Inter,Helvetica,Arial,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;background:var(--bg);color:var(--ink);font:400 12px/1.55 var(--sans);overflow:hidden;-webkit-font-smoothing:antialiased}
 a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
@@ -38,14 +38,12 @@ header>*{pointer-events:auto}
 #sL{left:14px}#sR{right:14px}
 #foot{position:fixed;left:20px;right:20px;bottom:16px;z-index:6;display:flex;justify-content:space-between;font:500 10px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);pointer-events:none}
 /* list */
-#list{position:fixed;inset:0;z-index:5;overflow-y:auto;scrollbar-width:none;padding:0;text-align:center;-webkit-mask:linear-gradient(transparent,#000 14%,#000 86%,transparent);mask:linear-gradient(transparent,#000 14%,#000 86%,transparent)}
+#list{position:fixed;inset:0;z-index:5;overflow-y:auto;scrollbar-width:none;padding:0;text-align:center;scroll-snap-type:y mandatory}
 #list::-webkit-scrollbar{display:none}
-#list a{display:block;width:max-content;max-width:94vw;margin:0 auto;font:400 clamp(38px,6.6vw,84px)/.98 var(--serif);text-transform:uppercase;color:var(--red);text-decoration:none;letter-spacing:-.005em;transition:opacity .35s,transform .35s;cursor:pointer;padding:2px 0}
+#list a{display:block;width:max-content;max-width:94vw;margin:0 auto;font:400 clamp(38px,6.6vw,84px)/.98 var(--serif);text-transform:uppercase;color:var(--red);text-decoration:none;letter-spacing:-.03em;transition:opacity .35s,transform .35s;cursor:pointer;padding:4px 0;scroll-snap-align:center}
 #list a .b{opacity:0;display:inline-block;transition:opacity .25s,transform .25s;transform:scaleX(.4)}
 #list a .b:first-child{margin-right:.22em}#list a .b:last-child{margin-left:.22em}
 #list a sup{font:500 10px/1 var(--sans);letter-spacing:.1em;vertical-align:top;margin-left:.6em;position:relative;top:.9em;opacity:.8}
-body.hov #list a{opacity:.32}
-body.hov #list a.on{opacity:1}
 #list.fx a{opacity:0}
 #list.fx a.on{opacity:1}
 #list a.on .b{opacity:1;transform:none}
@@ -270,7 +268,7 @@ function scr(el,txt,ms=420){const t0=performance.now();cancelAnimationFrame(el._
 /* list */
 const L=$('list');
 const it=(c,i)=>`<a data-i="${i}" tabindex="0"><span class="b">[</span>${c.t}<span class="b">]</span></a>`;
-const BLK='<div class="cp"><div class="sec">Films &amp; campaigns</div>'+CAMP.map(it).join('')+'<div class="sec">Visual projects</div>'+VIS.map((c,k)=>it(c,CAMP.length+k)).join('')+'</div>';
+const BLK='<div class="cp">'+ALL.map(it).join('')+'</div>';
 L.innerHTML=BLK+BLK+BLK;
 const A=[...L.querySelectorAll('a')];
 
@@ -291,21 +289,21 @@ function show(i){if(i===cur)return;cur=i;const c=ALL[i],b=c.bg||{};clearTimeout(
 }
 /* idle auto cycle */
 let idle=null,hovering=false;const AUTO=ALL.map((c,i)=>i).filter(i=>ALL[i].bg&&(ALL[i].bg.mp4||ALL[i].bg.img||ALL[i].bg.yt));let ai=0;
-function cycle(){clearTimeout(idle);if(hovering||touch||reduce)return;idle=setTimeout(()=>{ai=(AUTO.indexOf(cur)+1)%AUTO.length;show(AUTO[ai]);cycle()},ALL[cur]&&ALL[cur].bg.yt?8000:5500)}
+function cycle(){return;clearTimeout(idle);if(hovering||touch||reduce)return;idle=setTimeout(()=>{ai=(AUTO.indexOf(cur)+1)%AUTO.length;show(AUTO[ai]);cycle()},ALL[cur]&&ALL[cur].bg.yt?8000:5500)}
 
 function focusItem(a){A.forEach(x=>x.classList.toggle('on',x===a));document.body.classList.add('hov');show(+a.dataset.i)}
 function blurAll(){A.forEach(x=>x.classList.remove('on'));document.body.classList.remove('hov')}
+/* the name on the centre line is the active one (as in the reference); hover previews */
+let raf=0;function pick(){raf=0;if(hovering)return;const y=innerHeight/2;let best=null,bd=1e9;A.forEach(a=>{const r=a.getBoundingClientRect(),d=Math.abs(r.top+r.height/2-y);if(d<bd){bd=d;best=a}});if(best){A.forEach(x=>x.classList.toggle('on',x===best));show(+best.dataset.i)}}
+L.addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(pick)},{passive:true});
 if(!touch){
- L.addEventListener('mouseover',e=>{const a=e.target.closest('a');if(!a)return;hovering=true;clearTimeout(idle);focusItem(a)});
- L.addEventListener('mouseout',e=>{const a=e.target.closest('a');if(a&&!a.contains(e.relatedTarget)){hovering=false;blurAll();cycle()}});
-}else{
- /* mobile: the name crossing the centre line drives the background */
- let raf=0;const pick=()=>{raf=0;const y=innerHeight/2;let best=null,bd=1e9;A.forEach(a=>{const r=a.getBoundingClientRect(),d=Math.abs(r.top+r.height/2-y);if(d<bd){bd=d;best=a}});if(best){A.forEach(x=>x.classList.toggle('on',x===best));show(+best.dataset.i)}};
- L.addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(pick)},{passive:true});setTimeout(pick,300);
+ let wT=0;L.addEventListener('mouseover',e=>{const a=e.target.closest('a');if(!a||performance.now()-wT<700)return;hovering=true;A.forEach(x=>x.classList.toggle('on',x===a));show(+a.dataset.i)});
+ L.addEventListener('mouseout',e=>{const a=e.target.closest('a');if(a&&!a.contains(e.relatedTarget)){hovering=false;pick()}});
+ L.addEventListener('wheel',()=>{wT=performance.now();hovering=false},{passive:true});
 }
 L.addEventListener('click',e=>{const a=e.target.closest('a');if(a)openItem(+a.dataset.i)});
 L.addEventListener('keydown',e=>{const a=e.target.closest('a');if(a&&e.key==='Enter')openItem(+a.dataset.i)});
-L.addEventListener('focusin',e=>{const a=e.target.closest('a');if(a)focusItem(a)});
+
 
 /* overlays */
 function openOv(id){document.querySelectorAll('.ov.on').forEach(o=>o!==$(id)&&close(o));$(id).classList.add('on');$(id).scrollTop=0;clearTimeout(idle);if(id==='menu'){$('bMenu').setAttribute('aria-expanded','true');const v=$('menu').querySelector('video');v.preload='auto';v.play().catch(()=>{})}}
@@ -363,7 +361,7 @@ const fit=()=>{bh=cp.offsetHeight;if(!pos){pos=bh;L.scrollTop=pos}};fit();addEve
 L.addEventListener('scroll',()=>{if(!bh)return;let t=L.scrollTop;if(t<bh*.5){t+=bh;L.scrollTop=t}else if(t>bh*1.5){t-=bh;L.scrollTop=t}if(Math.abs(t-pos)>1.5)pos=t},{passive:true});
 ['pointerdown','touchstart','wheel'].forEach(ev=>L.addEventListener(ev,()=>{held=true;clearTimeout(L._h);L._h=setTimeout(()=>held=false,2200)},{passive:true}));
 const anyOv=()=>document.querySelector('.ov.on');
-ALL.forEach((c,k)=>{if(c.bg&&c.bg.pre)ytLayer(k)});show(1);cycle();
+ALL.forEach((c,k)=>{if(c.bg&&c.bg.pre)ytLayer(k)});requestAnimationFrame(()=>{const f=A[ALL.length];L.scrollTop=f.offsetTop-innerHeight/2+f.offsetHeight/2;pos=L.scrollTop;pick()});
 }
 </script>
 </body>
