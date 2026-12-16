@@ -537,18 +537,12 @@ addEventListener('touchcancel',fishOff,{passive:true});
 
 /* ---------- home reel: excerpts of campaigns and projects ---------- */
 const RL=[
- {vid:'work/reel/vea-a.mp4',src:'work/reel/vea-a.jpg',t:'VEA',m:'La compra más barata de la historia · 2021',camp:'La compra más barata'},
- {vid:'work/yt/Kc68o9xXfmw.mp4',src:'work/yt/Kc68o9xXfmw.jpg',t:'Husqvarna',m:'One of a Kind · 2024',camp:'One of a Kind'},
- {src:'work/img/unicef-leche.jpg',t:'UNICEF',m:'Alimentos imposibles · 2024',camp:'Alimentos imposibles'},
- {vid:'work/reel/spinit-a.mp4',src:'work/reel/spinit-a.jpg',t:'Spinit',m:'La promo con más pique · 2026',camp:'La promo con más pique'},
  {vid:'work/yt/e8Omx8X6ZzM.mp4',src:'work/yt/e8Omx8X6ZzM.jpg',t:'Moto Guzzi',m:'Cate-Ring · 2021',camp:'Cate-Ring'},
- {vid:'work/reel/azul-c.mp4',src:'work/reel/azul-c.jpg',t:'Adviters',m:'Semana Azul · 2025',camp:'Semana Azul'},
- {src:'work/img/saturnalia.jpg',t:'La Saturnalia',m:'Gastro-cultural space · Mexico City · 2026',camp:'La Saturnalia'},
  {vid:'work/yt/Ki7QtY_SVU4.mp4',src:'work/yt/Ki7QtY_SVU4.jpg',t:'Sierra de los Padres',m:'Lo natural es para todos · 2024',camp:'Lo natural es para todos'},
  {vid:'work/yt/KgQPEBeSAog.mp4',src:'work/yt/KgQPEBeSAog.jpg',t:'Motion Clinic',m:'Film · 2025',camp:'Motion Clinic'},
- {vid:'work/reel/motion-a.mp4',src:'work/reel/motion-a.jpg',t:'The Perfect Surgery',m:'Creative Code',camp:'The Perfect Surgery'},
- {vid:'work/yt/Ku0QuOTHZ5Y.mp4',src:'work/yt/Ku0QuOTHZ5Y.jpg',t:'Mister Trapo',m:'#PasoAPaso · 2025',camp:'Mister Trapo'},
- {vid:'work/yt/a5SAUxwsrzA.mp4',src:'work/yt/a5SAUxwsrzA.jpg',t:'Sony Music',m:'La casa de los artistas · 2025',camp:'La casa de los artistas'}
+ {vid:'work/yt/a5SAUxwsrzA.mp4',src:'work/yt/a5SAUxwsrzA.jpg',t:'Sony Music',m:'La casa de los artistas · 2025',camp:'La casa de los artistas'},
+ {vid:'work/reel/spinit-a.mp4',src:'work/reel/spinit-a.jpg',t:'Spinit',m:'La promo con más pique · 2026',camp:'La promo con más pique'},
+ {vid:'work/yt/Kc68o9xXfmw.mp4',src:'work/yt/Kc68o9xXfmw.jpg',t:'Husqvarna',m:'One of a Kind · 2024',camp:'One of a Kind'}
 ];
 RL.forEach(r=>{const i=new Image();i.src=r.src});
 (function(){const c=document.createElement('canvas');c.width=c.height=180;const g=c.getContext('2d'),d=g.createImageData(180,180);for(let i=0;i<d.data.length;i+=4){const v=Math.random()*255|0;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255}g.putImageData(d,0,0);$('rGr').style.backgroundImage=`url(${c.toDataURL()})`})();
