@@ -519,7 +519,7 @@ const RL=[
  {vid:'work/reel/spinit-a.mp4',src:'work/reel/spinit-a.jpg',t:'Spinit',m:'La promo con más pique · 2026',camp:'La promo con más pique'},
  {src:'https://i.ytimg.com/vi/e8Omx8X6ZzM/maxres2.jpg',t:'Moto Guzzi',m:'Cate-Ring · 2021',camp:'Cate-Ring'},
  {vid:'work/reel/azul-a.mp4',src:'work/reel/azul-a.jpg',t:'Adviters',m:'Semana Azul · 2025',camp:'Semana Azul'},
- {src:'work/img/saturnalia.jpg',t:'La Saturnalia',m:'Brand identity',camp:'La Saturnalia'},
+ {src:'work/img/saturnalia.jpg',t:'La Saturnalia',m:'Gastro-cultural space · Mexico City · 2026',camp:'La Saturnalia'},
  {src:'https://i.ytimg.com/vi/Ki7QtY_SVU4/maxres1.jpg',t:'Sierra de los Padres',m:'Lo natural es para todos · 2024',camp:'Lo natural es para todos'},
  {vid:'work/reel/motion-a.mp4',src:'work/reel/motion-a.jpg',t:'Motion Clinic',m:'Website · 2025',camp:'Motion Clinic'},
  {src:'work/img/unicef-manzana.jpg',t:'UNICEF',m:'Alimentos imposibles · 2024',camp:'Alimentos imposibles'},
@@ -527,7 +527,7 @@ const RL=[
  {src:'https://i.ytimg.com/vi/Ku0QuOTHZ5Y/maxres2.jpg',t:'Mister Trapo',m:'#PasoAPaso · 2025',camp:'Mister Trapo'},
  {src:'work/img/mister-mop.jpg',t:'Mister Trapo',m:'Packaging · 2025',camp:'Mister Trapo'},
  {src:'https://i.ytimg.com/vi/-I6GP7ic_OY/maxres2.jpg',t:'Husqvarna',m:'One of a Kind · Charly Karamanian · 2024',camp:'One of a Kind'},
- {src:'work/img/ricas-way.jpg',t:"Rica's Way",m:'Illustration & brand world',camp:"Rica's Way"},
+ {src:'work/img/ricas-way.jpg',t:"Rica's Way",m:'Illustration project · 2024',camp:"Rica's Way"},
  {src:'https://i.ytimg.com/vi/a5SAUxwsrzA/maxres1.jpg',t:'Sony Music',m:'La casa de los artistas · 2025',camp:'La casa de los artistas'}
 ];
 RL.forEach(r=>{const i=new Image();i.src=r.src});
@@ -570,6 +570,7 @@ $('bSound').onclick=e=>{e.stopPropagation();SOUND=!SOUND;USERMUTED=!SOUND;if(SOU
 $('bIndex').onclick=()=>{closeAll();$('ovIndex').classList.add('on');press('bIndex');document.querySelectorAll('#grid h3').forEach((h,i)=>{h._t=h._t||h.textContent;setTimeout(()=>scramble(h,h._t,500),i*90)})};
 $('bAbout').onclick=()=>{closeAll();$('ovAbout').classList.add('on');press('bAbout');document.querySelectorAll('.cv h3').forEach((h,i)=>{h._t=h._t||h.textContent;setTimeout(()=>scramble(h,h._t,450),i*70)})};
 const CAMP=[
+ {t:'Semana del Descanso',sub:'Integral campaign for a cyber-week style shopping event',client:'Semana del Descanso',agency:'Los Bravos',role:'General Direction',year:'2026',m:[{mp4:'work/v/influencer.mp4',poster:'work/v/influencer.jpg',n:'Influencer film',vert:1}]},
  {t:'La promo con más pique',client:'Spinit',agency:'',role:'',year:'2026',m:[{mp4:'work/v/spinit.mp4',poster:'work/v/spinit.jpg',n:'Film'}]},
  {t:'Mister Trapo',sub:'#PasoAPaso',client:'Mister Trapo',agency:'Los Bravos',role:'General Direction · Creative Direction',year:'2025',m:[{yt:'_P2Fwu38dRQ',n:'Cómo limpiar los pisos'},{yt:'9BNy9-sDo_g',n:'Cómo limpiar los vidrios'},{yt:'Ku0QuOTHZ5Y',n:'Cómo limpiar el horno'},{yt:'pZD2Byh49QA',n:'Cómo limpiar la pantalla del celular'},{img:'work/img/mister-mop.jpg',n:'Packaging · Mister Mop & Mister Kit'}]},
  {t:'Motion Clinic',sub:'',client:'Motion Clinic',agency:'Los Bravos',role:'General Direction · Creative Direction',year:'2025',m:[{yt:'KgQPEBeSAog',n:'Film'},{mp4:'work/v/motion-web.mp4',poster:'work/v/motion-web.jpg',n:'Website'},{img:'work/img/do-it-again.jpg',n:'“Do it again”',fit:'contain'}]},
@@ -581,8 +582,8 @@ const CAMP=[
  {t:'La compra más barata de la historia',sub:'',client:'VEA',agency:'Viernes',role:'',year:'2021',awards:'Diente Awards · Mention 2021',m:[{mp4:'work/v/vea-provincias.mp4',poster:'work/v/vea-provincias.jpg',n:'Case film'}]},
  {t:'edding',sub:'La línea que más importa',client:'edding',agency:'Viernes',role:'General Direction',year:'2021',awards:'Obrar 2020 · FePI Bronze 2020',m:[{yt:'7UbKw0i4GgA',n:'Film'}]},
  {t:'Cate-Ring',sub:'',client:'Moto Guzzi',agency:'Viernes',role:'General Direction',year:'2021',awards:'FePI Silver 2020',m:[{yt:'e8Omx8X6ZzM',n:'Film'}]},
- {t:'La Saturnalia',sub:'Brand identity',client:'La Saturnalia',agency:'',role:'',year:'',m:[{img:'work/img/saturnalia.jpg',n:'Light box'}]},
- {t:"Rica's Way",sub:'Illustration & brand world',client:"Rica's Way",agency:'',role:'',year:'',m:[{img:'work/img/ricas-way.jpg',n:'Illustrations',fit:'contain'}]},
+ {t:'La Saturnalia',sub:'Gastro-cultural space in Mexico City',client:'La Saturnalia',agency:'Own venture',role:'Creative Director & Partner',year:'2026',link:['https://www.instagram.com/lasaturnalia.mx/','Instagram · @lasaturnalia.mx'],m:[{img:'work/img/saturnalia.jpg',n:'Light box'}]},
+ {t:"Rica's Way",sub:'Illustration project',client:"Rica's Way",agency:'',role:'Creative Director',year:'2024',m:[{img:'work/img/ricas-way.jpg',n:'Illustrations',fit:'contain'}]},
  {t:'Levité',sub:'',client:'Levité',agency:'Young & Rubicam',role:'Brand Manager',year:'2010',cat:'TV · Film',m:[],
   what:'Managed the brand and the account with the client, and followed the creative process and production through to air.'}
 ];
@@ -590,13 +591,13 @@ CAMP.forEach((c,i)=>c.ref='C.'+String(i+1).padStart(2,'0'));
 const D=v=>v||'—';
 function media(x,t){
   if(x.yt)return `<button data-yt="${x.yt}" aria-label="Play ${t}"><img loading="lazy" src="https://i.ytimg.com/vi/${x.yt}/hqdefault.jpg" alt=""><span class="play">[ ▶ PLAY ]</span></button>`;
-  if(x.mp4)return `<button data-mp4="${x.mp4}" aria-label="Play ${t}"><img loading="lazy" src="${x.poster}" alt=""><span class="play">[ ▶ PLAY ]</span></button>`;
+  if(x.mp4)return `<button data-mp4="${x.mp4}" aria-label="Play ${t}"><img loading="lazy" src="${x.poster}" alt=""${x.vert?' style="object-fit:contain;background:#000"':''}><span class="play">[ ▶ PLAY ]</span></button>`;
   return `<img class="still${x.fit==='contain'?' ct':''}" loading="lazy" src="${x.img}" alt="${t} — ${x.n}">`}
 function mlink(x){return x.yt?`<a class="ytl" href="https://www.youtube.com/watch?v=${x.yt}" target="_blank" rel="noopener">Watch on YouTube ↗</a>`:''}
 $('ctab').innerHTML='<div class="crow h"><span>Ref</span><span>Campaign</span><span>Client</span><span>Role</span><span>Agency</span><span>Year</span></div>'+CAMP.map((c,i)=>{const v=c.m[0];
  return `<div class="citem"><button class="crow" data-c="${i}" aria-expanded="false"><span>${c.ref}</span><b>${c.t}</b><span>${D(c.client)}</span><span>${D(c.role)}</span><span>${D(c.agency)}</span><span>${D(c.year)}</span></button>
  <div class="cbody"><div><div class="vid">${v?media(v,c.t):'<span class="soon">Video coming soon</span>'}</div><span class="ylk">${v?mlink(v):''}</span>${c.m.length>1?`<div class="vlist">${c.m.map((x,k)=>`<button data-sw="${k}" aria-pressed="${k===0}">${String(k+1).padStart(2,'0')} · ${x.n}</button>`).join('')}</div>`:''}</div>
- <div class="cinfo">${c.sub?`<h4>Title</h4><p>${c.sub}</p>`:''}<h4>My role</h4><p class="role">${D(c.role)}</p>${c.what?`<h4>What I did</h4><p>${c.what}</p>`:''}${c.cat?`<h4>Category</h4><p>${c.cat}</p>`:''}${c.credits?`<h4>Credits</h4><p>${c.credits}</p>`:''}${c.awards?`<h4>Awards</h4><p>${c.awards}</p>`:''}</div></div></div>`}).join('');
+ <div class="cinfo">${c.sub?`<h4>Title</h4><p>${c.sub}</p>`:''}<h4>My role</h4><p class="role">${D(c.role)}</p>${c.what?`<h4>What I did</h4><p>${c.what}</p>`:''}${c.cat?`<h4>Category</h4><p>${c.cat}</p>`:''}${c.credits?`<h4>Credits</h4><p>${c.credits}</p>`:''}${c.awards?`<h4>Awards</h4><p>${c.awards}</p>`:''}${c.link?`<h4>Links</h4><p><a class="ytl" style="margin:0" href="${c.link[0]}" target="_blank" rel="noopener">${c.link[1]} ↗</a></p>`:''}</div></div></div>`}).join('');
 $('ctab').addEventListener('click',e=>{const sw=e.target.closest('[data-sw]');if(sw){const it=sw.closest('.citem'),vd=it.querySelector('.vid'),c=CAMP[+it.querySelector('[data-c]').dataset.c],x=c.m[+sw.dataset.sw];vd._h=null;vd.innerHTML=media(x,c.t);it.querySelector('.ylk').innerHTML=mlink(x);it.querySelectorAll('[data-sw]').forEach(z=>z.setAttribute('aria-pressed',z===sw));const pb=vd.querySelector('[data-yt],[data-mp4]');if(pb)pb.click();return}
  const y=e.target.closest('[data-yt]');if(y){if(SOUND)$('bSound').click();const vd=y.parentNode;vd._h=vd._h||vd.innerHTML;vd.innerHTML=`<iframe src="https://www.youtube.com/embed/${y.dataset.yt}?autoplay=1&rel=0&playsinline=1&origin=${encodeURIComponent(location.origin)}" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen title="Video"></iframe>`;return}
  const mv=e.target.closest('[data-mp4]');if(mv){if(SOUND)$('bSound').click();const vd=mv.parentNode;vd._h=vd._h||vd.innerHTML;vd.innerHTML=`<video src="${mv.dataset.mp4}" controls autoplay playsinline preload="auto"></video>`;return}
