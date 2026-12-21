@@ -108,7 +108,7 @@ function nav(active){
  <div><a href="#/visual" class="${active==='visual'||VP.some(v=>v.s===active)?'on':''}">Visual Projects</a><div class="sub ${active==='visual'||VP.some(v=>v.s===active)?'on':''}">${VP.map(v=>`<a href="#/v/${v.s}" class="${v.s===active?'on':''}">${v.t}</a>`).join('')}</div></div>
  <a href="#/about" class="${active==='about'?'on':''}">About</a>`}
 function home(){nav('work');
- M.innerHTML=`<div class="grid">${C.filter(c=>c.bg&&(c.bg.mp4||c.bg.img)).map(c=>`<a class="tile" href="#/p/${c.s}">${c.bg.mp4?`<video src="${c.bg.mp4}" poster="${c.bg.img||''}" muted loop playsinline autoplay preload="metadata"></video>`:`<img src="${c.bg.img}" alt="${c.t}" loading="lazy">`}<span>${c.t}</span></a>`).join('')}</div>`;
+ M.innerHTML=`<div class="grid">${C.filter(c=>c.bg&&(c.bg.mp4||c.bg.img)).map(c=>`<a class="tile" href="#/p/${c.s}">${c.bg.mp4?`<video src="${c.bg.mp4}" poster="${c.bg.img||''}" muted loop playsinline autoplay preload="metadata"></video>`:`<img src="${c.bg.img}" alt="${c.t}">`}<span>${c.t}</span></a>`).join('')}</div>`;
  M.querySelectorAll('video').forEach(v=>v.play().catch(()=>{}))}
 function stage(x,t){
  if(x.yt)return `<button data-yt="${x.yt}" aria-label="Play ${t}"><img src="work/t/${x.yt}-1.jpg" alt=""><i></i></button>`;
