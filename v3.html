@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Sebastián Linck</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f9f5f2;--ink:#3b3936;--dim:#8d8780;--gold:#ba8b47}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--ink);font:400 22px/1.2 Alegreya,Georgia,serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}a:hover{color:var(--gold)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.side{position:fixed;left:0;top:0;bottom:0;width:250px;padding:36px 36px 40px;overflow-y:auto;scrollbar-width:none}
+.side::-webkit-scrollbar{display:none}
+.side .nm{display:block;font-weight:600;margin-bottom:26px;line-height:1.15}
+.side nav>a,.side nav>div>a{display:block}
+.side .sub{padding-left:14px;margin:2px 0 4px;display:none}
+.side .sub.on{display:block}
+.side .sub a{display:block;font-size:19px;line-height:1.38}
+.side a.on{color:var(--gold)}
+.side .xx{margin-top:26px;font-size:17px;color:var(--dim);display:block}
+main{margin-left:250px;padding:43px 43px 80px 0;min-height:100vh}
+/* grid */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.tile{position:relative;aspect-ratio:16/9;overflow:hidden;background:#e7e1da;display:block}
+.tile img,.tile video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.tile span{position:absolute;left:22px;bottom:16px;right:16px;color:#fff;font-size:clamp(24px,2.6vw,40px);line-height:1;opacity:0;transition:opacity .25s;text-shadow:0 1px 18px rgba(0,0,0,.35)}
+.tile:hover span{opacity:1}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(0,0,0,.35));opacity:0;transition:opacity .25s}
+.tile:hover::after{opacity:1}
+/* project */
+.proj{max-width:1000px}
+.player{position:relative;aspect-ratio:16/9;background:#111}
+.player>*{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:contain;background:#111}
+.player button{display:block}
+.player button img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.player button i{position:absolute;left:50%;top:50%;width:72px;height:72px;margin:-36px 0 0 -36px;border-radius:50%;background:rgba(249,245,242,.9)}
+.player button i::after{content:"";position:absolute;left:29px;top:22px;border-left:20px solid var(--ink);border-top:14px solid transparent;border-bottom:14px solid transparent}
+.cred{display:grid;grid-template-columns:1fr 1fr auto;gap:30px;margin-top:30px;font-size:19px;line-height:1.35}
+.cred b{font-weight:600}.cred em{font-style:italic;color:var(--dim)}
+.cred .x{font-size:28px;line-height:.8;color:var(--dim)}
+.cred .x:hover{color:var(--gold)}
+.pieces{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:40px}
+.pieces button{text-align:left;opacity:.55;transition:opacity .2s}
+.pieces button:hover,.pieces button.on{opacity:1}
+.pieces img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#e7e1da;margin-bottom:6px}
+.pieces small{font-size:16px;line-height:1.2;display:block}
+/* about */
+.about{max-width:760px;font-size:21px;line-height:1.45}
+.about p{margin-bottom:18px}
+.about h3{font-size:17px;font-weight:600;margin:34px 0 8px;color:var(--gold)}
+.about ul{list-style:none;font-size:18px;line-height:1.5}
+.about li span{color:var(--dim)}
+.about .mail{display:inline-block;margin-top:30px;color:var(--gold)}
+.ser{columns:3 240px;column-gap:12px}.ser img{width:100%;display:block;margin-bottom:12px}
+@media (max-width:820px){
+ html,body{font-size:19px}
+ .side{position:static;width:auto;padding:24px 20px 10px}
+ .side .nm{margin-bottom:12px}
+ .side nav{display:flex;flex-wrap:wrap;gap:4px 16px}
+ .side .sub,.side .xx{display:none!important}
+ main{margin:0;padding:14px 20px 60px}
+ .grid{grid-template-columns:1fr}
+ .tile span{opacity:1}.tile::after{opacity:1}
+ .cred{grid-template-columns:1fr;gap:10px}
+ .pieces{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+<aside class="side">
+ <a class="nm" href="#/">Sebastián<br>Linck</a>
+ <nav id="nav"></nav>
+ <a class="xx" href="index.html">Classic site</a>
+</aside>
+<main id="main"></main>
+<script>
+{
+const CAMP=[
+ {t:'Semana del Descanso',sub:'Integral campaign for a cyber-week style shopping event',client:'Semana del Descanso',agency:'Los Bravos',role:'General Direction',year:'2026',bg:{mp4:'work/v/influencer.mp4',img:'work/v/influencer.jpg'},m:[{mp4:'work/v/influencer.mp4',poster:'work/v/influencer.jpg',n:'Influencer film',vert:1}]},
+ {t:'La promo con más pique',client:'Spinit',agency:'Los Bravos',role:'General Direction',year:'2026',bg:{mp4:'work/reel/spinit-a.mp4',img:'work/reel/spinit-a.jpg'},m:[{mp4:'work/v/spinit.mp4',poster:'work/v/spinit.jpg',n:'Film'}]},
+ {t:'#PasoAPaso',client:'Mister Trapo',agency:'Los Bravos',role:'General Direction · Creative Direction',year:'2025',bg:{mp4:'work/yt/Ku0QuOTHZ5Y.mp4',img:'work/yt/Ku0QuOTHZ5Y.jpg'},m:[{yt:'_P2Fwu38dRQ',n:'Cómo limpiar los pisos'},{yt:'9BNy9-sDo_g',n:'Cómo limpiar los vidrios'},{yt:'Ku0QuOTHZ5Y',n:'Cómo limpiar el horno'},{yt:'pZD2Byh49QA',n:'Cómo limpiar la pantalla del celular'},{img:'work/img/mister-trapo-pack.jpg',n:'Packaging master',fit:1},{img:'work/img/mister-mop.jpg',n:'Packaging · Mister Mop & Mister Kit'}]},
+ {t:'Motion Clinic',sub:'Brand film',client:'Motion Clinic',agency:'Los Bravos',role:'General Direction · Creative Direction',year:'2025',bg:{mp4:'work/yt/KgQPEBeSAog.mp4',img:'work/yt/KgQPEBeSAog.jpg'},m:[{yt:'KgQPEBeSAog',n:'Film'},{img:'work/img/do-it-again.jpg',n:'“Do it again”',fit:1}]},
+ {t:'The Perfect Surgery',sub:'Creative code · website design & development',client:'Motion Clinic',agency:'Los Bravos',role:'General Direction · Creative Direction',year:'2025',bg:{mp4:'work/reel/motion-a.mp4',img:'work/reel/motion-a.jpg'},m:[{mp4:'work/v/motion-web.mp4',poster:'work/v/motion-web.jpg',n:'Walkthrough'},{img:'work/img/motion-web-plate.jpg',n:'Home'}]},
+ {t:'Semana Azul',sub:'Web platform for autism awareness week',client:'Adviters',agency:'Adviters',role:'Creative & Marketing Director',year:'2025',bg:{mp4:'work/reel/azul-c.mp4',img:'work/reel/azul-c.jpg'},m:[{mp4:'work/v/semana-azul.mp4',poster:'work/v/semana-azul.jpg?v=3',n:'Case film'}]},
+ {t:'La casa de los artistas',client:'Sony Music',agency:'Freelance',role:'General Direction',year:'2025',bg:{mp4:'work/yt/a5SAUxwsrzA.mp4',img:'work/yt/a5SAUxwsrzA.jpg'},m:[{yt:'a5SAUxwsrzA',n:'Film'}]},
+ {t:'Alimentos imposibles',client:'UNICEF Argentina',agency:'',role:'',year:'2024',awards:'FePI Bronze 2024',bg:{img:'work/img/unicef-leche.jpg'},m:[{img:'work/img/unicef-leche.jpg',n:'Milk'},{img:'work/img/unicef-manzana.jpg',n:'Apple'}]},
+ {t:'Lo natural es para todos',client:'Sierra de los Padres',agency:'Viernes',role:'General Direction',year:'2024',bg:{mp4:'work/yt/Ki7QtY_SVU4.mp4',img:'work/yt/Ki7QtY_SVU4.jpg'},m:[{yt:'Ki7QtY_SVU4',n:'Film'}]},
+ {t:'One of a Kind',client:'Husqvarna',agency:'Viernes',role:'General Direction',year:'2024',bg:{mp4:'work/yt/Kc68o9xXfmw.mp4',img:'work/yt/Kc68o9xXfmw.jpg'},m:[{yt:'A8XINZxKXf0',n:'Trailer'},{yt:'Kc68o9xXfmw',n:'Máximo Cavazzani'},{yt:'-I6GP7ic_OY',n:'Charly Karamanian'},{yt:'ZxOJA2T-TJg',n:'Alejandra Hartman'}]},
+ {t:'La compra más barata',sub:'La compra más barata de la historia',client:'VEA',agency:'Ogilvy',role:'Brand Director',year:'2021',awards:'Diente Awards · Mention 2021',bg:{mp4:'work/reel/vea-a.mp4',img:'work/reel/vea-a.jpg'},m:[{mp4:'work/v/vea-provincias.mp4',poster:'work/v/vea-provincias.jpg',n:'Case film'}]},
+ {t:'La línea que más importa',client:'edding',agency:'Viernes',role:'General Direction',year:'2021',awards:'Obrar 2020 · FePI Bronze 2020',bg:{mp4:'work/yt/7UbKw0i4GgA.mp4',img:'work/yt/7UbKw0i4GgA.jpg'},m:[{yt:'7UbKw0i4GgA',n:'Film'}]},
+ {t:'Cate-Ring',client:'Moto Guzzi',agency:'Viernes',role:'General Direction',year:'2021',awards:'FePI Silver 2020',bg:{mp4:'work/yt/e8Omx8X6ZzM.mp4',img:'work/yt/e8Omx8X6ZzM.jpg'},m:[{yt:'e8Omx8X6ZzM',n:'Film'}]},
+ {t:'La Saturnalia',sub:'Gastro-cultural space in Mexico City · art direction',client:'La Saturnalia',agency:'Own venture',role:'Creative Director & Partner',year:'2026',link:['https://www.instagram.com/lasaturnaliamx/','Instagram · @lasaturnaliamx'],bg:{img:'work/img/saturnalia.jpg'},m:[{img:'work/img/saturnalia.jpg',n:'Light box'},{img:'work/img/saturnalia-night.jpg',n:'A night at La Saturnalia',fit:1},{img:'work/img/saturnalia-venue.jpg',n:'The room'},{img:'work/img/saturnalia-food.jpg',n:'Kitchen',fit:1},{img:'work/img/saturnalia-final.jpg',n:'World Cup Final screening',fit:1},{img:'work/img/saturnalia-mercadito.jpg',n:'Mercadito',fit:1},{img:'work/img/saturnalia-satira.jpg',n:'Sátira Sabatina',fit:1},{img:'work/img/saturnalia-flor.jpg',n:'Flor Sardete',fit:1},{img:'work/img/saturnalia-laro.jpg',n:'La Ro DJ set',fit:1},{img:'work/img/saturnalia-aymena.jpg',n:'Poster · Aymena',fit:1},{img:'work/img/saturnalia-llorona.jpg',n:'Poster · La Llorona',fit:1},{img:'work/img/saturnalia-sabatino.jpg',n:'Poster · Sabatino',fit:1},{img:'work/img/saturnalia-tertulia.jpg',n:'Poster · Una Tertulia',fit:1},{img:'work/img/saturnalia-taller.jpg',n:'Poster · Workshop',fit:1}]},
+ {t:'Levité',client:'Levité',agency:'Young & Rubicam',role:'Brand Manager',year:'2010',bg:{},m:[],what:'Managed the brand and the account with the client, and followed the creative process and production through to air.'}
+];
+const SER=[['formas-01','Acrylic on canvas'],['formas-02','Acrylic on canvas'],['formas-03','Acrylic and collage on canvas'],['formas-04','Acrylic on canvas'],['formas-05','Acrylic on paper'],['formas-06','Markers on paper'],['formas-07','Markers on paper'],['formas-08','Markers in sketchbook'],['formas-09','Markers in sketchbook'],['formas-10','Markers in sketchbook'],['formas-11','Markers in sketchbook'],['formas-12','Markers and pencil in sketchbook'],['formas-13','Markers in sketchbook'],['formas-14','Markers in sketchbook'],['formas-15','Paint markers on paper · 2020']];
+const ORDER=['Cate-Ring','Lo natural es para todos','Motion Clinic','La casa de los artistas','La promo con más pique','One of a Kind','La línea que más importa','Alimentos imposibles','Semana del Descanso','#PasoAPaso','The Perfect Surgery','Semana Azul','La compra más barata','La Saturnalia','Levité'];
+const C=ORDER.map(t=>CAMP.find(c=>c.t===t)).filter(Boolean);
+const slug=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+C.forEach(c=>c.s=slug(c.t));
+const $=id=>document.getElementById(id);const M=$('main');
+const thumb=x=>x.yt?`work/t/${x.yt}-1.jpg`:x.mp4?x.poster:x.img;
+function nav(active){
+ $('nav').innerHTML=`<div><a href="#/" class="${active==='work'||C.some(c=>c.s===active)?'on':''}">Campaigns</a><div class="sub ${C.some(c=>c.s===active)?'on':''}">${C.map(c=>`<a href="#/p/${c.s}" class="${c.s===active?'on':''}">${c.t}</a>`).join('')}</div></div>
+ <a href="#/formas" class="${active==='formas'?'on':''}">Formas orgánicas</a>
+ <a href="#/about" class="${active==='about'?'on':''}">About</a>`}
+function home(){nav('work');
+ M.innerHTML=`<div class="grid">${C.filter(c=>c.bg&&(c.bg.mp4||c.bg.img)).map(c=>`<a class="tile" href="#/p/${c.s}">${c.bg.mp4?`<video src="${c.bg.mp4}" poster="${c.bg.img||''}" muted loop playsinline autoplay preload="metadata"></video>`:`<img src="${c.bg.img}" alt="${c.t}" loading="lazy">`}<span>${c.t}</span></a>`).join('')}</div>`;
+ M.querySelectorAll('video').forEach(v=>v.play().catch(()=>{}))}
+function stage(x,t){
+ if(x.yt)return `<button data-yt="${x.yt}" aria-label="Play ${t}"><img src="work/t/${x.yt}-1.jpg" alt=""><i></i></button>`;
+ if(x.mp4)return `<button data-mp4="${x.mp4}" aria-label="Play ${t}"><img src="${x.poster}" alt=""${x.vert?' style="object-fit:contain"':''}><i></i></button>`;
+ return `<img src="${x.img}" alt="${t} — ${x.n}">`}
+function proj(s){const c=C.find(c=>c.s===s);if(!c)return home();nav(s);
+ const m=c.m||[];
+ M.innerHTML=`<div class="proj">${m.length?`<div class="player" id="pl">${stage(m[0],c.t)}</div>`:''}
+ <div class="cred"><div><b>${c.t}, ${c.year}</b><br><em>${c.role?c.role:'Creative direction'}</em>${c.sub?`<br><em>${c.sub}</em>`:''}</div>
+ <div>Client / ${c.client}${c.agency?`<br>Agency / ${c.agency}`:''}${c.awards?`<br>${c.awards}`:''}${c.link?`<br><a href="${c.link[0]}" target="_blank" rel="noopener">${c.link[1]} ↗</a>`:''}${c.what?`<br><em>${c.what}</em>`:''}<br>© ${c.year}</div>
+ <a class="x" href="#/" aria-label="Close">×</a></div>
+ ${m.length>1?`<div class="pieces">${m.map((x,j)=>`<button data-j="${j}" class="${j?'':'on'}"><img loading="lazy" src="${thumb(x)}" alt=""><small>${x.n}</small></button>`).join('')}</div>`:''}</div>`;
+ M.onclick=e=>{const b=e.target.closest('[data-j]');if(b){$('pl').innerHTML=stage(m[+b.dataset.j],c.t);M.querySelectorAll('[data-j]').forEach(z=>z.classList.toggle('on',z===b));$('pl').querySelector('button')?.click();scrollTo({top:0,behavior:'smooth'});return}
+  const y=e.target.closest('[data-yt]');if(y){y.outerHTML=`<iframe src="https://www.youtube.com/embed/${y.dataset.yt}?autoplay=1&rel=0&playsinline=1&modestbranding=1&origin=${encodeURIComponent(location.origin)}" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen title="${c.t}"></iframe>`;return}
+  const v=e.target.closest('[data-mp4]');if(v)v.outerHTML=`<video src="${v.dataset.mp4}" controls autoplay playsinline></video>`}}
+function formas(){nav('formas');M.innerHTML=`<div class="about"><p><b>Formas orgánicas</b><br><em style="color:var(--dim)">A study of form, and of no-form, and of colour: canvases, markers on paper and sketchbooks.</em></p></div><div class="ser">${SER.map(([f,m])=>`<a href="formas/${f}.jpg" target="_blank"><img loading="lazy" src="formas/thumbs/${f}.jpg" alt="Formas orgánicas, ${m}"></a>`).join('')}</div>`}
+function about(){nav('about');M.innerHTML=`<div class="about">
+ <p>Sebastián Linck is an Argentine creative and brand director. For almost twenty years he has made campaigns, films and brands across Argentina, Latin America and the United States.</p>
+ <p>He started at McCann Erickson, co-founded the agency Viernes, led accounts at Ogilvy Argentina and opened the Miami office of IDNTITY under a US O-1 visa for extraordinary ability. Today he runs his own studio, Los Bravos. His personal practice moves between painting, drawing, photography and code.</p>
+ <h3>Now</h3><ul><li>Founder &amp; Executive Director, Los Bravos <span>2025 –</span></li><li>Partner &amp; Creative Director, La Saturnalia, Mexico City</li></ul>
+ <h3>Before</h3><ul><li>Brand Director, CRAFT Miami <span>2025 – 26</span></li><li>Creative &amp; Marketing Director, Adviters <span>2024 – 26</span></li><li>Managing Director, IDNTITY, Miami <span>2022 – 24</span></li><li>Account Director, Ogilvy Argentina <span>2021 – 22</span></li><li>Co-founder &amp; Executive Director, Viernes <span>2017 – 21</span></li><li>McCann Erickson, Dentsu, Young &amp; Rubicam <span>2007 – 11</span></li></ul>
+ <h3>Juror</h3><ul><li>AdForum PHNX Awards <span>2026</span></li><li>Effie Awards Latin America <span>2022</span></li><li>FePI <span>2022</span></li></ul>
+ <h3>Awards</h3><ul><li>FePI Bronze, UNICEF “Alimentos imposibles” <span>2024</span></li><li>Obrar and FePI Bronze, edding <span>2020</span></li><li>FePI Silver, Moto Guzzi <span>2020</span></li><li>Diente Mention, VEA <span>2021</span></li></ul>
+ <h3>Education &amp; teaching</h3><ul><li>MBA, IAE Business School</li><li>Degree in Advertising, Universidad de Palermo</li><li>Lecturer, Advertising Campaigns II, Universidad de Palermo <span>2025</span></li></ul>
+ <a class="mail" href="mailto:salejandrolinck@gmail.com">salejandrolinck@gmail.com</a></div>`}
+function route(){const h=location.hash.replace(/^#\/?/,'');scrollTo(0,0);
+ if(h.startsWith('p/'))proj(h.slice(2));else if(h==='about')about();else if(h==='formas')formas();else home()}
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
