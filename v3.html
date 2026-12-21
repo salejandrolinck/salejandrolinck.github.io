@@ -105,7 +105,7 @@ const $=id=>document.getElementById(id);const M=$('main');
 const thumb=x=>x.yt?`work/t/${x.yt}-1.jpg`:x.mp4?x.poster:x.img;
 function nav(active){
  $('nav').innerHTML=`<div><a href="#/" class="${active==='work'||C.some(c=>c.s===active)?'on':''}">Campaigns</a><div class="sub ${C.some(c=>c.s===active)?'on':''}">${C.map(c=>`<a href="#/p/${c.s}" class="${c.s===active?'on':''}">${c.t}</a>`).join('')}</div></div>
- <a href="#/formas" class="${active==='formas'?'on':''}">Formas orgánicas</a>
+ <a href="#/art" class="${active==='formas'?'on':''}">Art</a>
  <a href="#/about" class="${active==='about'?'on':''}">About</a>`}
 function home(){nav('work');
  M.innerHTML=`<div class="grid">${C.filter(c=>c.bg&&(c.bg.mp4||c.bg.img)).map(c=>`<a class="tile" href="#/p/${c.s}">${c.bg.mp4?`<video src="${c.bg.mp4}" poster="${c.bg.img||''}" muted loop playsinline autoplay preload="metadata"></video>`:`<img src="${c.bg.img}" alt="${c.t}" loading="lazy">`}<span>${c.t}</span></a>`).join('')}</div>`;
@@ -135,7 +135,7 @@ function about(){nav('about');M.innerHTML=`<div class="about">
  <h3>Education &amp; teaching</h3><ul><li>MBA, IAE Business School</li><li>Degree in Advertising, Universidad de Palermo</li><li>Lecturer, Advertising Campaigns II, Universidad de Palermo <span>2025</span></li></ul>
  <a class="mail" href="mailto:salejandrolinck@gmail.com">salejandrolinck@gmail.com</a></div>`}
 function route(){const h=location.hash.replace(/^#\/?/,'');scrollTo(0,0);
- if(h.startsWith('p/'))proj(h.slice(2));else if(h==='about')about();else if(h==='formas')formas();else home()}
+ if(h.startsWith('p/'))proj(h.slice(2));else if(h==='about')about();else if(h==='art'||h==='formas')formas();else home()}
 addEventListener('hashchange',route);route();
 }
 </script>
