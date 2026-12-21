@@ -97,7 +97,7 @@ const CAMP=[
  {t:'Levité',client:'Levité',agency:'Young & Rubicam',role:'Brand Manager',year:'2010',bg:{},m:[],what:'Managed the brand and the account with the client, and followed the creative process and production through to air.'}
 ];
 const SER=[['formas-01','Acrylic on canvas'],['formas-02','Acrylic on canvas'],['formas-03','Acrylic and collage on canvas'],['formas-04','Acrylic on canvas'],['formas-05','Acrylic on paper'],['formas-06','Markers on paper'],['formas-07','Markers on paper'],['formas-08','Markers in sketchbook'],['formas-09','Markers in sketchbook'],['formas-10','Markers in sketchbook'],['formas-11','Markers in sketchbook'],['formas-12','Markers and pencil in sketchbook'],['formas-13','Markers in sketchbook'],['formas-14','Markers in sketchbook'],['formas-15','Paint markers on paper · 2020']];
-const ORDER=['Cate-Ring','Lo natural es para todos','Motion Clinic','La casa de los artistas','La promo con más pique','One of a Kind','La línea que más importa','Alimentos imposibles','Semana del Descanso','#PasoAPaso','The Perfect Surgery','Semana Azul','La compra más barata','La Saturnalia','Levité'];
+const ORDER=['One of a Kind','Cate-Ring','Lo natural es para todos','Motion Clinic','La casa de los artistas','La promo con más pique','La línea que más importa','Alimentos imposibles','Semana del Descanso','#PasoAPaso','The Perfect Surgery','Semana Azul','La compra más barata','La Saturnalia','Levité'];
 const C=ORDER.map(t=>CAMP.find(c=>c.t===t)).filter(Boolean);
 const slug=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 C.forEach(c=>c.s=slug(c.t));
