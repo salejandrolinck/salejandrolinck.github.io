@@ -637,5 +637,24 @@ const wake=()=>{if(SOUND&&!USERMUTED)audioOn();if(AC&&AC.state==='running')['poi
 resize();show(0);scramble($('bioName'),'Sebastián Linck',1100);if(!reduce)requestAnimationFrame(frame);
 }
 </script>
+
+<canvas id="cur" aria-hidden="true" style="position:fixed;inset:0;width:100vw;height:100vh;z-index:9999;pointer-events:none;mix-blend-mode:difference"></canvas>
+<style>@media (hover:hover) and (pointer:fine){html,body,a,button,*{cursor:none!important}}</style>
+<script>
+(()=>{if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
+const c=document.getElementById('cur'),g=c.getContext('2d');let dpr=1,pts=[],mx=-99,my=-99,seen=false;
+const fit=()=>{dpr=Math.min(2,devicePixelRatio||1);c.width=innerWidth*dpr;c.height=innerHeight*dpr};fit();addEventListener('resize',fit);
+addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;seen=true;pts.push({x:mx,y:my,t:performance.now()})},{passive:true});
+document.addEventListener('pointerleave',()=>{seen=false});
+const LIFE=650;
+(function draw(now){g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,innerWidth,innerHeight);
+ pts=pts.filter(p=>now-p.t<LIFE);
+ g.lineCap='round';g.lineJoin='round';
+ for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i],k=1-(now-b.t)/LIFE;
+  g.strokeStyle=`rgba(255,255,255,${(k*k*.9).toFixed(3)})`;g.lineWidth=1+k*5;g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.stroke()}
+ if(seen){g.fillStyle='#fff';g.beginPath();g.arc(mx,my,5,0,Math.PI*2);g.fill()}
+ requestAnimationFrame(draw)})(performance.now());
+})();
+</script>
 </body>
 </html>
