@@ -108,6 +108,7 @@ const thumb=x=>x.yt?`work/t/${x.yt}-1.jpg`:x.mp4?x.poster:x.img;
 function nav(active){
  $('nav').innerHTML=`<div><a href="#/" class="${active==='work'||C.some(c=>c.s===active)?'on':''}">Campaigns</a><div class="sub ${C.some(c=>c.s===active)?'on':''}">${C.map(c=>`<a href="#/p/${c.s}" class="${c.s===active?'on':''}">${c.t}</a>`).join('')}</div></div>
  <div><a href="#/visual" class="${active==='visual'||VP.some(v=>v.s===active)?'on':''}">Visual Projects</a><div class="sub ${active==='visual'||VP.some(v=>v.s===active)?'on':''}">${VP.map(v=>`<a href="#/v/${v.s}" class="${v.s===active?'on':''}">${v.t}</a>`).join('')}</div></div>
+ <a href="#/press" class="${active==='press'?'on':''}">Press</a>
  <a href="#/about" class="${active==='about'?'on':''}">About</a>`}
 function home(){nav('work');
  M.innerHTML=`<div class="grid">${C.filter(c=>c.bg&&(c.bg.mp4||c.bg.img)).map(c=>`<a class="tile" href="#/p/${c.s}">${c.bg.mp4?`<video src="${c.bg.mp4}" poster="${c.bg.img||''}" muted loop playsinline autoplay preload="metadata"></video>`:`<img src="${c.bg.img}" alt="${c.t}">`}<span>${c.t}</span></a>`).join('')}</div>`;
@@ -145,8 +146,14 @@ function about(){nav('about');M.innerHTML=`<div class="about">
  <h3>Awards</h3><ul><li>FePI Bronze, UNICEF “Alimentos imposibles” <span>2024</span></li><li>Obrar and FePI Bronze, edding <span>2020</span></li><li>FePI Silver, Moto Guzzi <span>2020</span></li><li>Diente Mention, VEA <span>2021</span></li></ul>
  <h3>Education &amp; teaching</h3><ul><li>MBA, IAE Business School</li><li>Degree in Advertising, Universidad de Palermo</li><li>Lecturer, Advertising Campaigns II, Universidad de Palermo <span>2025</span></li></ul>
  <a class="mail" href="mailto:salejandrolinck@gmail.com">salejandrolinck@gmail.com</a></div>`}
+function press(){nav('press');M.innerHTML=`<div class="about">
+ <p style="margin-bottom:30px"><a href="https://www.forbesargentina.com/negocios/la-guerra-clicks-cambio-publicidad-analisis-datos-n25646" target="_blank" rel="noopener"><b>Forbes Argentina</b><br>“La guerra de los clicks”: advertising and data analysis ↗</a><br><em style="color:var(--dim)">2022</em></p>
+ <p style="margin-bottom:30px"><a href="https://www.iprofesional.com/tecnologia/372302-la-publicidad-se-transforma-con-el-analisis-de-datos" target="_blank" rel="noopener"><b>iProfesional</b><br>“¿Qué cambió en la publicidad con el análisis de datos?” ↗</a><br><em style="color:var(--dim)">2022</em></p>
+ <p style="margin-bottom:30px"><b>LatinSpots</b><br>Interview as Managing Director of IDNTITY</p>
+ <p style="margin-bottom:30px"><b>IAE Business School</b><br>Talk: How AI is transforming marketing and advertising<br><em style="color:var(--dim)">2024</em></p>
+ </div>`}
 function route(){window.onscroll=null;const h=location.hash.replace(/^#\/?/,'');scrollTo(0,0);
- if(h.startsWith('p/'))proj(h.slice(2));else if(h==='about')about();else if(h.startsWith('v/'))vproj(h.slice(2));else if(h==='visual'||h==='art'||h==='formas')visual();else home()}
+ if(h.startsWith('p/'))proj(h.slice(2));else if(h==='about')about();else if(h==='press')press();else if(h.startsWith('v/'))vproj(h.slice(2));else if(h==='visual'||h==='art'||h==='formas')visual();else home()}
 addEventListener('hashchange',route);route();
 }
 </script>
