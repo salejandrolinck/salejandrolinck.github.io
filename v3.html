@@ -29,6 +29,8 @@ main{margin-left:250px;padding:43px 43px 80px 0;min-height:100vh}
 .tile img,.tile video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .tile span{position:absolute;left:22px;bottom:16px;right:16px;color:#fff;font-size:clamp(24px,2.6vw,40px);line-height:1;opacity:0;transition:opacity .25s;text-shadow:0 1px 18px rgba(0,0,0,.35)}
 .tile:hover span{opacity:1}
+.tile img,.tile video{transition:filter .35s}
+.tile:hover img,.tile:hover video,.tile.bw img,.tile.bw video{filter:grayscale(1) contrast(1.08)}
 .tile::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(0,0,0,.35));opacity:0;transition:opacity .25s}
 .tile:hover::after{opacity:1}
 /* project */
@@ -109,7 +111,8 @@ function nav(active){
  <a href="#/about" class="${active==='about'?'on':''}">About</a>`}
 function home(){nav('work');
  M.innerHTML=`<div class="grid">${C.filter(c=>c.bg&&(c.bg.mp4||c.bg.img)).map(c=>`<a class="tile" href="#/p/${c.s}">${c.bg.mp4?`<video src="${c.bg.mp4}" poster="${c.bg.img||''}" muted loop playsinline autoplay preload="metadata"></video>`:`<img src="${c.bg.img}" alt="${c.t}">`}<span>${c.t}</span></a>`).join('')}</div>`;
- M.querySelectorAll('video').forEach(v=>v.play().catch(()=>{}))}
+ M.querySelectorAll('video').forEach(v=>v.play().catch(()=>{}));
+ if(matchMedia('(hover:none)').matches){const T=[...M.querySelectorAll('.tile')];const pick=()=>{const y=innerHeight/2;let b=null,d=1e9;T.forEach(t=>{const r=t.getBoundingClientRect(),k=Math.abs(r.top+r.height/2-y);if(k<d){d=k;b=t}});T.forEach(t=>t.classList.toggle('bw',t===b))};window.onscroll=()=>requestAnimationFrame(pick);pick()}}
 function stage(x,t){
  if(x.yt)return `<button data-yt="${x.yt}" aria-label="Play ${t}"><img src="work/t/${x.yt}-1.jpg" alt=""><i></i></button>`;
  if(x.mp4)return `<button data-mp4="${x.mp4}" aria-label="Play ${t}"><img src="${x.poster}" alt=""${x.vert?' style="object-fit:contain"':''}><i></i></button>`;
@@ -142,7 +145,7 @@ function about(){nav('about');M.innerHTML=`<div class="about">
  <h3>Awards</h3><ul><li>FePI Bronze, UNICEF “Alimentos imposibles” <span>2024</span></li><li>Obrar and FePI Bronze, edding <span>2020</span></li><li>FePI Silver, Moto Guzzi <span>2020</span></li><li>Diente Mention, VEA <span>2021</span></li></ul>
  <h3>Education &amp; teaching</h3><ul><li>MBA, IAE Business School</li><li>Degree in Advertising, Universidad de Palermo</li><li>Lecturer, Advertising Campaigns II, Universidad de Palermo <span>2025</span></li></ul>
  <a class="mail" href="mailto:salejandrolinck@gmail.com">salejandrolinck@gmail.com</a></div>`}
-function route(){const h=location.hash.replace(/^#\/?/,'');scrollTo(0,0);
+function route(){window.onscroll=null;const h=location.hash.replace(/^#\/?/,'');scrollTo(0,0);
  if(h.startsWith('p/'))proj(h.slice(2));else if(h==='about')about();else if(h.startsWith('v/'))vproj(h.slice(2));else if(h==='visual'||h==='art'||h==='formas')visual();else home()}
 addEventListener('hashchange',route);route();
 }
