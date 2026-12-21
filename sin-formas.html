@@ -651,8 +651,8 @@ const LIFE=650;
  pts=pts.filter(p=>now-p.t<LIFE);
  g.lineCap='round';g.lineJoin='round';
  for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i],k=1-(now-b.t)/LIFE;
-  g.strokeStyle=`rgba(255,255,255,${(k*k*.9).toFixed(3)})`;g.lineWidth=1+k*5;g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.stroke()}
- if(seen){g.fillStyle='#fff';g.beginPath();g.arc(mx,my,5,0,Math.PI*2);g.fill()}
+  g.strokeStyle=`rgba(255,255,255,${(k*k*.9).toFixed(3)})`;g.lineWidth=.8+k*3.2;g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.stroke()}
+ if(seen){g.fillStyle='#fff';g.beginPath();g.arc(mx,my,3.5,0,Math.PI*2);g.fill()}
  requestAnimationFrame(draw)})(performance.now());
 })();
 </script>
