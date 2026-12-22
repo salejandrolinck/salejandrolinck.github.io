@@ -22,6 +22,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;backgroun
 .cm{position:relative;padding:3px 8px;margin:-3px -8px;border-radius:4px;transition:background .2s,color .2s;white-space:nowrap}
 .cm .k{display:inline-block}
 .cm:hover,.cm.ok{background:#fff;color:#000}
+.snd{display:flex;align-items:center;gap:6px;opacity:.45;transition:opacity .2s}.snd.on{opacity:1}.snd:not(.on) .w{opacity:0}
 #toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);z-index:60;background:#fff;color:#000;padding:8px 14px;border-radius:4px;opacity:0;transition:.25s;pointer-events:none}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 /* hero */
@@ -99,7 +100,7 @@ a.item:hover b{text-decoration:underline}
 <header class="hd">
  <p>Sebastián Linck<br>Creative director</p>
  <p>Films, campaigns and brands<br><br>Twenty years making images<br>for brands, and for no one.</p>
- <span class="hdr"><span id="clk">Buenos Aires</span><button class="cm" data-copy>Email me</button></span>
+ <span class="hdr"><button class="snd" id="snd" aria-label="Toggle sound"><svg viewBox="0 0 16 15" width="14" height="13"><path d="M2 5.25h2.4L8 2.5v10L4.4 9.75H2z" fill="currentColor"/><path class="w" d="M10.5 5c.8.7.8 4.3 0 5M12.5 3.2c1.8 1.6 1.8 7 0 8.6" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></button><span id="clk">Buenos Aires</span><button class="cm" data-copy>Email me</button></span>
 </header>
 
 <section class="hero" id="top">
@@ -198,13 +199,28 @@ const $=id=>document.getElementById(id);
  (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{size();hero.classList.add('gl');frame()});
  let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(size,200)})})();
 
+
+/* UI sounds: tiny synthesized ticks (Web Audio), toggle remembered */
+const SND=(()=>{let ctx=null,bus=null,on=true,ready=false,last=0;try{on=localStorage.getItem('snd')!=='0'}catch(e){}
+ const btn=$('snd');btn.classList.toggle('on',on);
+ const init=()=>{if(ctx)return;const A=window.AudioContext||window.webkitAudioContext;if(!A)return;ctx=new A();bus=ctx.createGain();bus.gain.value=on?1:0;bus.connect(ctx.destination);ready=true};
+ addEventListener('pointerdown',()=>{init();ctx&&ctx.resume()},{passive:true});addEventListener('keydown',()=>{init();ctx&&ctx.resume()});
+ function tick(f=3600,v=.07,d=.012){if(!ready||!on||ctx.state!=='running')return;const n=ctx.currentTime;if(n-last<.035)return;last=n;
+  const len=Math.ceil(ctx.sampleRate*d),b=ctx.createBuffer(1,len,ctx.sampleRate),ch=b.getChannelData(0);for(let i=0;i<len;i++)ch[i]=(Math.random()*2-1)*Math.pow(1-i/len,3);
+  const s=ctx.createBufferSource();s.buffer=b;const bp=ctx.createBiquadFilter();bp.type='bandpass';bp.frequency.value=f;bp.Q.value=4;const g=ctx.createGain();g.gain.value=v;s.connect(bp).connect(g).connect(bus);s.start(n)}
+ function blip(){if(!ready||!on)return;const n=ctx.currentTime,o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.setValueAtTime(880,n);o.frequency.exponentialRampToValueAtTime(1760,n+.06);g.gain.setValueAtTime(0,n);g.gain.linearRampToValueAtTime(.06,n+.005);g.gain.exponentialRampToValueAtTime(.0001,n+.16);o.connect(g).connect(bus);o.start(n);o.stop(n+.18)}
+ btn.addEventListener('click',()=>{init();on=!on;try{localStorage.setItem('snd',on?'1':'0')}catch(e){}btn.classList.toggle('on',on);if(bus)bus.gain.setTargetAtTime(on?1:0,ctx.currentTime,.02);if(on){ctx.resume();setTimeout(blip,30)}});
+ /* hover ticks on anything clickable */
+ document.addEventListener('pointerover',e=>{const el=e.target.closest('a,button,.item');if(!el||el.contains(e.relatedTarget))return;tick(3400+Math.random()*500)});
+ document.addEventListener('click',e=>{if(e.target.closest('a,button:not(#snd)'))tick(2200,.11,.02)});
+ return{tick,blip}})();
 /* copy email + local clock */
 (()=>{const M='salejandrolinck@gmail.com',T=$('toast');let tt;
  document.querySelectorAll('[data-copy]').forEach(b=>{const lab=b.textContent;
   if(b.classList.contains('cm')){b.onmouseenter=()=>{if(!b.classList.contains('ok'))b.textContent='Copy email'};b.onmouseleave=()=>{if(!b.classList.contains('ok'))b.textContent=lab}}
   b.onclick=async()=>{let ok=false;try{await navigator.clipboard.writeText(M);ok=true}catch(e){const t=document.createElement('textarea');t.value=M;document.body.appendChild(t);t.select();try{ok=document.execCommand('copy')}catch(_){}t.remove()}
    if(!ok){location.href='mailto:'+M;return}
-   T.textContent='Email copied — '+M;T.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>T.classList.remove('on'),1800);
+   T.textContent='Email copied — '+M;SND.blip();T.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>T.classList.remove('on'),1800);
    if(b.classList.contains('cm')){b.classList.add('ok');b.textContent='Copied';setTimeout(()=>{b.classList.remove('ok');b.textContent=lab},1600)}}});
  const c=$('clk'),f=new Intl.DateTimeFormat('en-GB',{timeZone:'America/Argentina/Buenos_Aires',hour:'2-digit',minute:'2-digit'});
  const tick=()=>{c.textContent='Buenos Aires '+f.format(new Date())};tick();setInterval(tick,15000)})();
@@ -216,6 +232,7 @@ P.innerHTML=C.map((c,k)=>`<section class="proj"><${c.bg.mp4?`video data-src="${c
  <div class="bar"><span><b>Project</b>${c.t}</span>${c.awards?`<span><b>Awards</b>${c.awards}</span>`:''}<span><b>Year</b>${c.year}</span>${c.agency?`<span><b>Agency</b>${c.agency}</span>`:''}${c.role?`<span><b>Role</b>${c.role}</span>`:''}${(c.m||[]).length?`<button class="go" data-k="${k}">Watch</button>`:''}</div></section>`).join('');
 const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{})}else v.pause()}),{rootMargin:'200px'});
 P.querySelectorAll('video').forEach(v=>io.observe(v));
+const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&typeof SND!=='undefined')SND.tick(1800,.09,.03)}),{threshold:.5});P.querySelectorAll('.proj').forEach(p=>io2.observe(p));
 /* visual projects */
 const VP=[
  {t:'Formas',m:'Painting · drawing · collage',p:'A long study of form, and of no-form, and of colour: organic shapes that moved from sketchbooks to canvases, markers on paper and cut-outs.',imgs:SER.slice(0,6).map(([f])=>`formas/thumbs/${f}.jpg`)},
