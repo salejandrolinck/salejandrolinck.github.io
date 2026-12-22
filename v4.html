@@ -268,7 +268,7 @@ $('vlist').innerHTML=VP.map((v,i)=>`<div class="item"><span>/0${i+1}</span><span
 /* lightbox for visual projects */
 (()=>{const L=$('lb'),I=$('lbI'),C=$('lbC');let set=null,k=0;
  const show=()=>{const x=set.imgs[k];I.src=x.b;I.alt=set.t;C.textContent=`${set.t} — ${x.n||''}  ${k+1}/${set.imgs.length}`};
- $('vlist').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;set=VP[+b.dataset.v];k=+b.dataset.i;show();L.classList.add('on');document.body.style.overflow='hidden'});
+ $('vlist').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;set=VP[+b.dataset.v];k=+b.dataset.i;show();if(matchMedia('(hover:hover)').matches){$('lbK').style.transform=`translate(${e.clientX}px,${e.clientY}px)`;$('lbK').classList.remove('hide')}L.classList.add('on');document.body.style.overflow='hidden'});
  const close=()=>{L.classList.remove('on');I.removeAttribute('src');document.body.style.overflow=''};
  const step=d=>{k=(k+d+set.imgs.length)%set.imgs.length;show()};
  $('lbP').onclick=()=>step(-1);$('lbN').onclick=()=>step(1);
