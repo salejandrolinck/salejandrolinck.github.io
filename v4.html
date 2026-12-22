@@ -79,6 +79,16 @@ section{position:relative}
 .item .th{width:160px;aspect-ratio:16/10;object-fit:cover;filter:grayscale(1);transition:filter .3s}
 .item:hover .th{filter:none}
 a.item:hover b{text-decoration:underline}
+.prow{position:relative;display:grid;grid-template-columns:60px 1fr 380px 70px 70px;gap:20px;align-items:center;padding:22px 18px;border-top:1px solid rgba(255,255,255,.14);overflow:hidden;transition:color .25s}
+.prow:last-child{border-bottom:1px solid rgba(255,255,255,.14)}
+.prow::before{content:"";position:absolute;inset:0;background:#fff;transform:scaleY(0);transform-origin:bottom;transition:transform .35s cubic-bezier(.7,0,.2,1);z-index:-1}
+.prow:hover{color:#000}.prow:hover::before{transform:scaleY(1);transform-origin:top}
+.prow .po{font:800 clamp(34px,6vw,104px)/.86 "Inter Tight",sans-serif;letter-spacing:-.045em;filter:url(#rough);transition:transform .35s cubic-bezier(.7,0,.2,1)}
+.prow:hover .po{transform:translateX(14px)}
+.prow .pt{text-transform:none;font-weight:500;font-size:15px;line-height:1.25;color:var(--dim);transition:color .25s}.prow:hover .pt{color:#000}
+.prow .py{text-align:right}.prow .pa{text-align:right;opacity:0;transform:translateX(-8px);transition:.3s}.prow:hover .pa{opacity:1;transform:none}
+#plist{isolation:isolate}
+@media (max-width:820px){.prow{grid-template-columns:1fr auto;gap:8px 12px;padding:18px}.prow .pn,.prow .pa{display:none}.prow .po{grid-column:1/-1}.prow .pt{grid-column:1}.prow .py{grid-column:2;align-self:end}}
 .gal{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.gal button{padding:0;cursor:zoom-in}.gal img{height:120px;width:auto;display:block;filter:grayscale(1);transition:filter .25s}.gal button:hover img{filter:none}
 #lb{position:fixed;inset:0;z-index:55;background:rgba(0,0,0,.96);display:none;align-items:center;justify-content:center}#lb.on{display:flex}
 #lbI{max-width:calc(100vw - 140px);max-height:calc(100vh - 110px);object-fit:contain}
@@ -282,7 +292,7 @@ const PR=[['Forbes Argentina','“La guerra de los clicks”: advertising and da
  ['iProfesional','“¿Qué cambió en la publicidad con el análisis de datos?”','2022','https://www.iprofesional.com/tecnologia/372302-la-publicidad-se-transforma-con-el-analisis-de-datos','https://resizer.iproimg.com/unsafe/1280x720/assets.iprofesional.com/assets/jpg/2022/03/533181_landscape.jpg'],
  ['LatinSpots','“Nunca antes en la historia se miró tanto a Latam”','','https://www.latinspots.com/noticia/sebastin-linck-de-idntity-nunca-antes-en-la-historia-se-mir-tanto-a-latam/63721','https://static.latinspots.com/notas/nota_63721.jpg'],
  ['IAE Business School','“¿Cómo la IA está transformando el Marketing y la Publicidad?”','2024','https://www.iae.edu.ar/2024/11/como-la-ia-esta-transformando-el-marketing-y-la-publicidad/','work/img/iae-panel.jpg']];
-$('plist').innerHTML=PR.map(([o,t,y,h,img])=>`<a class="item" href="${h}" target="_blank" rel="noopener"><span>${y||'—'}</span><span><b>${o}</b></span><p>${t}</p><img class="th" src="${img}" alt="${o}" referrerpolicy="no-referrer" loading="lazy"></a>`).join('');
+$('plist').innerHTML=PR.map(([o,t,y,h],i)=>`<a class="prow" href="${h}" target="_blank" rel="noopener"><span class="pn">/${String(i+1).padStart(2,'0')}</span><span class="po">${o}</span><span class="pt">${t}</span><span class="py">${y||''}</span><span class="pa">Read ↗</span></a>`).join('');
 /* player */
 let cur=null;
 function show(j){const x=cur.m[j],S=$('plS');$('plT').textContent=`${cur.client} — ${x.n}`;
