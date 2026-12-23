@@ -20,6 +20,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;backgroun
 .hd p{max-width:300px}
 .hd .home:hover{opacity:.6}
 .nv4{display:flex;gap:22px;flex-wrap:wrap}.nv4 a{opacity:.55;transition:opacity .2s}.nv4 a:hover,.nv4 a.on{opacity:1}
+.list.tl{padding-bottom:6vh}
 .page{display:none}.page.on{display:block}
 body:not(.r-home) .hero{display:none}
 body:not(.r-home) .page.on{padding-top:90px}
@@ -144,7 +145,7 @@ a.item:hover b{text-decoration:underline}
 
 <header class="hd">
  <a class="home" href="#/">Sebastián Linck<br>Creative director</a>
- <nav class="nv4"><a href="#/" data-r="home">Work</a><a href="#/visual" data-r="visual">Visual projects</a><a href="#/press" data-r="press">Press</a><a href="#/about" data-r="about">About</a></nav>
+ <nav class="nv4"><a href="#/" data-r="home">Work</a><a href="#/tech" data-r="tech">Tech projects</a><a href="#/visual" data-r="visual">Visual projects</a><a href="#/press" data-r="press">Press</a><a href="#/about" data-r="about">About</a></nav>
  <span class="hdr"><button class="snd" id="snd" aria-label="Toggle sound"><svg viewBox="0 0 16 15" width="14" height="13"><path d="M2 5.25h2.4L8 2.5v10L4.4 9.75H2z" fill="currentColor"/><path class="w" d="M10.5 5c.8.7.8 4.3 0 5M12.5 3.2c1.8 1.6 1.8 7 0 8.6" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></button><span id="clk">Buenos Aires</span><button class="cm" data-copy>Email me</button></span>
 </header>
 
@@ -171,6 +172,7 @@ a.item:hover b{text-decoration:underline}
 
 <div class="page" id="pg-home"><div id="projects"></div></div>
 
+<div class="page" id="pg-tech"><section class="list tl"><h4>TECH PROJECTS</h4></section><div id="tprojects"></div></div>
 <div class="page" id="pg-visual"><section class="list" id="visual"><h4>VISUAL PROJECTS</h4><div id="vlist"></div></section></div>
 <div class="page" id="pg-press"><section class="list" id="press"><h4>PRESS</h4><div id="plist"></div></section></div>
 
@@ -283,10 +285,12 @@ const SND=(()=>{let ctx=null,bus=null,on=true,ready=false,last=0;try{on=localSto
 (()=>{const v=$('reelv'),L=C.filter(c=>c.bg.mp4).map(c=>c.bg.mp4);let i=0;const nx=()=>{v.src=L[i%L.length];i++;v.play().catch(()=>{})};v.onended=nx;v.addEventListener('timeupdate',()=>{if(v.currentTime>4.6)nx()});nx()})();
 /* projects */
 const P=$('projects');
-P.innerHTML=C.map((c,k)=>`<section class="proj"><${c.bg.mp4?`video data-src="${c.bg.mp4}" poster="${c.bg.img||''}" muted loop playsinline preload="none"></video`:`img class="bg" loading="lazy" src="${c.bg.img}" alt="${c.t}"`}><img class="sw" alt=""><h3>${(c.client||c.t).toUpperCase()}</h3>${(TH[c.t]||[]).length>1?`<div class="strip">${TH[c.t].map(([f,j])=>`<button data-k="${k}" data-j="${j}" data-src="${f}" aria-label="${c.t}"><img loading="lazy" src="${f}" alt=""></button>`).join('')}</div>`:''}
- <div class="bar"><span><b>${c.kind||'Project'}</b>${c.t}</span>${c.awards?`<span><b>Awards</b>${c.awards}</span>`:''}${c.year?`<span><b>Year</b>${c.year}</span>`:''}${c.agency?`<span><b>${c.kind?'Scope':'Agency'}</b>${c.agency}</span>`:''}${c.role?`<span><b>Role</b>${c.role}</span>`:''}${(c.m||[]).length?`<button class="go" data-k="${k}">Watch</button>`:''}${c.url?`<a class="go" href="${c.url}" target="_blank" rel="noopener">Visit ↗</a>`:''}</div></section>`).join('');
+const card=(c,k)=>`<section class="proj"><${c.bg.mp4?`video data-src="${c.bg.mp4}" poster="${c.bg.img||''}" muted loop playsinline preload="none"></video`:`img class="bg" loading="lazy" src="${c.bg.img}" alt="${c.t}"`}><img class="sw" alt=""><h3>${(c.client||c.t).toUpperCase()}</h3>${(TH[c.t]||[]).length>1?`<div class="strip">${TH[c.t].map(([f,j])=>`<button data-k="${k}" data-j="${j}" data-src="${f}" aria-label="${c.t}"><img loading="lazy" src="${f}" alt=""></button>`).join('')}</div>`:''}
+ <div class="bar"><span><b>${c.kind||'Project'}</b>${c.t}</span>${c.awards?`<span><b>Awards</b>${c.awards}</span>`:''}${c.year?`<span><b>Year</b>${c.year}</span>`:''}${c.agency?`<span><b>${c.kind?'Scope':'Agency'}</b>${c.agency}</span>`:''}${c.role?`<span><b>Role</b>${c.role}</span>`:''}${(c.m||[]).length?`<button class="go" data-k="${k}">Watch</button>`:''}${c.url?`<a class="go" href="${c.url}" target="_blank" rel="noopener">Visit ↗</a>`:''}</div></section>`;
+P.innerHTML=C.map((c,k)=>c.kind?'':card(c,k)).join('');
+$('tprojects').innerHTML=C.map((c,k)=>c.kind?card(c,k):'').join('');
 const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{})}else v.pause()}),{rootMargin:'200px'});
-P.querySelectorAll('video').forEach(v=>io.observe(v));
+document.querySelectorAll('#projects video,#tprojects video').forEach(v=>io.observe(v));
 /* visual projects */
 const VP=[
  {t:'Formas',m:'Painting · drawing · collage',p:'A long study of form, and of no-form, and of colour: organic shapes that moved from sketchbooks to canvases, markers on paper and cut-outs.',imgs:SER.map(([f,n])=>({s:`formas/thumbs/${f}.jpg`,b:`formas/${f}.jpg`,n}))},
@@ -316,9 +320,11 @@ let cur=null;
 function show(j){const x=cur.m[j],S=$('plS');$('plT').textContent=`${cur.client} — ${x.n}`;
  S.innerHTML=x.yt?`<iframe src="https://www.youtube.com/embed/${x.yt}?autoplay=1&rel=0&playsinline=1&origin=${encodeURIComponent(location.origin)}" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; fullscreen" allowfullscreen title="${x.n}"></iframe>`:x.mp4?`<video src="${x.mp4}" controls autoplay playsinline></video>`:`<img src="${x.img}" alt="${x.n}">`;
  $('plN').innerHTML=cur.m.length>1?cur.m.map((y,k)=>`<button data-j="${k}" class="${k===j?'on':''}">${String(k+1).padStart(2,'0')} ${y.n}</button>`).join(''):''}
+[P,$('tprojects')].forEach(P=>{
 P.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;cur=C[+b.dataset.k];$('pl').classList.add('on');document.body.style.overflow='hidden';show(+(b.dataset.j||0))});
 P.addEventListener('pointerover',e=>{const b=e.target.closest('.strip button');if(!b)return;const sw=b.closest('.proj').querySelector('.sw');sw.src=b.dataset.src;sw.classList.add('on')});
 P.addEventListener('pointerout',e=>{const b=e.target.closest('.strip');if(b&&!b.contains(e.relatedTarget))b.closest('.proj').querySelector('.sw').classList.remove('on')});
+});
 $('plN').onclick=e=>{const b=e.target.closest('[data-j]');if(b)show(+b.dataset.j)};
 const close=()=>{$('pl').classList.remove('on');$('plS').innerHTML='';document.body.style.overflow=''};
 $('plX').onclick=close;addEventListener('keydown',e=>{if(e.key==='Escape')close()});
