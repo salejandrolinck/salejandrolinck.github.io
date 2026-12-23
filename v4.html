@@ -63,6 +63,7 @@ section{position:relative}
 .recog td{padding:3px 0;vertical-align:top}.recog tr:first-child td{padding-top:0}.recog td:last-child{text-align:right;color:var(--dim);white-space:nowrap;padding-left:24px}
 /* projects */
 .proj{position:relative;height:100vh;min-height:520px;overflow:hidden;border-top:1px solid rgba(255,255,255,.08)}
+.proj .ytbg{position:absolute;inset:0;overflow:hidden;pointer-events:none}.proj .ytbg iframe{position:absolute;top:50%;left:50%;width:177.78vh;height:56.25vw;min-width:100%;min-height:100%;transform:translate(-50%,-50%) scale(1.15);border:0;opacity:0;transition:opacity .8s}.proj .ytbg iframe.ok{opacity:1}
 .proj video,.proj img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .proj::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,0) 40%,rgba(0,0,0,.55));pointer-events:none}
 .proj h3{position:absolute;left:14px;top:96px;z-index:2;font:800 clamp(56px,11vw,200px)/.82 "Inter Tight",sans-serif;letter-spacing:-.045em;color:#fff;filter:url(#rough);max-width:96vw}
@@ -189,7 +190,7 @@ a.item:hover b{text-decoration:underline}
 <script>
 {
 const CAMP=[
- {t:'Un mundo financiero más simple',client:'ANK',agency:'Ogilvy',role:'Brand Director',bg:{img:'https://i.ytimg.com/vi/BXOxQHPQz1g/maxresdefault.jpg'},m:[{yt:'BXOxQHPQz1g',n:'Film'}]},
+ {t:'Un mundo financiero más simple',client:'ANK',agency:'Ogilvy',role:'Brand Director',bg:{yt:'BXOxQHPQz1g',img:'https://i.ytimg.com/vi/BXOxQHPQz1g/maxresdefault.jpg'},m:[{yt:'BXOxQHPQz1g',n:'Film'}]},
  {t:'Semana del Descanso',sub:'Integral campaign for a cyber-week style shopping event',client:'Semana del Descanso',agency:'Los Bravos',role:'General Direction',year:'2026',bg:{mp4:'work/v/influencer.mp4',img:'work/v/influencer.jpg'},m:[{mp4:'work/v/influencer.mp4',poster:'work/v/influencer.jpg',n:'Influencer film',vert:1}]},
  {t:'La promo con más pique',client:'Spinit',agency:'Los Bravos',role:'General Direction',year:'2026',bg:{mp4:'work/reel/spinit-a.mp4',img:'work/reel/spinit-a.jpg'},m:[{mp4:'work/v/spinit.mp4',poster:'work/v/spinit.jpg',n:'Film'}]},
  {t:'#PasoAPaso',client:'Mister Trapo',agency:'Los Bravos',role:'General Direction · Creative Direction',year:'2025',bg:{mp4:'work/yt/Ku0QuOTHZ5Y.mp4',img:'work/yt/Ku0QuOTHZ5Y.jpg'},m:[{yt:'_P2Fwu38dRQ',n:'Cómo limpiar los pisos'},{yt:'9BNy9-sDo_g',n:'Cómo limpiar los vidrios'},{yt:'Ku0QuOTHZ5Y',n:'Cómo limpiar el horno'},{yt:'pZD2Byh49QA',n:'Cómo limpiar la pantalla del celular'},{img:'work/img/mister-trapo-pack.jpg',n:'Packaging master',fit:1},{img:'work/img/mister-mop.jpg',n:'Packaging · Mister Mop & Mister Kit'}]},
@@ -286,12 +287,16 @@ const SND=(()=>{let ctx=null,bus=null,on=true,ready=false,last=0;try{on=localSto
 (()=>{const v=$('reelv'),L=C.filter(c=>c.bg.mp4).map(c=>c.bg.mp4);let i=0;const nx=()=>{v.src=L[i%L.length];i++;v.play().catch(()=>{})};v.onended=nx;v.addEventListener('timeupdate',()=>{if(v.currentTime>4.6)nx()});nx()})();
 /* projects */
 const P=$('projects');
-const card=(c,k)=>`<section class="proj"><${c.bg.mp4?`video data-src="${c.bg.mp4}" poster="${c.bg.img||''}" muted loop playsinline preload="none"></video`:`img class="bg" loading="lazy" src="${c.bg.img}" alt="${c.t}"`}><img class="sw" alt=""><h3>${(c.client||c.t).toUpperCase()}</h3>${(TH[c.t]||[]).length>1?`<div class="strip">${TH[c.t].map(([f,j])=>`<button data-k="${k}" data-j="${j}" data-src="${f}" aria-label="${c.t}"><img loading="lazy" src="${f}" alt=""></button>`).join('')}</div>`:''}
+const card=(c,k)=>`<section class="proj">${c.bg.yt?`<img class="bg" src="${c.bg.img}" alt=""><div class="ytbg" data-yt="${c.bg.yt}"></div>`:''}<${c.bg.yt?'i hidden></i':c.bg.mp4?`video data-src="${c.bg.mp4}" poster="${c.bg.img||''}" muted loop playsinline preload="none"></video`:`img class="bg" loading="lazy" src="${c.bg.img}" alt="${c.t}"`}><img class="sw" alt=""><h3>${(c.client||c.t).toUpperCase()}</h3>${(TH[c.t]||[]).length>1?`<div class="strip">${TH[c.t].map(([f,j])=>`<button data-k="${k}" data-j="${j}" data-src="${f}" aria-label="${c.t}"><img loading="lazy" src="${f}" alt=""></button>`).join('')}</div>`:''}
  <div class="bar"><span><b>${c.kind||'Project'}</b>${c.t}</span>${c.awards?`<span><b>Awards</b>${c.awards}</span>`:''}${c.year?`<span><b>Year</b>${c.year}</span>`:''}${c.agency?`<span><b>${c.kind?'Scope':'Agency'}</b>${c.agency}</span>`:''}${c.role?`<span><b>Role</b>${c.role}</span>`:''}${(c.m||[]).length?`<button class="go" data-k="${k}">Watch</button>`:''}${c.url?`<a class="go" href="${c.url}" target="_blank" rel="noopener">Visit ↗</a>`:''}</div></section>`;
 P.innerHTML=C.map((c,k)=>c.kind?'':card(c,k)).join('');
 $('tprojects').innerHTML=C.map((c,k)=>c.kind?card(c,k):'').join('');
 const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{})}else v.pause()}),{rootMargin:'200px'});
 document.querySelectorAll('#projects video,#tprojects video').forEach(v=>io.observe(v));
+/* youtube background loops (muted, no UI) */
+const ytio=new IntersectionObserver(es=>es.forEach(e=>{const d=e.target;if(e.isIntersecting&&!d.firstChild){const id=d.dataset.yt;const f=document.createElement('iframe');f.allow='autoplay; encrypted-media';f.tabIndex=-1;f.title='';f.src=`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&loop=1&playlist=${id}&controls=0&modestbranding=1&playsinline=1&rel=0&iv_load_policy=3&disablekb=1&start=3`;f.onload=()=>setTimeout(()=>f.classList.add('ok'),1200);d.appendChild(f)}}),{rootMargin:'300px'});
+document.querySelectorAll('.ytbg').forEach(d=>ytio.observe(d));
+
 /* visual projects */
 const VP=[
  {t:'Formas',m:'Painting · drawing · collage',p:'A long study of form, and of no-form, and of colour: organic shapes that moved from sketchbooks to canvases, markers on paper and cut-outs.',imgs:SER.map(([f,n])=>({s:`formas/thumbs/${f}.jpg`,b:`formas/${f}.jpg`,n}))},
