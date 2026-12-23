@@ -150,6 +150,11 @@ html.snap #pg-tech .tl{scroll-snap-align:start}
 .hero .word,.hero #hw{transition:transform .5s cubic-bezier(.2,.9,.2,1)}
 .hero.pull .word,.hero.pull #hw{transition:none}
 .hero .sc{transition:opacity .3s}
+#heroq{position:absolute;left:0;right:0;top:calc(50% + min(15vw,300px));text-align:center;font:800 clamp(18px,2.4vw,34px)/1 "Inter Tight",sans-serif;letter-spacing:-.02em;opacity:0;transform:translateY(10px);pointer-events:none}
+#heroq.on{animation:hq 1.5s cubic-bezier(.2,.9,.2,1) forwards}
+@keyframes hq{0%{opacity:0;transform:translateY(10px)}12%{opacity:1;transform:none}75%{opacity:1}100%{opacity:0;transform:translateY(-6px)}}
+.hero.shake #hw,.hero.shake .word{animation:hs .35s}
+@keyframes hs{20%{translate:-10px 0}40%{translate:8px 0}60%{translate:-5px 0}80%{translate:3px 0}}
 </style>
 </head>
 <body>
@@ -164,7 +169,7 @@ html.snap #pg-tech .tl{scroll-snap-align:start}
 <section class="hero" id="top">
  <canvas id="fog"></canvas><div class="grain" id="grain"></div>
  <canvas id="hw" aria-label="LINCK"></canvas><div class="word" id="wfb">LINCK</div>
- <span class="sc">(Scroll)</span><span class="no">/01</span>
+ <span class="sc">(Scroll)</span><span id="heroq" aria-live="polite"></span><span class="no">/01</span>
 </section>
 
 <div class="page" id="pg-about"><section class="state"><div class="pin"><h2>Creative director with twenty years making campaigns, films and brands across Argentina, Latin America and the United States. Today I run my own studio, Los Bravos, and keep a personal practice between painting, photography and code.</h2></div></section>
@@ -358,20 +363,23 @@ $('plX').onclick=close;addEventListener('keydown',e=>{if(e.key==='Escape')close(
   const b=box.getBoundingClientRect();const q=Math.min(1,Math.max(0,(vh-b.top)/(vh*.75)));box.style.setProperty('--ci',(14*(1-q)).toFixed(2)+'%');box.style.setProperty('--cs',(.94+.06*q).toFixed(3))};
  addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(upd)},{passive:true});addEventListener('hashchange',()=>setTimeout(upd,50));upd()})();
 
-/* hero resists: you have to push to leave it */
-(()=>{const H=document.querySelector('.hero'),cv=$('hw'),wd=$('wfb'),sc=H.querySelector('.sc');let acc=0,t=null,leaving=false;
+/* hero resists: three pushes, each one answers back */
+(()=>{const H=document.querySelector('.hero'),cv=$('hw'),wd=$('wfb'),sc=H.querySelector('.sc'),Q=$('heroq');
+ const SAY=['Try again','Harder','Okay, okay. Come in'];let step=0,acc=0,t=null,lock=false,leaving=false;
  const atTop=()=>document.body.classList.contains('r-home')&&scrollY<4&&!$('pl').classList.contains('on');
- const show=v=>{const k=Math.min(1,v);const tf=`translateY(${-k*70}px) scaleY(${1+k*.18}) scaleX(${1-k*.04})`;cv.style.transform=tf;wd.style.transform=`translateY(-50%) `+tf;sc.style.opacity=1-k*.8};
- const reset=()=>{H.classList.remove('pull');acc=0;cv.style.transform='';wd.style.transform='';sc.style.opacity=''};
- const leave=()=>{leaving=true;reset();const n=document.querySelector('#projects .proj');scrollTo({top:n?n.offsetTop:innerHeight,behavior:'smooth'});setTimeout(()=>leaving=false,900)};
- const TH=520;
- addEventListener('wheel',e=>{if(leaving||!atTop()||e.deltaY<=0)return;e.preventDefault();H.classList.add('pull');acc+=e.deltaY*.55;show(acc/TH);
-  clearTimeout(t);if(acc>TH){leave();return}t=setTimeout(reset,260)},{passive:false});
- let y0=null,dy=0;const TT=180;
- H.addEventListener('touchstart',e=>{if(!atTop())return;y0=e.touches[0].clientY;dy=0},{passive:true});
- H.addEventListener('touchmove',e=>{if(y0===null)return;dy=y0-e.touches[0].clientY;if(dy<=0){return}e.preventDefault();H.classList.add('pull');show((dy*.6)/TT)},{passive:false});
- H.addEventListener('touchend',()=>{if(y0===null)return;y0=null;if(dy*.6>TT)leave();else reset()});
- addEventListener('keydown',e=>{if(atTop()&&['ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();leave()}})})();
+ const show=v=>{const k=Math.min(1,v);const tf=`translateY(${-k*60}px) scaleY(${1+k*.16}) scaleX(${1-k*.035})`;cv.style.transform=tf;wd.style.transform=`translateY(-50%) `+tf;sc.style.opacity=1-k*.8};
+ const relax=()=>{H.classList.remove('pull');acc=0;cv.style.transform='';wd.style.transform='';sc.style.opacity=''};
+ const say=txt=>{Q.textContent=txt;Q.classList.remove('on');void Q.offsetWidth;Q.classList.add('on');H.classList.remove('shake');void H.offsetWidth;H.classList.add('shake');if(typeof SND!=='undefined')SND.tick(.7,1.4)};
+ const leave=()=>{leaving=true;relax();const n=document.querySelector('#projects .proj');setTimeout(()=>scrollTo({top:n?n.offsetTop:innerHeight,behavior:'smooth'}),550);setTimeout(()=>{leaving=false;step=0;Q.classList.remove('on')},1600)};
+ const push=()=>{relax();lock=true;setTimeout(()=>lock=false,700);say(SAY[step]);step++;if(step>=SAY.length)leave()};
+ const TH=300;
+ addEventListener('wheel',e=>{if(!atTop())return;if(leaving||lock||e.deltaY<=0){if(atTop()&&e.deltaY>0)e.preventDefault();return}e.preventDefault();H.classList.add('pull');acc+=e.deltaY*.55;show(acc/TH);
+  clearTimeout(t);if(acc>TH){push();return}t=setTimeout(relax,240)},{passive:false});
+ let y0=null,dy=0;const TT=110;
+ H.addEventListener('touchstart',e=>{if(!atTop()||leaving)return;y0=e.touches[0].clientY;dy=0},{passive:true});
+ H.addEventListener('touchmove',e=>{if(y0===null)return;dy=y0-e.touches[0].clientY;if(dy<=0)return;e.preventDefault();H.classList.add('pull');show((dy*.6)/TT)},{passive:false});
+ H.addEventListener('touchend',()=>{if(y0===null)return;y0=null;if(dy*.6>TT)push();else relax()});
+ addEventListener('keydown',e=>{if(atTop()&&!leaving&&['ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();push()}})})();
 /* routes: home = hero + campaigns only */
 (()=>{const go=()=>{let r=(location.hash.match(/^#\/(\w+)/)||[])[1]||'home';if(!$('pg-'+r))r='home';
  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id==='pg-'+r));document.body.className='r-'+r;document.documentElement.classList.toggle('snap',r==='home'||r==='tech');
