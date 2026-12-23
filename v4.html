@@ -124,7 +124,7 @@ a.item:hover b{text-decoration:underline}
  .hd{grid-template-columns:1fr auto;row-gap:10px}.nv4{grid-column:1/-1;order:3;gap:16px}
  .row,.item{grid-template-columns:1fr;gap:10px}
  .reel .box{margin-left:0}.reel .lab{position:static;margin-bottom:10px}
- .proj{height:78vh}
+ .proj{height:100svh}
  .proj .bar{flex-wrap:wrap;gap:6px 18px}
  .item .th{width:100%}
  .state{height:240vh}
@@ -139,6 +139,13 @@ a.item:hover b{text-decoration:underline}
 .r-about .recog tr{opacity:0;transform:translateX(-14px);transition:opacity .5s,transform .6s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i)*70ms + 120ms)}
 .r-about .recog.in tr{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.r-about .state h2 .w{color:var(--ink)}.r-about .reel .box{clip-path:none;transform:none}.r-about .rv,.r-about .recog tr{opacity:1;transform:none;transition:none}}
+
+/* full-screen snap, one case at a time */
+html.snap{scroll-snap-type:y mandatory}
+html.snap .hero,html.snap .proj{scroll-snap-align:start;scroll-snap-stop:always}
+html.snap .ft{scroll-snap-align:end}
+html.snap #pg-tech .tl{scroll-snap-align:start}
+.proj{height:100vh;height:100svh}
 </style>
 </head>
 <body>
@@ -348,7 +355,7 @@ $('plX').onclick=close;addEventListener('keydown',e=>{if(e.key==='Escape')close(
  addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(upd)},{passive:true});addEventListener('hashchange',()=>setTimeout(upd,50));upd()})();
 /* routes: home = hero + campaigns only */
 (()=>{const go=()=>{let r=(location.hash.match(/^#\/(\w+)/)||[])[1]||'home';if(!$('pg-'+r))r='home';
- document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id==='pg-'+r));document.body.className='r-'+r;
+ document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id==='pg-'+r));document.body.className='r-'+r;document.documentElement.classList.toggle('snap',r==='home'||r==='tech');
  document.querySelectorAll('.nv4 a').forEach(a=>a.classList.toggle('on',a.dataset.r===r));scrollTo(0,0);
  const rv=$('reelv');if(rv){r==='about'?rv.play().catch(()=>{}):rv.pause()}};addEventListener('hashchange',go);go();
  document.querySelector('.hd .home').addEventListener('click',e=>{if(!location.hash||location.hash==='#/'){e.preventDefault();$('pl').classList.contains('on')&&$('plX').click();scrollTo({top:0,behavior:'smooth'})}})})();
