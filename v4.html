@@ -235,6 +235,18 @@ html.snap #pg-tech .tl{scroll-snap-align:start}
 #vcur img{width:100%;height:100%;object-fit:cover;display:block}
 @media (hover:none){#vcur{display:none}}
 @media (prefers-reduced-motion:reduce){.tp .tm{clip-path:none}.tp .tx>*,#pg-visual .gal button{opacity:1;transform:none}}
+
+/* cursor image trail: everything you pass over piles up */
+#trail{position:fixed;inset:0;z-index:25;pointer-events:none;overflow:hidden}
+#trail img{position:absolute;left:0;top:0;width:var(--w,170px);height:auto;max-height:240px;object-fit:cover;border-radius:2px;box-shadow:0 18px 40px -12px rgba(0,0,0,.75);transform:translate(-50%,-50%) scale(.2) rotate(var(--r));opacity:0;animation:tin .5s cubic-bezier(.2,.9,.25,1.25) forwards}
+#trail img.out{animation:tout .6s cubic-bezier(.6,0,.8,.3) forwards}
+@keyframes tin{to{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(var(--r))}}
+@keyframes tout{from{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(var(--r))}to{opacity:0;transform:translate(-50%,-50%) scale(.6) rotate(var(--r)) translateY(40px)}}
+#tcount{position:fixed;left:0;top:0;z-index:26;pointer-events:none;font:600 11px/1.1 "Inter Tight",sans-serif;text-transform:uppercase;background:#fff;color:#000;padding:5px 8px;border-radius:3px;white-space:nowrap;opacity:0;transition:opacity .25s;font-variant-numeric:tabular-nums}
+#tcount.on{opacity:1}
+#tcount b{display:inline-block;min-width:28px}
+@media (hover:none){#trail,#tcount{display:none}}
+@media (prefers-reduced-motion:reduce){#trail,#tcount{display:none}}
 </style>
 </head>
 <body>
@@ -292,6 +304,7 @@ html.snap #pg-tech .tl{scroll-snap-align:start}
  <div class="wf"><span id="wxy">x 000 · y 000</span><span>Drag me</span></div>
 </div>
 <div id="vcur" aria-hidden="true"><img alt=""></div>
+<div id="trail" aria-hidden="true"></div><div id="tcount" aria-hidden="true"><b>000</b> <span></span></div>
 <div id="toast" role="status">Email copied</div>
 <div id="pl" role="dialog" aria-label="Player"><span class="t" id="plT"></span><button class="x" id="plX">Close</button><div class="stg" id="plS"></div><div class="nv" id="plN"></div></div>
 
@@ -499,6 +512,28 @@ $('plX').onclick=close;addEventListener('keydown',e=>{if(e.key==='Escape')close(
   t.addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY});
   t.addEventListener('pointerleave',()=>{V.classList.remove('on');clearInterval(iv);run=false});
   t.addEventListener('click',()=>{const b=it.querySelector('.gal button');b&&b.click()})})})();
+
+/* image trail + collector */
+(()=>{if(!matchMedia('(hover:hover)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ const T=$('trail'),K=$('tcount'),KB=K.querySelector('b'),KS=K.querySelector('span');
+ /* attach image lists to everything that has pictures */
+ const set=(el,list,name)=>{if(el&&list.length){el.dataset.trail=list.join('|');el.dataset.tn=name}};
+ document.querySelectorAll('#projects .proj,#tprojects .tp').forEach(el=>{const b=el.querySelector('[data-k]');const c=b?C[+b.dataset.k]:null;if(!c)return;const th=(TH[c.t]||[]).map(x=>x[0]);const im=(c.m||[]).filter(x=>x.img).map(x=>x.img);set(el,[...new Set([...th,...im,c.bg.img].filter(Boolean))],c.client||c.t)});
+ document.querySelectorAll('#tprojects .tp').forEach(el=>{if(el.dataset.trail)return;const i=el.querySelector('.tm img');if(i)set(el,[i.getAttribute('src')],el.querySelector('h3').textContent)});
+ document.querySelectorAll('#pg-visual .item').forEach((el,i)=>{const v=VP[i];if(v)set(el,v.imgs.map(x=>x.s),v.t)});
+ document.querySelectorAll('#plist .prow').forEach(el=>{});
+ let lx=null,ly=null,dist=0,n=0,z=1,idx={},live=[],hideT=null;const STEP=95,MAX=9;
+ const spawn=(x,y,el)=>{const L=el.dataset.trail.split('|');const key=el.dataset.tn;idx[key]=((idx[key]??-1)+1)%L.length;
+  const im=new Image();im.src=L[idx[key]];im.style.left=x+'px';im.style.top=y+'px';im.style.zIndex=z++;im.style.setProperty('--r',(Math.random()*16-8).toFixed(1)+'deg');im.style.setProperty('--w',(140+Math.random()*70|0)+'px');T.appendChild(im);live.push(im);
+  if(live.length>MAX){const o=live.shift();o.classList.add('out');setTimeout(()=>o.remove(),600)}
+  n++;KB.textContent=String(n).padStart(3,'0');KS.textContent=key;if(typeof SND!=='undefined'&&n%3===0)SND.tick(1.2,.6)};
+ const clear=()=>{live.forEach((o,i)=>setTimeout(()=>{o.classList.add('out');setTimeout(()=>o.remove(),600)},i*45));live=[];K.classList.remove('on')};
+ addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;K.style.transform=`translate(${e.clientX+18}px,${e.clientY+18}px)`;
+  const el=e.target.closest('[data-trail]');if(!el||e.target.closest('a,button,.strip,#win,.gal,.tm,#pl,#lb')){if(lx!==null){clearTimeout(hideT);hideT=setTimeout(clear,500)}lx=null;return}
+  clearTimeout(hideT);K.classList.add('on');if(lx===null){lx=e.clientX;ly=e.clientY;spawn(lx,ly,el);return}
+  dist+=Math.hypot(e.clientX-lx,e.clientY-ly);lx=e.clientX;ly=e.clientY;if(dist>STEP){dist=0;spawn(lx,ly,el)}
+  hideT=setTimeout(clear,900)});
+ addEventListener('hashchange',clear);document.addEventListener('pointerleave',clear);addEventListener('scroll',()=>{if(live.length){clearTimeout(hideT);hideT=setTimeout(clear,250)}},{passive:true})})();
 /* floating index window: drag with finger or mouse, throw it, it bounces off the edges */
 (()=>{const W=$('win'),B=$('ixB'),bar=$('wbar'),XY=$('wxy');let x=0,y=0,vx=0,vy=0,drag=null,raf=0,open=false;
  const sz=()=>[innerWidth-W.offsetWidth,innerHeight-W.offsetHeight];
