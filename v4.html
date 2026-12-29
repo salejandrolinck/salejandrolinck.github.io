@@ -366,13 +366,13 @@ const $=id=>document.getElementById(id);
  const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;let W,H,C,LW,LH,streaks=[],vis=true;
  const N=26;let sp=[],seg,hx,hy,tx,ty,lastP=0,t=0;
  function size(){const r=hero.getBoundingClientRect();W=cv.width=Math.round(r.width);H=cv.height=Math.round(r.height);C=Math.max(5,Math.round(Math.min(W,H)/95));LW=Math.ceil(W/C);LH=Math.ceil(H/C);lo.width=LW;lo.height=LH;
-  seg=Math.max(1.1,Math.min(LW,LH)/34);if(!sp.length){hx=LW*.55;hy=LH*.5;for(let i=0;i<N;i++)sp.push([hx+i*seg,hy])}tx=hx;ty=hy;
+  seg=Math.max(1.1,Math.min(LW,LH)/34);if(!sp.length){hx=LW*.4;hy=LH*.45;for(let i=0;i<N;i++)sp.push([hx+i*seg,hy])}tx=hx;ty=hy;
   streaks=Array.from({length:Math.round(LH*.9)},()=>({x:Math.random()*LW,y:Math.random()*LH|0,len:3+Math.random()*18,v:.25+Math.random()*1.1,a:.08+Math.random()*.35}))}
  const wid=i=>{const u=i/(N-1);return u<.22?.55+u/.22*.45:u<.86?1-(u-.22)/.64*.82:.18};
  hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();tx=(e.clientX-r.left)/C;ty=(e.clientY-r.top)/C;lastP=performance.now()},{passive:true});
  new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(hero);
  function step(){t+=1/60;
-  if(performance.now()-lastP>2200){tx=LW*(.5+Math.sin(t*.35)*.16);ty=LH*(.5+Math.sin(t*.6)*.18)}
+  if(performance.now()-lastP>2200){tx=LW*(.4+Math.sin(t*.35)*.12);ty=LH*(.5+Math.sin(t*.6)*.18)}
   /* head chases target but always pushes upstream (left) */
   const dx=tx-hx,dy=ty-hy,d=Math.hypot(dx,dy)||1,v=Math.min(d*.06,.9);hx+=dx/d*v-.05;hy+=dy/d*v;hx=Math.max(4,Math.min(LW-4,hx));hy=Math.max(4,Math.min(LH-4,hy));
   sp[0]=[hx,hy];for(let i=1;i<N;i++){const p=sp[i-1],q=sp[i];let ex=q[0]-p[0]+.35,ey=q[1]-p[1];const m=Math.hypot(ex,ey)||1;sp[i]=[p[0]+ex/m*seg,p[1]+ey/m*seg]}
