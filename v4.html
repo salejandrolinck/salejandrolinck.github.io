@@ -405,9 +405,9 @@ const $=id=>document.getElementById(id);
   g.imageSmoothingEnabled=false;g.drawImage(lo,0,0,LW,LH,0,0,LW*C,LH*C);
   /* readout */
   const r=hero.querySelector('.coords');if(r)r.textContent=`X ${String(Math.round(hx*C)).padStart(4,'0')}  Y ${String(Math.round(hy*C)).padStart(4,'0')}  SPEED ${(0.9*60*C/100).toFixed(1)} M/S  HEADING 270°`}
- function loop(){if(vis&&!document.hidden){step();draw()}if(!RM)requestAnimationFrame(loop)}
- size();for(let i=0;i<200;i++)step();draw();loop();
- let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{sp=[];size()},150)})})();
+ function loop(){if(vis&&!document.hidden&&LW>0&&LH>0){step();draw()}if(!RM)requestAnimationFrame(loop)}
+ let ok=false;const init=()=>{const r=hero.getBoundingClientRect();if(r.width<2||r.height<2)return;sp=[];size();if(!ok){ok=true;for(let i=0;i<200;i++)step();loop()}draw()};
+ const hro=new ResizeObserver(()=>init());hro.observe(hero);init()})();
 /* showreel: cycles through project clips */
 (()=>{const v=$('reelv'),L=C.filter(c=>c.bg.mp4).map(c=>c.bg.mp4);let i=0;const nx=()=>{v.src=L[i%L.length];i++;v.play().catch(()=>{})};v.onended=nx;v.addEventListener('timeupdate',()=>{if(v.currentTime>4.6)nx()});nx()})();
 /* projects */
