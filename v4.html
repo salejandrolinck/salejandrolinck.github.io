@@ -267,6 +267,35 @@ html.snap #pg-tech .tl{scroll-snap-align:start}
 #heroq{top:auto;bottom:40%}
 @media (max-width:820px){#wfb{bottom:96px}.hero .coords{display:none}}
 .vl{display:inline-block;margin-top:12px;border-bottom:1px solid currentColor}.vl:hover{opacity:.6}
+
+/* visual projects: index + immersive drag gallery */
+.vx{border-top:1px solid rgba(255,255,255,.14)}
+.vrow{position:relative;display:grid;grid-template-columns:70px minmax(0,1fr) 300px 50px;gap:20px;align-items:center;width:100%;text-align:left;padding:14px 18px;border:0;border-bottom:1px solid rgba(255,255,255,.14);border-radius:0;background:none;transition:opacity .35s,color .3s}
+.vx:hover .vrow{opacity:.22}.vx .vrow:hover{opacity:1}
+.vrow .vt{font:800 clamp(40px,8.4vw,150px)/.86 "Inter Tight",sans-serif;letter-spacing:-.05em;filter:url(#rough);transition:transform .6s cubic-bezier(.2,.8,.2,1),letter-spacing .6s;white-space:nowrap;overflow:hidden;text-overflow:clip}
+.vrow:hover .vt{transform:translateX(24px);letter-spacing:-.02em}
+.vrow .vm{color:var(--dim)}.vrow .vc{text-align:right;color:var(--dim);font-variant-numeric:tabular-nums}
+.vrow::after{content:"";position:absolute;left:0;bottom:-1px;height:1px;width:100%;background:#fff;transform:scaleX(0);transform-origin:left;transition:transform .6s cubic-bezier(.7,0,.2,1)}
+.vrow:hover::after{transform:scaleX(1)}
+#vw{position:fixed;inset:0;z-index:45;background:#000;display:flex;flex-direction:column;clip-path:inset(100% 0 0 0);transition:clip-path .8s cubic-bezier(.77,0,.18,1);pointer-events:none}
+#vw.on{clip-path:inset(0 0 0 0);pointer-events:auto}
+.vwh{display:flex;justify-content:space-between;padding:72px 18px 0;font-variant-numeric:tabular-nums}
+.vwh button{border:0;padding:0;min-height:0}
+.vwi{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:end;padding:14px 18px 22px}
+#vwT{font:800 clamp(48px,9vw,170px)/.84 "Inter Tight",sans-serif;letter-spacing:-.05em;filter:url(#rough);margin:0;text-transform:uppercase}
+.vwm{color:var(--dim);margin:0 0 8px}.vwp{text-transform:none;font-weight:500;font-size:15px;line-height:1.3;margin:0;max-width:520px}
+#vwL a{display:inline-block;margin-top:10px;border-bottom:1px solid currentColor}
+.vwt{flex:1;min-height:0;overflow:hidden;cursor:grab;touch-action:pan-y;position:relative}
+.vwt.drag{cursor:grabbing}
+.vwr{position:absolute;left:0;top:0;bottom:0;display:flex;gap:14px;align-items:center;padding:0 18px;will-change:transform}
+.vwr button{flex:none;height:86%;padding:0;border:0;border-radius:0;overflow:hidden;background:#111;transform-origin:center;transition:filter .3s}
+.vwr button img{height:100%;width:auto;display:block;transform:translateX(var(--px,0)) scale(1.18);pointer-events:none;user-select:none}
+.vwr button:hover{filter:brightness(1.12)}
+.vwb{height:2px;background:rgba(255,255,255,.15);margin:0 18px 14px}.vwb i{display:block;height:100%;background:#fff;transform-origin:left;transform:scaleX(0)}
+.vwhint{position:absolute;right:18px;bottom:24px;color:var(--dim);font-size:11px}
+#vw .vwi>*,#vw .vwh{opacity:0;transform:translateY(20px);transition:opacity .6s .35s,transform .8s .35s cubic-bezier(.2,.8,.2,1)}
+#vw.on .vwi>*,#vw.on .vwh{opacity:1;transform:none}
+@media (max-width:820px){.vrow{grid-template-columns:44px minmax(0,1fr) 30px;gap:10px}.vrow .vm{grid-column:2;grid-row:2;font-size:11px}.vrow .vc{grid-row:1;grid-column:3}.vwi{grid-template-columns:1fr}.vwh{padding-top:64px}.vwr button{height:80%}}
 </style>
 </head>
 <body>
@@ -313,6 +342,12 @@ html.snap #pg-tech .tl{scroll-snap-align:start}
  <div class="meta"><span>Buenos Aires — Miami — Mexico City</span><a href="index.html">Classic site</a></div>
 </footer>
 
+<div id="vw" role="dialog" aria-label="Project" aria-hidden="true">
+ <div class="vwh"><button id="vwX">← Index</button><span id="vwC">01 / 01</span></div>
+ <div class="vwi"><h2 id="vwT"></h2><div><p class="vwm" id="vwM"></p><p class="vwp" id="vwP"></p><span id="vwL"></span></div></div>
+ <div class="vwt" id="vwTr"><div class="vwr" id="vwR"></div></div>
+ <div class="vwb"><i id="vwB"></i></div><span class="vwhint">Drag · scroll · click to open</span>
+</div>
 <div id="lb" role="dialog" aria-label="Image"><img id="lbI" alt=""><span id="lbC"></span><span id="lbK" aria-hidden="true">Close</span><button id="lbP" aria-label="Previous">←</button><button id="lbN" aria-label="Next">→</button></div>
 <div id="win" role="dialog" aria-label="Index" aria-hidden="true">
  <div class="wb" id="wbar"><span class="wd"><i data-a="close" title="Close"></i><i data-a="min" title="Minimize"></i><i></i></span><span class="wt">Index.sl</span><span class="wg" aria-hidden="true">⠿</span></div>
@@ -433,11 +468,44 @@ const VP=[
  {t:'Shoe Designer',m:'Costa · founder & shoe designer · 2020',l:['https://www.instagram.com/zapatoscosta/','Instagram · @zapatoscosta'],p:'My own shoe brand, where I worked as founder and shoe designer: sporty dress shoes on light soles, with some of the first yellow soles on the street. I designed the models, worked the lasts and the factory floor, shot the campaigns and built our own store.',imgs:[{s:'work/costa/t/c01.jpg',b:'work/costa/c01.jpg',n:'From sketch to shoe'},{s:'work/costa/t/c02.jpg',b:'work/costa/c02.jpg',n:'The workbench'},{s:'work/costa/t/c06.jpg',b:'work/costa/c06.jpg',n:'At the factory'},{s:'work/costa/t/c07.jpg',b:'work/costa/c07.jpg',n:'Hand finishing'},{s:'work/costa/t/c09.jpg',b:'work/costa/c09.jpg',n:'The yellow sole · #AdventureAwait'},{s:'work/costa/t/c10.jpg',b:'work/costa/c10.jpg',n:'Oxford Air'},{s:'work/costa/t/c11.jpg',b:'work/costa/c11.jpg',n:'Brogue on a white sole'},{s:'work/costa/t/c12.jpg',b:'work/costa/c12.jpg',n:'The kit'},{s:'work/costa/t/c13.jpg',b:'work/costa/c13.jpg',n:'White on white'},{s:'work/costa/t/c14.jpg',b:'work/costa/c14.jpg',n:'Leather weekender'},{s:'work/costa/t/c15.jpg',b:'work/costa/c15.jpg',n:'Campaign'},{s:'work/costa/t/c17.jpg',b:'work/costa/c17.jpg',n:'Window at night'},{s:'work/costa/t/c18.jpg',b:'work/costa/c18.jpg',n:'Inside the store'}]},
  {t:'Jersey Designer',m:'CONURBAN F.C. · 10th anniversary kit · 2026',p:'A football jersey for CONURBAN, a group of friends who have played together for ten years. Wavy green and cream stripes, a crest, a 10-year badge and sleeve patches for our pitch and our cup, with a line inside the collar: ninguno es tan bueno como todos juntos.',imgs:[{s:'work/jersey/t/j1.jpg',b:'work/jersey/j1.jpg',n:'Front and back'},{s:'work/jersey/t/j2.jpg',b:'work/jersey/j2.jpg',n:'Tech pack · Polifilm version'},{s:'work/jersey/t/j3.jpg',b:'work/jersey/j3.jpg',n:'Tech pack · first version'}]},
  {t:'Reposeras',m:'Photography · film · sound',p:'At dusk in Concepción del Uruguay, neighbours carry their chairs to the sidewalk. A portrait of a ritual that is slowly disappearing.',imgs:[]}];
-$('vlist').innerHTML=VP.map((v,i)=>`<div class="item"><span>/0${i+1}</span><span><b>${v.t}</b><br><span style="color:var(--dim)">${v.m}</span></span><div><p>${v.p}</p>${v.l?`<a class="vl" href="${v.l[0]}" target="_blank" rel="noopener">${v.l[1]} ↗</a>`:''}${v.imgs.length?`<div class="gal">${v.imgs.map((x,k)=>`<button data-v="${i}" data-i="${k}" aria-label="${v.t} ${k+1}"><img loading="lazy" src="${x.s}" alt="${v.t}"></button>`).join('')}</div>`:''}</div><span></span></div>`).join('');
+$('vlist').innerHTML=`<div class="vx">${VP.map((v,i)=>`<button class="vrow" data-p="${i}"><span class="vn">/${String(i+1).padStart(2,'0')}</span><span class="vt" data-scr>${v.t}</span><span class="vm">${v.m}</span><span class="vc">${String(v.imgs.length).padStart(2,'0')}</span></button>`).join('')}</div>`;
+
+/* project viewer: drag/scroll gallery with inertia, velocity skew and inner parallax */
+const VW=(()=>{const V=$('vw'),T=$('vwTr'),R=$('vwR'),C=$('vwC'),B=$('vwB');let x=0,v=0,tgt=0,raf=0,cur=null,max=0,drag=null;const o={_drag:false};
+ const clamp=n=>Math.max(-max,Math.min(0,n));
+ function layout(){max=Math.max(0,R.scrollWidth-T.clientWidth)}
+ function frame(){if(!drag){tgt=clamp(tgt+v);v*=.92}x+=(tgt-x)*.14;const sk=Math.max(-8,Math.min(8,(tgt-x)*.04));
+  R.style.transform=`translate3d(${x}px,0,0)`;const W=T.clientWidth;let best=0,bd=1e9;
+  [...R.children].forEach((b,i)=>{const r=b.getBoundingClientRect(),c=r.left+r.width/2-W/2;b.style.transform=`skewX(${sk}deg) scale(${1-Math.min(.06,Math.abs(sk)*.008)})`;b.firstChild.style.setProperty('--px',(-c*.08).toFixed(1)+'px');if(Math.abs(c)<bd){bd=Math.abs(c);best=i}});
+  C.textContent=`${String(best+1).padStart(2,'0')} / ${String(R.children.length).padStart(2,'0')}`;B.style.transform=`scaleX(${max?(-x/max):1})`;
+  if(V.classList.contains('on'))raf=requestAnimationFrame(frame)}
+ function open(i){cur=VP[i];$('vwT').textContent=cur.t;$('vwM').textContent=cur.m;$('vwP').textContent=cur.p;
+  $('vwL').innerHTML=cur.l?`<a href="${cur.l[0]}" target="_blank" rel="noopener">${cur.l[1]} ↗</a>`:'';
+  R.innerHTML=cur.imgs.length?cur.imgs.map((m,k)=>`<button data-v="${i}" data-i="${k}" aria-label="${cur.t} ${k+1}"><img src="${m.b}" alt="${cur.t}" draggable="false"></button>`).join(''):'<p class="vwp" style="color:var(--dim)">Images coming soon.</p>';
+  x=tgt=v=0;V.classList.add('on');V.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
+  R.querySelectorAll('img').forEach(im=>im.addEventListener('load',layout,{once:true}));setTimeout(layout,60);cancelAnimationFrame(raf);raf=requestAnimationFrame(frame);if(typeof SND!=='undefined')SND.blip()}
+ function close(){V.classList.remove('on');V.setAttribute('aria-hidden','true');document.body.style.overflow=''}
+ $('vwX').onclick=close;
+ document.addEventListener('click',e=>{const r=e.target.closest('.vrow');if(r)open(+r.dataset.p)});
+ T.addEventListener('wheel',e=>{e.preventDefault();v-=(Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY)*.08},{passive:false});
+ T.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,t:tgt,lx:e.clientX,lt:performance.now(),m:0,id:e.pointerId};v=0});
+ addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;const dx=e.clientX-drag.x;drag.m=Math.max(drag.m,Math.abs(dx));if(drag.m>6){o._drag=true;T.classList.add('drag')}
+  const now=performance.now();v=(e.clientX-drag.lx)/Math.max(8,now-drag.lt)*16;drag.lx=e.clientX;drag.lt=now;let n=drag.t+dx;if(n>0)n*=.35;if(n<-max)n=-max+(n+max)*.35;tgt=n});
+ const up=()=>{if(!drag)return;drag=null;T.classList.remove('drag');tgt=clamp(tgt);setTimeout(()=>o._drag=false,60)};addEventListener('pointerup',up);addEventListener('pointercancel',up);
+ addEventListener('keydown',e=>{if(!V.classList.contains('on')||$('lb').classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')v-=18;if(e.key==='ArrowLeft')v+=18});
+ addEventListener('resize',layout);addEventListener('hashchange',close);
+ /* hover preview on the index rows */
+ const P=$('vcur'),PI=P.querySelector('img');let px=0,py=0,cx=0,cy=0,run=false,iv=null;
+ const loop=()=>{cx+=(px-cx)*.14;cy+=(py-cy)*.14;P.style.left=cx+'px';P.style.top=cy+'px';P.style.rotate=((px-cx)*.04).toFixed(2)+'deg';if(run)requestAnimationFrame(loop)};
+ document.querySelectorAll('.vrow').forEach(r=>{const im=VP[+r.dataset.p].imgs;if(!im.length)return;let k=0;
+  r.addEventListener('pointerenter',e=>{if(e.pointerType!=='mouse')return;px=cx=e.clientX;py=cy=e.clientY;PI.src=im[0].s;P.classList.add('on');if(!run){run=true;loop()}clearInterval(iv);iv=setInterval(()=>{k=(k+1)%im.length;PI.src=im[k].s},320)});
+  r.addEventListener('pointermove',e=>{px=e.clientX;py=e.clientY});
+  r.addEventListener('pointerleave',()=>{P.classList.remove('on');clearInterval(iv);run=false})});
+ return o})();
 /* lightbox for visual projects */
 (()=>{const L=$('lb'),I=$('lbI'),C=$('lbC');let set=null,k=0;
  const show=()=>{const x=set.imgs[k];I.src=x.b;I.alt=set.t;C.textContent=`${set.t} — ${x.n||''}  ${k+1}/${set.imgs.length}`};
- $('vlist').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;set=VP[+b.dataset.v];k=+b.dataset.i;show();if(matchMedia('(hover:hover)').matches){$('lbK').style.transform=`translate(${e.clientX}px,${e.clientY}px)`;$('lbK').classList.remove('hide')}L.classList.add('on');document.body.style.overflow='hidden'});
+ document.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b||(VW&&VW._drag))return;set=VP[+b.dataset.v];k=+b.dataset.i;show();if(matchMedia('(hover:hover)').matches){$('lbK').style.transform=`translate(${e.clientX}px,${e.clientY}px)`;$('lbK').classList.remove('hide')}L.classList.add('on');document.body.style.overflow='hidden'});
  const close=()=>{L.classList.remove('on');I.removeAttribute('src');document.body.style.overflow=''};
  const step=d=>{k=(k+d+set.imgs.length)%set.imgs.length;show()};
  $('lbP').onclick=()=>step(-1);$('lbN').onclick=()=>step(1);
@@ -501,13 +569,13 @@ $('plX').onclick=close;addEventListener('keydown',e=>{if(e.key==='Escape')close(
  const scr=el=>{if(el._sc)return;el._sc=1;const T=el.dataset.t||(el.dataset.t=el.textContent);let f=0;const N=T.length;const tick=()=>{f++;el.textContent=[...T].map((c,i)=>c===' '?' ':i<f/2.2?c:G[Math.random()*G.length|0]).join('');if(f/2.2<N)requestAnimationFrame(tick);else el.textContent=T};tick()};
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;t.classList.add('in');t.querySelectorAll('[data-scr]').forEach(scr);if(t.matches('[data-scr]'))scr(t);io.unobserve(t)}),{threshold:.25});
  const prep=()=>{document.querySelectorAll('.tp h3,#pg-visual .item b,#pg-visual h4,#pg-tech h4').forEach(h=>h.setAttribute('data-scr',''));
-  document.querySelectorAll('.tp,#pg-visual .item,#pg-visual h4,#pg-tech h4').forEach(e=>io.observe(e));
+  document.querySelectorAll('.tp,#pg-visual .item,.vrow,#pg-visual h4,#pg-tech h4').forEach(e=>io.observe(e));
   document.querySelectorAll('#pg-visual .gal').forEach(g=>[...g.children].forEach((b,i)=>{b.style.setProperty('--i',i);b.style.setProperty('--r',(Math.random()*24-12).toFixed(1)+'deg');b.style.setProperty('--r2',(Math.random()*4-2).toFixed(1)+'deg');b.style.setProperty('--dx',(Math.random()*80-40|0)+'px')}));
   document.querySelectorAll('.tp .tm').forEach(m=>{if(m.querySelector('.tilt'))return;const w=document.createElement('div');w.className='tilt';while(m.firstChild)w.appendChild(m.firstChild);m.appendChild(w);const g=document.createElement('span');g.className='glare';m.appendChild(g);
    if(matchMedia('(hover:hover)').matches){m.addEventListener('pointermove',e=>{const r=m.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;w.style.transform=`rotateY(${(px-.5)*10}deg) rotateX(${(.5-py)*8}deg)`;m.style.setProperty('--gx',px*100+'%');m.style.setProperty('--gy',py*100+'%')});m.addEventListener('pointerleave',()=>w.style.transform='')}})};
  prep();
  /* re-run decode each time a page is entered */
- addEventListener('hashchange',()=>setTimeout(()=>{document.querySelectorAll('[data-scr]').forEach(h=>{h._sc=0});document.querySelectorAll('.tp,#pg-visual .item,#pg-visual h4,#pg-tech h4').forEach(e=>{e.classList.remove('in');io.observe(e)})},30));
+ addEventListener('hashchange',()=>setTimeout(()=>{document.querySelectorAll('[data-scr]').forEach(h=>{h._sc=0});document.querySelectorAll('.tp,#pg-visual .item,.vrow,#pg-visual h4,#pg-tech h4').forEach(e=>{e.classList.remove('in');io.observe(e)})},30));
  /* parallax inside tech media */
  let raf=0;addEventListener('scroll',()=>{if(raf||!document.body.classList.contains('r-tech'))return;raf=requestAnimationFrame(()=>{raf=0;document.querySelectorAll('.tp .tm').forEach(m=>{const r=m.getBoundingClientRect();const p=(r.top+r.height/2-innerHeight/2)/innerHeight;m.style.setProperty('--py',(p*-40).toFixed(1)+'px')})})},{passive:true});
  /* visual: big floating preview follows the cursor over a project title */
